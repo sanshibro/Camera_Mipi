@@ -1,0 +1,5 @@
+# Ignore unrelated personal documents in workspace root
+*.docx
+~$*
+.DS_Store
+Thumbs.db

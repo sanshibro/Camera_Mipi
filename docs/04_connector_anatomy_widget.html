@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-2 space-y-3">
+    <!-- Top Mode Switcher -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+      <div class="flex flex-wrap gap-1.5" id="tabs">
+        <button onclick="setView(0)" class="vbtn px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">① 物理外观对比 (FPC vs BTB)</button>
+        <button onclick="setView(1)" class="vbtn px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--card-border)]">② 原理图4类电线解剖 (以你图纸30Pin为例)</button>
+        <button onclick="setView(2)" class="vbtn px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--card-border)]">③ 2-Lane与4-Lane / 转接本质</button>
+      </div>
+      <span class="text-xs text-[var(--muted-foreground)]">点击按钮切换图解</span>
+    </div>
+
+    <!-- View 0: Physical Connectors Visual Scale -->
+    <div id="view0" class="space-y-2.5">
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-[var(--primary)]">A类：BTB 板对板扣座 (你手头鲁班猫4 V1主板)</span>
+            <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--background)] font-mono">0.4mm 双排30脚</span>
+          </div>
+          <svg viewBox="0 0 260 74" class="w-full h-16">
+            <rect x="45" y="10" width="170" height="54" rx="4" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
+            <rect x="55" y="18" width="150" height="38" rx="2" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.3"/>
+            <g fill="#f59e0b">
+              <rect x="63" y="12" width="4" height="9"/><rect x="73" y="12" width="4" height="9"/><rect x="83" y="12" width="4" height="9"/><rect x="93" y="12" width="4" height="9"/><rect x="103" y="12" width="4" height="9"/><rect x="113" y="12" width="4" height="9"/><rect x="123" y="12" width="4" height="9"/><rect x="133" y="12" width="4" height="9"/><rect x="143" y="12" width="4" height="9"/><rect x="153" y="12" width="4" height="9"/><rect x="163" y="12" width="4" height="9"/><rect x="173" y="12" width="4" height="9"/><rect x="183" y="12" width="4" height="9"/><rect x="193" y="12" width="4" height="9"/>
+              <rect x="63" y="53" width="4" height="9"/><rect x="73" y="53" width="4" height="9"/><rect x="83" y="53" width="4" height="9"/><rect x="93" y="53" width="4" height="9"/><rect x="103" y="53" width="4" height="9"/><rect x="113" y="53" width="4" height="9"/><rect x="123" y="53" width="4" height="9"/><rect x="133" y="53" width="4" height="9"/><rect x="143" y="53" width="4" height="9"/><rect x="153" y="53" width="4" height="9"/><rect x="163" y="53" width="4" height="9"/><rect x="173" y="53" width="4" height="9"/><rect x="183" y="53" width="4" height="9"/><rect x="193" y="53" width="4" height="9"/>
+            </g>
+            <text x="130" y="41" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.8">像手机内部排线按扣：上下两排各15脚垂直按压</text>
+          </svg>
+          <p class="text-xs text-[var(--muted-foreground)] m-0">特点：抗震紧固，但<strong>不能直接插扁平软排线</strong>，必须配公头扣上去。</p>
+        </div>
+
+        <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-[var(--success)]">B类：FPC 翻盖扁插座 (树莓派 / 瑞莎 / 德创信相机)</span>
+            <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--background)] font-mono">单排扁金手指</span>
+          </div>
+          <svg viewBox="0 0 260 74" class="w-full h-16">
+            <!-- 15P 1.0mm -->
+            <text x="6" y="19" font-size="9.5" fill="currentColor" opacity="0.85">老树莓派 15P (1.0mm宽距)</text>
+            <rect x="132" y="9" width="120" height="13" rx="1.5" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.35"/>
+            <g fill="#f59e0b"><rect x="136" y="10" width="4" height="11"/><rect x="144" y="10" width="4" height="11"/><rect x="152" y="10" width="4" height="11"/><rect x="160" y="10" width="4" height="11"/><rect x="168" y="10" width="4" height="11"/><rect x="176" y="10" width="4" height="11"/><rect x="184" y="10" width="4" height="11"/><rect x="192" y="10" width="4" height="11"/><rect x="200" y="10" width="4" height="11"/><rect x="208" y="10" width="4" height="11"/><rect x="216" y="10" width="4" height="11"/><rect x="224" y="10" width="4" height="11"/><rect x="232" y="10" width="4" height="11"/><rect x="240" y="10" width="4" height="11"/></g>
+            <!-- 22P 0.5mm -->
+            <text x="6" y="42" font-size="9.5" fill="currentColor" opacity="0.85">新树莓派5 22P (0.5mm窄距)</text>
+            <rect x="132" y="32" width="86" height="13" rx="1.5" fill="currentColor" fill-opacity="0.12" stroke="#38bdf8" stroke-width="1.2"/>
+            <g fill="#38bdf8"><rect x="135" y="33" width="2" height="11"/><rect x="139" y="33" width="2" height="11"/><rect x="143" y="33" width="2" height="11"/><rect x="147" y="33" width="2" height="11"/><rect x="151" y="33" width="2" height="11"/><rect x="155" y="33" width="2" height="11"/><rect x="159" y="33" width="2" height="11"/><rect x="163" y="33" width="2" height="11"/><rect x="167" y="33" width="2" height="11"/><rect x="171" y="33" width="2" height="11"/><rect x="175" y="33" width="2" height="11"/><rect x="179" y="33" width="2" height="11"/><rect x="183" y="33" width="2" height="11"/><rect x="187" y="33" width="2" height="11"/><rect x="191" y="33" width="2" height="11"/><rect x="195" y="33" width="2" height="11"/><rect x="199" y="33" width="2" height="11"/><rect x="203" y="33" width="2" height="11"/><rect x="207" y="33" width="2" height="11"/><rect x="211" y="33" width="2" height="11"/></g>
+            <!-- 31P 0.3mm -->
+            <text x="6" y="65" font-size="9.5" fill="currentColor" opacity="0.85">瑞莎主板 31P (0.3mm超密)</text>
+            <rect x="132" y="55" width="74" height="13" rx="1.5" fill="currentColor" fill-opacity="0.12" stroke="#a78bfa" stroke-width="1.2"/>
+            <line x1="135" y1="61" x2="203" y2="61" stroke="#a78bfa" stroke-width="8" stroke-dasharray="1.3,1.1"/>
+          </svg>
+          <p class="text-xs text-[var(--muted-foreground)] m-0">特点：像抽屉一样塞入扁平软排线扣死；<strong>针数或间距(mm)不同绝对插不进！</strong></p>
+        </div>
+      </div>
+      <div class="px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
+        💡 <strong>一句话秒懂瑞莎 <code class="text-[var(--primary)]">AC020</code> 软排线：</strong> 就是一根<strong>两头宽度不同</strong>的官方扁带子——左头做成 <code class="text-[var(--foreground)]">31Pin 0.3mm</code> 插瑞莎主板，右头做成 <code class="text-[var(--foreground)]">22Pin 0.5mm</code> 插 22P 相机，内部铜线已经在软带子里帮你一一对应连好了！
+      </div>
+    </div>
+
+    <!-- View 1: 4 Signal Groups inside any MIPI Schematic -->
+    <div id="view1" class="hidden space-y-2.5">
+      <div class="flex flex-wrap gap-1.5 text-xs">
+        <button onclick="hlGroup('all')" class="gbtn px-2.5 py-1 rounded border border-[var(--card-border)] bg-[var(--card)] font-semibold">全部 30 脚</button>
+        <button onclick="hlGroup('pwr')" class="gbtn px-2.5 py-1 rounded border border-red-500/40 text-[var(--error)] bg-[var(--card)] font-semibold">① 供电与地 (吃饭的电)</button>
+        <button onclick="hlGroup('ctrl')" class="gbtn px-2.5 py-1 rounded border border-amber-500/40 text-[var(--warning)] bg-[var(--card)] font-semibold">② I2C+时钟+复位 (对讲机指令)</button>
+        <button onclick="hlGroup('mipi')" class="gbtn px-2.5 py-1 rounded border border-sky-500/40 text-[var(--primary)] bg-[var(--card)] font-semibold">③ MIPI差分高速路 (传图像像素)</button>
+        <button onclick="hlGroup('sync')" class="gbtn px-2.5 py-1 rounded border border-emerald-500/40 text-[var(--success)] bg-[var(--card)] font-semibold">④ 硬同步TRG/STRB (配雷达灵魂)</button>
+      </div>
+      <div id="pinGrid" class="grid grid-cols-10 gap-1"></div>
+      <div id="groupDesc" class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs"></div>
+    </div>
+
+    <!-- View 2: 2-Lane vs 4-Lane & Adapter Principle -->
+    <div id="view2" class="hidden space-y-2.5">
+      <div class="grid grid-cols-2 gap-2.5 text-xs">
+        <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-1.5">
+          <div class="font-bold text-[var(--primary)]">什么是 2-Lane 和 4-Lane？(高速公路车道数)</div>
+          <p class="text-[var(--muted-foreground)] m-0">MIPI 传图像永远由 <strong>1对时钟线 (MCP/MCN，打节拍)</strong> + <strong>N对数据线 (MDP/MDN，运像素)</strong> 组成：</p>
+          <div class="font-mono p-2 rounded bg-[var(--background)] space-y-1">
+            <div>• <strong>2-Lane (双车道)</strong> = 1对CLK + 2对数据(D0,D1) → 够跑 60fps</div>
+            <div class="text-[var(--success)]">• <strong>4-Lane (四车道)</strong> = 1对CLK + 4对数据(D0~D3) → 飙满 120fps</div>
+          </div>
+          <p class="text-[var(--muted-foreground)] m-0">老树莓派 15Pin 里只有 2 条车道；树莓派5 的 22Pin、鲁班猫4 BTB、瑞莎 31Pin 全都有满血 4 条车道！</p>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-1.5">
+          <div class="font-bold text-[var(--error)]">为什么绝不能拿错线乱插？(连连看错位烧板！)</div>
+          <p class="text-[var(--muted-foreground)] m-0">虽然大家都有这 4 捆线，但<strong>不同厂家把电源排在了不同脚号</strong>，且<strong>说话电压(电平)不同</strong>：</p>
+          <div class="font-mono p-2 rounded bg-[var(--background)] space-y-1">
+            <div>• <strong>线序反了：</strong> 若主板 Pin1 是 3.3V，相机 Pin1 是 GND → 通电直接短路冒烟！</div>
+            <div class="text-[var(--warning)]">• <strong>电平高了：</strong> RK3588 的 I2C 控制脚只耐受 <strong>1.8V</strong>，若相机把 I2C 接到 3.3V 会倒灌击穿主控 IO！</div>
+          </div>
+          <p class="text-[var(--muted-foreground)] m-0">所谓“转接板/转接线”，本质就是<strong>把两边的同名信号重新一对一连对，并统一到 1.8V 电压</strong>！</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pins = [
+      {n:1,s:"MCLK",g:"ctrl"},{n:2,s:"GND",g:"pwr"},{n:3,s:"RST",g:"ctrl"},{n:4,s:"SCL",g:"ctrl"},{n:5,s:"SDA",g:"ctrl"},
+      {n:6,s:"GND",g:"pwr"},{n:7,s:"MDP3",g:"mipi"},{n:8,s:"MDN3",g:"mipi"},{n:9,s:"GND",g:"pwr"},{n:10,s:"MDP1",g:"mipi"},
+      {n:11,s:"MDN1",g:"mipi"},{n:12,s:"GND",g:"pwr"},{n:13,s:"MCP",g:"mipi"},{n:14,s:"MCN",g:"mipi"},{n:15,s:"GND",g:"pwr"},
+      {n:16,s:"MDP2",g:"mipi"},{n:17,s:"MDN2",g:"mipi"},{n:18,s:"GND",g:"pwr"},{n:19,s:"MDP4",g:"mipi"},{n:20,s:"MDN4",g:"mipi"},
+      {n:21,s:"GND",g:"pwr"},{n:22,s:"NC",g:"nc"},{n:23,s:"1.2V",g:"pwr"},{n:24,s:"NC",g:"nc"},{n:25,s:"1.8V",g:"pwr"},
+      {n:26,s:"NC",g:"nc"},{n:27,s:"2.8V",g:"pwr"},{n:28,s:"STRB",g:"sync"},{n:29,s:"TRG",g:"sync"},{n:30,s:"GND",g:"pwr"}
+    ];
+    const descMap = {
+      all: "这是你上传的【德创信 DC-AR0234 30Pin 原理图】全部引脚。看似复杂，点上面 4 个彩色按钮你会发现里面只有 4 捆线！",
+      pwr: "【① 供电与地线】23/25/27脚是三路电源(1.2V核电/1.8V接口电/2.8V模拟电)；22Pin刚性板因为自带稳压芯片，合并成了单根 3.3V！大量 GND 地线夹在高速线中间当屏蔽墙。",
+      ctrl: "【② 慢速控制面】Pin4/5 (SCL/SDA) 是 I2C 对讲机，主控发命令改曝光/开流全靠它（不传图像！）；Pin1 MCLK 是节拍时钟（22Pin刚性板自带晶振所以省掉了这根线）；Pin3 RST 是重启键。",
+      mipi: "【③ MIPI 高速图像通道】Pin13/14 (MCP/MCN) 是 1对高速差分时钟；MDP1~4/MDN1~4 是 4对高速差分数据车道 (4-Lane)，每秒把几亿个 RAW10 原始像素单向喷给 RK3588！",
+      sync: "【④ 旋转雷达硬同步灵魂线】Pin29 TRG 接收外部脉冲控制同一微秒全局曝光；Pin28 STRB 在快门打开期间输出高电平给同步板记微秒级精确拍照时刻！普通监控摄像头没有这两脚。"
+    };
+    const colorCls = {
+      pwr: "border-red-500/50 text-[var(--error)]",
+      ctrl: "border-amber-500/50 text-[var(--warning)]",
+      mipi: "border-sky-500/50 text-[var(--primary)]",
+      sync: "border-emerald-500/60 text-[var(--success)]",
+      nc: "border-[var(--card-border)] text-[var(--muted-foreground)] opacity-50"
+    };
+
+    function hlGroup(g) {
+      const box = document.getElementById("pinGrid");
+      box.innerHTML = pins.map(p => {
+        const dim = (g !== "all" && p.g !== g) ? "opacity-20" : "";
+        return `<div class="p-1 rounded border bg-[var(--card)] text-center font-mono ${colorCls[p.g]} ${dim}">
+          <div class="text-xs opacity-70">#${p.n}</div>
+          <div class="text-xs font-bold leading-tight">${p.s}</div>
+        </div>`;
+      }).join("");
+      document.getElementById("groupDesc").innerText = descMap[g];
+    }
+
+    function setView(idx) {
+      [0,1,2].forEach(i => {
+        document.getElementById("view" + i).classList.toggle("hidden", i !== idx);
+      });
+      document.querySelectorAll(".vbtn").forEach((b, i) => {
+        b.className = i === idx
+          ? "vbtn px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "vbtn px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--card-border)]";
+      });
+    }
+    hlGroup("all");
+  </script>
+</body>
+</html>
