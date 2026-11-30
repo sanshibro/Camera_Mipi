@@ -162,6 +162,7 @@ window.PORTAL_DATA.tab9 = `
     <a href="docs/datasheets/DECXIN_3478V1_123deg_Drawing.pdf" target="_blank" style="color:var(--primary);">德创信 3478V1 123° 结构图纸.pdf</a><br/>
     🛠️ <strong>本地驱动、手册与双板设备树源码直达：</strong>
     <a href="docs/05_sc233hgs_rk3588s_dual_board_and_lens_manual.md" target="_blank" style="color:var(--primary);">05_双板方案与镜头全书.md</a> ·
+    <a href="rk_official_ref/camemake_sc233hgs_REGISTERS.md" target="_blank" style="color:var(--primary);">camemake_sc233hgs_REGISTERS.md (隐藏寄存器实测解析)</a> ·
     <a href="rk_official_ref/camemake_sc233hgs_regs.inc" target="_blank" style="color:var(--primary);">camemake_sc233hgs_regs.inc (真机初始化表)</a> ·
     <a href="rk_official_ref/lubancat4_cam0_sc233hgs_overlay.dts" target="_blank" style="color:var(--primary);">lubancat4_cam0_sc233hgs_overlay.dts (鲁班猫4 DTS)</a> ·
     <a href="rk_official_ref/radxa_rock5c_sc233hgs_overlay.dts" target="_blank" style="color:var(--primary);">radxa_rock5c_sc233hgs_overlay.dts (瑞莎5C DTS)</a> ·
