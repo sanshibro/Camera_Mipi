@@ -1,6 +1,7 @@
 window.PORTAL_DATA = window.PORTAL_DATA || {};
 
 window.PORTAL_DATA.sensors = {
+  sc233hgs:{ name: "SmartSens SC233HGS (思特威BSI新主角)", w: 1920, h: 1200, px: 3.0,  format: '1/2.6"' },
   ar0234:  { name: "onsemi AR0234CS (你图里淘宝款)", w: 1920, h: 1200, px: 3.0,  format: '1/2.6"' },
   og02b10: { name: "OmniVision OG02B10 (原生1.23:1彩)", w: 1600, h: 1300, px: 3.0,  format: '1/2.9"' },
   sc235:   { name: "SmartSens SC235HGS (4:3大像元)",   w: 1600, h: 1200, px: 3.45, format: '1/2.6"' },
@@ -13,17 +14,18 @@ window.PORTAL_DATA.tab6 = `
 <div class="page-header">
   <div class="kicker">Module 06 · Interactive Fisheye FOV &amp; Sensor ROI Lab</div>
   <h2>交互式光学实验室：实时模拟传感器靶面、鱼眼成像圈黑边、方形裁剪与寄存器生成</h2>
-  <p>直观验证为什么标配 110°/123° 镜头垂直视场角不够，以及如何用 <code class="inline">f=1.5mm</code> 等距鱼眼 + <code class="inline">1200×1200</code> 窗口裁剪精准命中 <code class="inline">120°~150° × 120°~150°</code>。</p>
+  <p>直观验证视元 EGO <code class="inline">206°×117°</code> 等立体角鱼眼与标配 <code class="inline">110°</code> 镜头的几何成因，并实时生成 <code class="inline">SC233HGS / AR0234</code> 居中方形裁剪 C 寄存器代码。</p>
 </div>
 
 <div class="card">
   <h3>一键加载典型光学预设（点击下方按钮自动载入参数对比）</h3>
   <div class="filter-bar">
+    <button class="pill-btn active" onclick="applyOptPreset('sc233_sq', this)">⭐ 主推：SC233HGS 裁1200×1200 + f=1.5mm 鱼眼</button>
+    <button class="pill-btn" onclick="applyOptPreset('ego206', this)">🔥 视元EGO原装：SC233HGS 全幅 + f=1.84mm (206°×117°)</button>
     <button class="pill-btn" onclick="applyOptPreset('stock110', this)">❌ 德创信图纸 110°标配镜 (f=2.8mm 针孔)</button>
-    <button class="pill-btn active" onclick="applyOptPreset('ar0234_sq', this)">✅ 推荐：AR0234 裁1200×1200 + f=1.5mm 鱼眼</button>
-    <button class="pill-btn" onclick="applyOptPreset('ar0234_rect', this)">✅ AR0234 裁1360×1200 + f=1.55mm 鱼眼</button>
-    <button class="pill-btn" onclick="applyOptPreset('og02b10', this)">✅ 原生近方：OG02B10 (1600×1300) + f=1.85mm 鱼眼</button>
-    <button class="pill-btn" onclick="applyOptPreset('sc132', this)">✅ 思特威：SC132GS (1080×1280) + f=1.38mm 鱼眼</button>
+    <button class="pill-btn" onclick="applyOptPreset('ar0234_sq', this)">✅ AR0234 裁1200×1200 + f=1.5mm 鱼眼</button>
+    <button class="pill-btn" onclick="applyOptPreset('og02b10', this)">✅ OG02B10 (1600×1300) + f=1.85mm 鱼眼</button>
+    <button class="pill-btn" onclick="applyOptPreset('sc132', this)">✅ SC132GS (1080×1280) + f=1.38mm 鱼眼</button>
   </div>
 
   <div class="grid-2" style="margin-top:16px; margin-bottom:0;">
@@ -36,6 +38,7 @@ window.PORTAL_DATA.tab6 = `
         <label><span>镜头光学投影模型</span></label>
         <select id="optModel" class="ctrl-select" onchange="updateOptSim()">
           <option value="equidistant" selected>等距鱼眼镜头 Equidistant (r = f·θ，FAST-LIVO2 推荐)</option>
+          <option value="equisolid">等立体角鱼眼 Equisolid (r = 2f·sin(θ/2)，视元EGO原装)</option>
           <option value="rectilinear">无畸变针孔广角 Rectilinear (r = f·tanθ)</option>
         </select>
       </div>
@@ -251,20 +254,52 @@ window.PORTAL_DATA.cameras = [
     note: "无人机经典 VIO 彩色全局快门芯片，数据量极小，但分辨率略低（裁方后仅 64 万像素），对远距离点云着色细腻度不如 AR0234。"
   },
   {
-    rank: "国产对标 AR0234",
+    rank: "国产BSI新主力 (22Pin)",
     brand: "德创信 (DECXIN)",
-    model: "DC-SC233HGS 全局曝光 4Lane 模组",
-    shop: "淘宝搜：德创信 SC233HGS MIPI",
-    sensor: "思特威 SC233HGS (彩色/黑白)",
+    model: "DC-SC233HGS 全局曝光 22PIN-4L 模组",
+    shop: "淘宝：深圳市德创信影像科技企业店",
+    sensor: "思特威 SC233HGS (彩色 -CS / 黑白 -MS)",
     color: "color",
     isp: "raw",
-    res: "1928×1208 (可裁 1200×1200)",
+    res: "1920×1200 (阵列1928×1208，裁1200×1200)",
     size: "25×24mm 22Pin 4-Lane",
-    trig: "原生支持硬触发",
+    trig: "原生支持 FSYNC/EFSYNC 硬触发 + STROBE",
     price: "¥160 ~ ¥230",
     rk_diff: "med",
-    lens_match: "配 f=1.5mm M12 鱼眼",
-    note: "思特威正面硬刚 AR0234 的国产型号，暗光量子效率更高，但需确认卖家提供 RK3588 ISP30 的 JSON 标定文件。"
+    lens_match: "配 f=1.5mm M12 鱼眼 (137.5°×137.5°)",
+    note: "可直插瑞莎 ROCK 5C + AC020 免画板！BSI 背照式暗光灵敏度高达 9650 mV/lux·s，本仓库已配齐开源初始化表与 DTS。"
+  },
+  {
+    rank: "极细同轴圆头 (可拆卖)",
+    brand: "视元智能 (ShiYuan)",
+    model: "EGO 四目拆机单颗 SC233HGS 极细同轴子模组",
+    shop: "淘宝搜：视元智能 / Seeker OMNI",
+    sensor: "思特威 SC233HGS (客服已实锤认证)",
+    color: "color",
+    isp: "raw",
+    res: "1920×1200 (原装 206°×117°，裁方 117°×117°)",
+    size: "Φ18mm 级双耳圆头 + AWG40 极细屏蔽同轴线",
+    trig: "BTB 线束集成 FSYNC 硬件同步",
+    price: "客服询价单拆 (约 ¥200~¥350)",
+    rk_diff: "med",
+    lens_match: "出厂自带点胶 f≈1.84mm 等立体角鱼眼",
+    note: "细圆同轴线可三维扭转穿过旋转雷达狭小轴承孔，无需买其 BMI270 小板；下单前务必让客服附赠 BTB 引脚图与 RK3588 ISP30 JSON。"
+  },
+  {
+    rank: "黑白免调色高敏款",
+    brand: "奥唯思 (OVS) / 创腾兴",
+    model: "VS-SC233HGS-Mono 120FPS 机器视觉模组",
+    shop: "淘宝搜：奥唯思 VS-SC233HGS",
+    sensor: "思特威 SC233HGS-MS1NN00 (黑白 Mono)",
+    color: "mono",
+    isp: "raw",
+    res: "1920×1200 (可裁 1200×1200)",
+    size: "24×25mm / 38×38mm MIPI",
+    trig: "引出 FSYNC + LED STROBE",
+    price: "¥180 ~ ¥260",
+    rk_diff: "easy",
+    lens_match: "配 f=1.5mm M12 鱼眼 (无需调白平衡)",
+    note: "若不需要真彩点云，黑白版进光量高 3 倍且彻底免去彩色 ISP JSON 调优，资料开放齐全，最快跑通 FAST-LIVO2！"
   },
   {
     rank: "具身机器人带ISP金属壳",

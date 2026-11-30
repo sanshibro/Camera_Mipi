@@ -2,7 +2,7 @@
   var D = window.PORTAL_DATA;
 
   // 1. Inject initial HTML for each tab
-  for (var i = 1; i <= 9; i++) {
+  for (var i = 1; i <= 12; i++) {
     var el = document.getElementById("tab" + i);
     if (el && D["tab" + i]) el.innerHTML = D["tab" + i];
   }
@@ -139,7 +139,13 @@
     var rwEl = document.getElementById("optRoiW");
     var rhEl = document.getElementById("optRoiH");
 
-    if (name === "stock110") {
+    if (name === "sc233_sq") {
+      sEl.value = "sc233hgs"; onSensorChange();
+      mEl.value = "equidistant"; fEl.value = 1.50; icEl.value = 6.2; rwEl.value = 1200; rhEl.value = 1200;
+    } else if (name === "ego206") {
+      sEl.value = "sc233hgs"; onSensorChange();
+      mEl.value = "equisolid"; fEl.value = 1.84; icEl.value = 6.0; rwEl.value = 1920; rhEl.value = 1200;
+    } else if (name === "stock110") {
       sEl.value = "ar0234"; onSensorChange();
       mEl.value = "rectilinear"; fEl.value = 2.80; icEl.value = 7.0; rwEl.value = 1920; rhEl.value = 1200;
     } else if (name === "ar0234_sq") {
@@ -161,7 +167,10 @@
   function calcFovDeg(sizeMm, fMm, model) {
     var r = sizeMm / 2.0;
     if (model === "equidistant") {
-      return Math.min(230, (2.0 * (r / fMm)) * (180.0 / Math.PI));
+      return Math.min(235, (2.0 * (r / fMm)) * (180.0 / Math.PI));
+    } else if (model === "equisolid") {
+      var ratio = Math.min(0.9999, r / (2.0 * fMm));
+      return Math.min(235, 4.0 * Math.asin(ratio) * (180.0 / Math.PI));
     } else {
       return 2.0 * Math.atan(r / fMm) * (180.0 / Math.PI);
     }
@@ -270,7 +279,19 @@
     topOff = topOff - (topOff % 2);
 
     var regPre = document.getElementById("optRegCode");
-    if (sKey === "ar0234") {
+    if (sKey === "sc233hgs") {
+      var colS = 8 + leftOff;
+      var rowS = 8 + topOff;
+      var h2 = function (n) { return "0x" + ("00" + (n & 0xff).toString(16)).slice(-2); };
+      regPre.innerText =
+        "/* SC233HGS 居中偶对齐窗口寄存器 (" + roiW + "x" + roiH + ", 左偏移=" + leftOff + "px, 上偏移=" + topOff + "px, SBGGR10 相位不变) */\n" +
+        "static const struct sc233hgs_reg sc233hgs_" + roiW + "x" + roiH + "_roi[] = {\n" +
+        "    {0x3208, " + h2(roiW >> 8) + "}, {0x3209, " + h2(roiW) + "}, /* WIN_WIDTH  = " + roiW + " */\n" +
+        "    {0x320a, " + h2(roiH >> 8) + "}, {0x320b, " + h2(roiH) + "}, /* WIN_HEIGHT = " + roiH + " */\n" +
+        "    {0x3210, " + h2(colS >> 8) + "}, {0x3211, " + h2(colS) + "}, /* COL_START  = " + colS + " (8 + " + leftOff + ") */\n" +
+        "    {0x3212, " + h2(rowS >> 8) + "}, {0x3213, " + h2(rowS) + "}, /* ROW_START  = " + rowS + " (8 + " + topOff + ") */\n" +
+        "};";
+    } else if (sKey === "ar0234") {
       var xs = 8 + leftOff, xe = xs + roiW - 1;
       var ys = 8 + topOff,  ye = ys + roiH - 1;
       var hex = function (n) { return "0x" + ("0000" + n.toString(16).toUpperCase()).slice(-4); };
@@ -288,7 +309,7 @@
       regPre.innerText =
         "/* 当前选中传感器: " + s.name + " */\n" +
         "/* 居中偶对齐裁剪参数: left = " + leftOff + ", top = " + topOff + ", width = " + roiW + ", height = " + roiH + " */\n" +
-        "/* (切换回 onsemi AR0234CS 可实时生成精确到寄存器地址的 C 数组代码) */";
+        "/* (切换为 SC233HGS 或 AR0234CS 可实时生成精确到寄存器地址的 C 数组代码) */";
     }
   };
   updateOptSim();
@@ -404,4 +425,101 @@
     exp.innerHTML = '<strong>📌 原理图信号解读：</strong> ' + explain[g];
   };
   window.hlSchemGroup("all");
+})();
+
+// Module 10 & Module 11 Interactive Controllers (CMOS Encyclopedia + Dual-Board SC233HGS Plans)
+(function () {
+  var D = window.PORTAL_DATA || {};
+
+  // 1. Module 10: CMOS Topic Explorer
+  var topicBar = document.getElementById("cmosTopicBar");
+  var topicDetail = document.getElementById("cmosTopicDetail");
+  window.selectCmosTopic = function (idx) {
+    if (!D.cmosTopics || !topicDetail) return;
+    var t = D.cmosTopics[idx];
+    topicBar.querySelectorAll(".pill-btn").forEach(function (b, i) {
+      b.classList.toggle("active", i === idx);
+    });
+    topicDetail.innerHTML =
+      '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">' +
+        '<h4 style="margin:0;font-size:16px;">' + t.short + '</h4>' +
+        '<span class="badge badge-ok">' + t.badge + '</span>' +
+      '</div>' +
+      '<div class="alert" style="margin:0 0 12px;"><strong>💡 通俗生活化比喻：</strong> ' + t.analogy + '</div>' +
+      t.detail +
+      '<div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--code-bg);font-size:12.5px;color:var(--primary);font-family:monospace;">📌 ' + t.regNote + '</div>';
+  };
+  if (topicBar && D.cmosTopics) {
+    var btns = "";
+    D.cmosTopics.forEach(function (t, i) {
+      btns += '<button class="pill-btn ' + (i === 0 ? "active" : "") + '" onclick="selectCmosTopic(' + i + ')">' + t.short + '</button>';
+    });
+    topicBar.innerHTML = btns;
+    window.selectCmosTopic(0);
+  }
+
+  // 2. Module 10: Live CMOS Timing / FPS / Motion Blur Calculator
+  window.updateCmosCalc = function () {
+    var pclkEl = document.getElementById("cmosPclk");
+    if (!pclkEl) return;
+    var pclkMhz = parseFloat(pclkEl.value);
+    var hts = parseInt(document.getElementById("cmosHts").value, 10);
+    var vts = parseInt(document.getElementById("cmosVts").value, 10);
+    var expMs = parseFloat(document.getElementById("cmosExp").value);
+    var omega = parseFloat(document.getElementById("cmosOmega").value);
+
+    document.getElementById("lblCmosPclk").innerText = pclkMhz + " MHz";
+    document.getElementById("lblCmosHts").innerText = hts + " clk (0x" + hts.toString(16).toUpperCase() + ")";
+    document.getElementById("lblCmosVts").innerText = vts + " rows (0x" + vts.toString(16).toUpperCase() + ")";
+    document.getElementById("lblCmosExp").innerText = expMs.toFixed(1) + " ms";
+    document.getElementById("lblCmosOmega").innerText = omega + " °/s";
+
+    var lineTimeUs = hts / pclkMhz; // us per row
+    var frameTimeMs = (hts * vts) / (pclkMhz * 1000.0);
+    var maxFps = 1000.0 / frameTimeMs;
+    var expRows = Math.round((expMs * 1000.0) / lineTimeUs);
+    // Pixel blur for ~137.5 deg across 1200 px => ~0.1146 deg/px
+    var degMoved = omega * (expMs / 1000.0);
+    var pxBlur = degMoved / (137.5 / 1200.0);
+    var expFits = expRows < (vts - 16);
+    var blurOk = pxBlur <= 2.5;
+
+    var statusCls = (expFits && blurOk) ? "alert-success" : "alert-danger";
+    var statusMsg = !expFits
+      ? "⚠️ 当前曝光行数 (" + expRows + " 行) 超过了帧长 VTS (" + vts + " 行)，硬件会自动拉长帧周期导致掉帧！请增大 VTS 或缩短曝光时间。"
+      : (blurOk
+          ? "✅ 时序与防抖健康！单行耗时 " + lineTimeUs.toFixed(2) + " μs，旋转运动拖影仅 " + pxBlur.toFixed(2) + " 像素，适合 FAST-LIVO2 跟踪。"
+          : "⚠️ 运动模糊偏大（拖影 " + pxBlur.toFixed(1) + " 像素 > 2.5px）！建议在驱动/JSON 中将曝光时间压低到 ≤ 3ms 并调大增益。");
+
+    document.getElementById("cmosCalcResult").innerHTML =
+      '<div class="grid-3" style="margin-bottom:10px;">' +
+        '<div class="stat-card" style="padding:10px;"><div class="stat-label">输出帧率上限 FPS</div><div class="stat-val" style="font-size:18px;">' + maxFps.toFixed(1) + ' Hz</div></div>' +
+        '<div class="stat-card" style="padding:10px;"><div class="stat-label">对应曝光行数 EXP</div><div class="stat-val" style="font-size:18px;">' + expRows + ' 行</div></div>' +
+        '<div class="stat-card" style="padding:10px;"><div class="stat-label">旋转拖影估计</div><div class="stat-val" style="font-size:18px;">' + pxBlur.toFixed(2) + ' px</div></div>' +
+      '</div>' +
+      '<div class="alert ' + statusCls + '" style="margin:0;font-size:13px;">' + statusMsg + '</div>';
+  };
+  window.updateCmosCalc();
+
+  // 3. Module 11: Dual-Board SC233HGS Plan Switcher
+  window.selectSc233Plan = function (key, btn) {
+    if (btn) {
+      btn.parentElement.querySelectorAll(".pill-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+    }
+    var box = document.getElementById("sc233PlanBox");
+    if (!box || !D.sc233BoardPlans || !D.sc233BoardPlans[key]) return;
+    var p = D.sc233BoardPlans[key];
+    box.innerHTML =
+      '<div style="padding:16px;border-radius:12px;border:1px solid var(--primary);background:var(--bg-elev);">' +
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">' +
+          '<h4 style="margin:0;color:var(--primary);">' + p.title + '</h4>' +
+          '<span class="badge badge-ok">' + p.tag + '</span>' +
+        '</div>' +
+        '<p style="margin:0 0 10px;font-size:13.5px;color:var(--text-muted);">' + p.summary + '</p>' +
+        p.hwSteps +
+        '<div style="margin-top:10px;font-size:12.5px;">📄 <strong>对应本地设备树文件：</strong> <a href="' + p.dtsFile + '" target="_blank" style="color:var(--primary);">' + p.dtsFile + '</a></div>' +
+      '</div>';
+  };
+  window.selectSc233Plan("lubancat_22p");
 })();

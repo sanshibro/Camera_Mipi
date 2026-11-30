@@ -1,0 +1,166 @@
+/dts-v1/;
+/plugin/;
+
+/*
+ * Radxa ROCK 5C / 5B (RK3588S / RK3588) + Official AC020 (31P-to-22P Adapter) + SC233HGS 22Pin-4L
+ * -----------------------------------------------------------------------------------------------
+ * Hardware Notes:
+ * 1. Zero-PCB Hardware Path: Radxa 31-Pin MIPI CSI -> Radxa Camera Adapter (AC020) -> RPi 22-Pin 0.5mm 4-Lane
+ *    SC233HGS module (e.g. Dechuangxin 22PIN-4L / Camemake / OVS SC233HGS).
+ * 2. CRITICAL CRYSTAL WARNING for 22-Pin Modules:
+ *    Most 22-Pin RPi5/CM4 camera boards populate an onboard 24MHz or 27MHz crystal oscillator AND power LDOs
+ *    enabled by CAM_GPIO (IO0/RESET). Do NOT enable RK3588S MCLK pinctrl if the module has an onboard crystal,
+ *    otherwise SoC MCLK fights the onboard oscillator! Use fixed-clock below instead.
+ * 3. External LiDAR Sync: Solder/tap a wire from module's FSYNC/TRG pad (1.8V domain! Divide 3.3V pulse via
+ *    10k+15k resistor divider if LiDAR sync board outputs 3.3V!) to your rotating LiDAR trigger output.
+ */
+
+&{/} {
+	sc233hgs_27m_clk: sc233hgs-external-clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		/* Set 27000000 for 27MHz onboard crystal, or 24000000 for 24MHz onboard crystal */
+		clock-frequency = <27000000>;
+	};
+};
+
+&i2c3 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	sc233hgs_rock5: sc233hgs@30 {
+		compatible = "smartsens,sc233hgs";
+		status = "okay";
+		reg = <0x30>;
+
+		clocks = <&sc233hgs_27m_clk>;
+		clock-names = "xvclk";
+
+		/* Radxa ROCK 5C CAM connector Reset / Power-Enable GPIO (check schematic for ROCK 5B vs 5C) */
+		reset-gpios = <&gpio1 11 GPIO_ACTIVE_LOW>;
+
+		rockchip,camera-module-index = <0>;
+		rockchip,camera-module-facing = "back";
+		rockchip,camera-module-name = "default";
+		rockchip,camera-module-lens-name = "default";
+
+		port {
+			sc233hgs_rock5_out: endpoint {
+				remote-endpoint = <&rock5_dphy0_in>;
+				data-lanes = <1 2 3 4>;
+			};
+		};
+	};
+};
+
+&csi2_dphy0_hw {
+	status = "okay";
+};
+
+&csi2_dphy0 {
+	status = "okay";
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			rock5_dphy0_in: endpoint@1 {
+				reg = <1>;
+				remote-endpoint = <&sc233hgs_rock5_out>;
+				data-lanes = <1 2 3 4>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			rock5_dphy0_out: endpoint@0 {
+				reg = <0>;
+				remote-endpoint = <&rock5_mipi2_in>;
+			};
+		};
+	};
+};
+
+&mipi2_csi2 {
+	status = "okay";
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			rock5_mipi2_in: endpoint@1 {
+				reg = <1>;
+				remote-endpoint = <&rock5_dphy0_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			rock5_mipi2_out: endpoint@0 {
+				reg = <0>;
+				remote-endpoint = <&rock5_cif_mipi2_in>;
+			};
+		};
+	};
+};
+
+&rkcif {
+	status = "okay";
+};
+
+&rkcif_mipi_lvds2 {
+	status = "okay";
+
+	port {
+		rock5_cif_mipi2_in: endpoint {
+			remote-endpoint = <&rock5_mipi2_out>;
+		};
+	};
+};
+
+&rkcif_mipi_lvds2_sditf {
+	status = "okay";
+
+	port {
+		rock5_sditf_out: endpoint {
+			remote-endpoint = <&rock5_isp0_vir0_in>;
+		};
+	};
+};
+
+&rkcif_mmu {
+	status = "okay";
+};
+
+&rkisp0 {
+	status = "okay";
+};
+
+&isp0_mmu {
+	status = "okay";
+};
+
+&rkisp0_vir0 {
+	status = "okay";
+
+	port {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		rock5_isp0_vir0_in: endpoint@0 {
+			reg = <0>;
+			remote-endpoint = <&rock5_sditf_out>;
+		};
+	};
+};
