@@ -53,6 +53,22 @@ window.PORTAL_DATA.cameras = [
     note: "机器视觉专业卖家，黑白/彩色型号区分清晰，提供完整引脚序原理图，非常适合配合鲁班猫 4 V1 转接开发。"
   },
   {
+    rank: "🧵 极细同轴公开引脚款",
+    brand: "合众恒跃 (HGZON)",
+    model: "HZ-RK3576 拆卖单颗 SC233HGS 20Pin I-PEX 子模组",
+    shop: "天猫/淘宝：合众恒跃旗舰店 (hzhytech.com)",
+    sensor: "思特威 SC233HGS (1/2.6\" · 6G+650IR · 内置LDO)",
+    color: "color",
+    isp: "raw",
+    res: "1920×1200 (原装 2.2mm 裁方 96.6°，换拧 1.5mm 达 137.5°)",
+    size: "M12 双耳小板 + 20Pin I-PEX 极细同轴圆线",
+    trig: "J1-Pin16 原生引出 MIPI_FSYNC + Pin18~20 单 3.3V 供电",
+    price: "联系厂家单买摄像头子模组 (约 ¥180~¥300)",
+    rk_diff: "easy",
+    lens_match: "嘱咐厂家不点死镜头胶，拧下 2.2mm 换装 f=1.5mm M12 鱼眼",
+    note: "比视元款强在规格书第7页100%公开 20Pin I-PEX 引脚定义且直接吃 +3.3V_CAM，转接鲁班猫4零盲猜！(注：整板RK3576仅百兆网口，勿替主控)"
+  },
+  {
     rank: "🧵 极细同轴圆头拆机款",
     brand: "视元智能 (ShiYuan)",
     model: "EGO 四目拆卖单颗 SC233HGS 极细同轴子模组",
@@ -123,7 +139,12 @@ window.PORTAL_DATA.tab9 = `
       <p style="margin:0;font-size:12.5px;color:var(--text-muted);">含 48-pin CSP 引脚定义、I2C/MIPI 寄存器、FSYNC/Slave 外触发时序、Group Hold 与 CRA 曲线。</p>
     </a>
   </div>
-  <div class="grid-2">
+  <div class="grid-3">
+    <a href="docs/datasheets/HGZON_HZ_RK3576_EGO_QuadCam_Spec.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1px solid var(--primary);background:var(--primary-dim);display:block;">
+      <span class="badge badge-ok">同轴引脚全公开 · 16页 PDF</span>
+      <h4 style="margin:8px 0 4px;color:var(--primary);">合众恒跃 HZ-RK3576 四目规格书</h4>
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">第 7~10 页完整公开 SC233HGS 20Pin I-PEX 同轴引脚图（含 Pin16 FSYNC 与 +3.3V_CAM）。</p>
+    </a>
     <a href="docs/datasheets/ShiYuan_RK3576_EGO_QuadCam_Brief.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elev);display:block;">
       <span class="badge">同轴模组参考 · 4页 PDF</span>
       <h4 style="margin:8px 0 4px;">视元智能 EGO 四目模组规格书</h4>
@@ -136,6 +157,9 @@ window.PORTAL_DATA.tab9 = `
     </a>
   </div>
   <div style="margin-top:12px;font-size:13px;color:var(--text-muted);">
+    📐 <strong>机械结构图纸与更多附件：</strong>
+    <a href="docs/datasheets/DC-AR0234-65MM-2950V1_Drawing_Pinout.pdf" target="_blank" style="color:var(--primary);">德创信 22Pin 模组尺寸与引脚图.pdf</a> ·
+    <a href="docs/datasheets/DECXIN_3478V1_123deg_Drawing.pdf" target="_blank" style="color:var(--primary);">德创信 3478V1 123° 结构图纸.pdf</a><br/>
     🛠️ <strong>本地驱动、手册与双板设备树源码直达：</strong>
     <a href="docs/05_sc233hgs_rk3588s_dual_board_and_lens_manual.md" target="_blank" style="color:var(--primary);">05_双板方案与镜头全书.md</a> ·
     <a href="rk_official_ref/camemake_sc233hgs_regs.inc" target="_blank" style="color:var(--primary);">camemake_sc233hgs_regs.inc (真机初始化表)</a> ·
@@ -219,9 +243,9 @@ window.PORTAL_DATA.tab9 = `
 </div>
 
 <div class="card">
-  <h3>三、<code class="inline">SC233HGS</code> 适配模组实时筛选库（6 大真实渠道横向对比）</h3>
+  <h3>三、<code class="inline">SC233HGS</code> 适配模组实时筛选库（7 大真实渠道横向对比）</h3>
   <div class="filter-bar">
-    <button class="pill-btn active" onclick="filterCams('all', this)">全部 SC233HGS 推荐渠道 (6款)</button>
+    <button class="pill-btn active" onclick="filterCams('all', this)">全部 SC233HGS 推荐渠道 (7款)</button>
     <button class="pill-btn" onclick="filterCams('color', this)">🌈 彩色版 (-CS · 支持真彩点云)</button>
     <button class="pill-btn" onclick="filterCams('mono', this)">⬛ 黑白版 (-MS · 免调色高信噪比)</button>
     <button class="pill-btn" onclick="filterCams('easy', this)">🟢 低门槛快速落地款</button>
@@ -241,6 +265,13 @@ window.PORTAL_DATA.tab9 = `
       </thead>
       <tbody id="camTableBody"></tbody>
     </table>
+  </div>
+
+  <div class="alert alert-info" style="margin-top:14px;margin-bottom:0;">
+    <strong>📌 合众恒跃 <code class="inline">HZ-RK3576</code> 极细同轴子模组 <code class="inline">20Pin I-PEX (J1)</code> 引脚速查与鲁班猫 4 <code class="inline">CAM0</code> 对接映射：</strong><br/>
+    • <strong>MIPI 2-Lane 高速对：</strong> <code class="inline">J1-1/2 = D1P/D1N</code>（接鲁班猫 Pin16/17） · <code class="inline">J1-4/5 = D0P/D0N</code>（接鲁班猫 Pin10/11） · <code class="inline">J1-7/8 = CLKP/CLKN</code>（接鲁班猫 Pin13/14） · <code class="inline">J1-3,6,9,11,15 = GND</code>。<br/>
+    • <strong>时钟 / 控制 / 同步：</strong> <code class="inline">J1-10 = CAM_CLK0 (MCLK)</code>（接鲁班猫 Pin1） · <code class="inline">J1-12/13 = 1.8V I2C SCL/SDA</code>（接鲁班猫 Pin4/5） · <code class="inline">J1-14 = RST</code>（接鲁班猫 Pin3） · <strong><code class="inline">J1-16 = MIPI_FSYNC</code>（接旋转雷达 10k+15k 分压触发脉冲！）</strong>。<br/>
+    • <strong>单电源供电：</strong> <code class="inline">J1-18/19/20 = +3.3V_CAM</code>（直连鲁班猫 Pin21/22 的 <code class="inline">VCC3V3_SYS</code>，子模组内已含 2.8V/1.8V/1.2V LDO！）；切记换拧 <code class="inline">f=1.5mm</code> M12 鱼眼以将裁方视场从 <code class="inline">96.6°</code> 提升至 <code class="inline">137.5°</code>。
   </div>
 </div>
 

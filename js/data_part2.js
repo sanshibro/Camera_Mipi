@@ -32,14 +32,14 @@ window.PORTAL_DATA.sc233BoardPlans = {
     dtsFile: "rk_official_ref/lubancat4_cam0_sc233hgs_overlay.dts"
   },
   shiyuan_coax: {
-    title: "方案 L2/R2（紧凑穿线定制）：鲁班猫 4 或 瑞莎 5C + 视元智能拆机 SC233HGS 极细同轴圆头子模组",
-    tag: "🧵 Φ18mm 超小圆头 · 极细圆线耐三维旋转穿孔",
-    summary: "针对机械空间极度局促、扁平 FPC 排线不好穿孔的结构：只向视元智能单买拆机 SC233HGS 同轴相机头（不买其 BMI270 和 RK3576 板），转接到你的 RK3588S 上。",
+    title: "方案 L2/R2（极细同轴穿线）：鲁班猫 4 或 瑞莎 5C + 合众恒跃 20Pin I-PEX / 视元智能 拆机 SC233HGS 极细同轴子模组",
+    tag: "🧵 极细圆线耐三维旋转穿孔 · 合众恒跃 20P 引脚全公开",
+    summary: "针对机械空间极度局促、扁平 FPC 排线不好穿孔的结构：优先向【合众恒跃】单买 HZ-RK3576 配套的 20Pin I-PEX SC233HGS 极细同轴子模组（引脚 100% 公开且自带 3.3V LDO），或向【视元智能】单买拆机圆头（不买其 RK3576 主板）。",
     hwSteps: `
       <ul>
-        <li><strong>极细同轴线束优势：</strong> 采用 AWG40 级<strong>独立金属屏蔽同轴圆线</strong>（整束线径仅 2~3mm），抗电磁干扰且支持三维扭转弯折，拉长到 25~35cm 依然稳跑高速 MIPI。</li>
-        <li><strong>下单前必向视元客服拿齐的 3 项资料：</strong> ① 同轴线末端 BTB 连接器型号与<strong>完整引脚定义图（Pinout）</strong>；② 核实引出的是 <strong>2-Lane（<code class="inline">0x3018=0x3a</code>）还是 4-Lane（<code class="inline">0x3018=0x7a</code>）</strong> 及相机头内是否含 LDO；③ 索取其 RK3588 产品线同款的 <strong><code class="inline">ISP30 .json</code> 调优文件</strong>。</li>
-        <li><strong>转接与视场处理：</strong> 画一块《鲁班猫 30P BTB（或瑞莎 22P）↔ 视元同轴 BTB + 雷达同步座》小板（若圆头内无 LDO，板上补 3 颗 SOT23-5 超小 LDO 输出 <code class="inline">2.8V/1.8V/1.2V</code>）。其原装 <code class="inline">206°×117°</code> 镜头经驱动裁取中心 <code class="inline">1200×1200</code> 后即为 <strong><code class="inline">117°×117°</code> 纯正方视场</strong>！</li>
+        <li><strong>首选合众恒跃 20Pin I-PEX 子模组（零盲猜）：</strong> 规格书第 7 页完整公开 <code class="inline">J1 (20Pin I-PEX)</code> 引脚序：<code class="inline">Pin1/2=D1P/N</code>、<code class="inline">Pin4/5=D0P/N</code>、<code class="inline">Pin7/8=CLKP/N</code>、<code class="inline">Pin10=MCLK</code>、<code class="inline">Pin12/13=1.8V I2C</code>、<code class="inline">Pin14=RST</code>、<strong><code class="inline">Pin16=MIPI_FSYNC</code>（原生引出硬触发！）</strong>、<strong><code class="inline">Pin18~20=+3.3V_CAM</code>（子板内置 2.8V/1.8V/1.2V LDO，与鲁班猫 4 3.3V 供电天然匹配！）</strong>。</li>
+        <li><strong>合众恒跃镜头必改项：</strong> 其原装 <code class="inline">f=2.2mm</code> 鱼眼裁方 <code class="inline">1200×1200</code> 后视场角仅 <code class="inline">96.6°×96.6°</code>；下单嘱咐厂家<strong>不要点死镜头胶</strong>，到手拧下换装 <code class="inline">f=1.5mm (1/2.5" IR650)</code> M12 鱼眼，视场角立变黄金 <strong><code class="inline">137.5°×137.5°</code></strong>！</li>
+        <li><strong>备选视元智能圆头：</strong> 原装 <code class="inline">f≈1.84mm</code> 镜头裁方后即 <code class="inline">117°×117°</code>，但无公开引脚表——下单前必须向客服索取末端 BTB 完整引脚图及 RK3588 <code class="inline">ISP30 .json</code>。</li>
       </ul>
     `,
     dtsFile: "rk_official_ref/lubancat4_cam0_sc233hgs_overlay.dts"
