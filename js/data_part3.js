@@ -11,9 +11,13 @@ window.PORTAL_DATA.tab6 = `
 </div>
 
 <div class="card">
-  <h3>一、<code class="inline">SC233HGS</code> 接入 RK3588S (<code class="inline">ISP30</code>) 的三级破局路线（按需二选一/三选一）</h3>
+  <h3>一、<code class="inline">SC233HGS</code> 接入 RK3588S (<code class="inline">ISP30</code>) 的全网排查结论与三级破局路线</h3>
+  <div class="alert alert-danger" style="margin-bottom:12px;">
+    <strong>🔍 五大官方/开源仓库实测核查结论（无公开现成 <code class="inline">sc233hgs</code> JSON）：</strong><br/>
+    已逐库遍历 <strong>① 瑞芯微官方 <code class="inline">camera_engine_rkaiq v6.0x31.0</code>（共 178 个 IQ，<code class="inline">isp3x</code> 仅 10 款卷帘芯片）</strong>、<strong>② 野火 <code class="inline">LubanCat/camera_engine_rkaiq</code>（108 个 IQ）</strong>、<strong>③ 瑞莎 <code class="inline">radxa-pkg/rockchip-iqfiles</code>（RK3588 目录仅 <code class="inline">ar0234</code> 一款全局快门）</strong>、<strong>④ Khadas/Mixtile SDK（145/112 个 IQ）</strong> 及 <strong>⑤ 开源驱动源头 <code class="inline">Camemake</code></strong>——目前公开库均无现成 <code class="inline">sc233hgs</code> IQ 文件（仅存在于商业模组厂私库中）。
+  </div>
   <div class="alert alert-warn" style="margin-bottom:16px;">
-    <strong>⚠️ 再次提醒跨代红线：</strong> 鲁班猫 4 V1 与瑞莎 ROCK 5C 的 RK3588S 内置的是 <strong><code class="inline">ISP30 (scene_isp30)</code></strong>，而视元智能那块小板 RK3576 内置的是 <strong><code class="inline">ISP39</code></strong>。如果卖家发给你的是 RK3576 版的 <code class="inline">.json</code>，拷到 RK3588S 上会因结构体版本不匹配直接报错拒绝加载！请按下面三级策略稳妥落地：
+    <strong>⚠️ 跨代不兼容红线：</strong> 鲁班猫 4 V1 与瑞莎 ROCK 5C 的 RK3588S 内置的是 <strong><code class="inline">ISP30 (scene_isp30)</code></strong>，而视元智能那块小板 RK3576 内置的是 <strong><code class="inline">ISP39</code></strong>。两代结构体不互通，请按下面三级免暗室策略稳妥落地：
   </div>
 
   <div class="grid-3" style="margin-bottom:0;">

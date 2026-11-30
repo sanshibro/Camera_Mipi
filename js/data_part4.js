@@ -111,25 +111,33 @@ window.PORTAL_DATA.tab9 = `
 
 <div class="card">
   <h3>一、本地工程资料包一键直达（均已保存在你的本地磁盘与 GitHub 仓库中）</h3>
-  <div class="grid-3">
+  <div class="grid-2" style="margin-bottom:10px;">
+    <a href="docs/datasheets/SmartSens_SC233HGS_Datasheet_V1.4.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1px solid var(--primary);background:var(--primary-dim);display:block;">
+      <span class="badge badge-ok">最新芯片手册 · V1.4 PDF</span>
+      <h4 style="margin:8px 0 4px;color:var(--primary);">SmartSens SC233HGS Datasheet V1.4</h4>
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">思特威官方 V1.4 正式版数据手册（最新归档），公网网页可直接点击在线查阅。</p>
+    </a>
     <a href="docs/datasheets/SmartSens_SC233HGS_Datasheet_V0.2_CN.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1px solid var(--primary);background:var(--primary-dim);display:block;">
-      <span class="badge badge-ok">核心芯片手册 · 36页 PDF</span>
-      <h4 style="margin:8px 0 4px;color:var(--primary);">SmartSens SC233HGS 数据手册 V0.2</h4>
+      <span class="badge badge-ok">中文芯片手册 · V0.2 PDF</span>
+      <h4 style="margin:8px 0 4px;color:var(--primary);">SmartSens SC233HGS 数据手册 V0.2 (中文版)</h4>
       <p style="margin:0;font-size:12.5px;color:var(--text-muted);">含 48-pin CSP 引脚定义、I2C/MIPI 寄存器、FSYNC/Slave 外触发时序、Group Hold 与 CRA 曲线。</p>
     </a>
+  </div>
+  <div class="grid-2">
     <a href="docs/datasheets/ShiYuan_RK3576_EGO_QuadCam_Brief.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elev);display:block;">
       <span class="badge">同轴模组参考 · 4页 PDF</span>
       <h4 style="margin:8px 0 4px;">视元智能 EGO 四目模组规格书</h4>
       <p style="margin:0;font-size:12.5px;color:var(--text-muted);">极细同轴圆头子模组（1920×1200 · 206°×117°）实物形态与参数参照。</p>
     </a>
-    <a href="docs/05_sc233hgs_rk3588s_dual_board_and_lens_manual.md" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elev);display:block;">
-      <span class="badge badge-warn">完整离线报告 · Markdown</span>
-      <h4 style="margin:8px 0 4px;">RK3588S × SC233HGS 双板与镜头全书</h4>
-      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">独立汇总文档，方便直接在 VS Code / Typora 中阅读或导出打印。</p>
+    <a href="docs/datasheets/EmbedFire_LubanCat4_Hardware_Spec_V1.2.1.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elev);display:block;">
+      <span class="badge badge-warn">主板官方规格书 · 38页 PDF</span>
+      <h4 style="margin:8px 0 4px;">野火鲁班猫 4 硬件规格书 V1.2.1</h4>
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">含 EBF410116V1R0 版本变动、40Pin 引脚图及 AXE530127D 30Pin BTB 摄像头座说明。</p>
     </a>
   </div>
   <div style="margin-top:12px;font-size:13px;color:var(--text-muted);">
-    🛠️ <strong>本地驱动与双板设备树源码直达：</strong>
+    🛠️ <strong>本地驱动、手册与双板设备树源码直达：</strong>
+    <a href="docs/05_sc233hgs_rk3588s_dual_board_and_lens_manual.md" target="_blank" style="color:var(--primary);">05_双板方案与镜头全书.md</a> ·
     <a href="rk_official_ref/camemake_sc233hgs_regs.inc" target="_blank" style="color:var(--primary);">camemake_sc233hgs_regs.inc (真机初始化表)</a> ·
     <a href="rk_official_ref/lubancat4_cam0_sc233hgs_overlay.dts" target="_blank" style="color:var(--primary);">lubancat4_cam0_sc233hgs_overlay.dts (鲁班猫4 DTS)</a> ·
     <a href="rk_official_ref/radxa_rock5c_sc233hgs_overlay.dts" target="_blank" style="color:var(--primary);">radxa_rock5c_sc233hgs_overlay.dts (瑞莎5C DTS)</a> ·
