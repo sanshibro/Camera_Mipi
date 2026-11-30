@@ -1,170 +1,100 @@
 /dts-v1/;
 /plugin/;
 
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+
 /*
  * LubanCat-4 V1 (v1r1, RK3588S) CAM0 + SmartSens SC233HGS (1920x1200 / 1200x1200 Global Shutter)
  * -----------------------------------------------------------------------------------------------
- * Hardware Notes:
- * 1. Use CAM0 (AXE530127D 30-Pin 0.4mm BTB, I2C3, csi2_dphy0 -> mipi2_csi2 -> rkcif_mipi_lvds2 -> rkisp0_vir0).
- *    Avoid CAM2 on LubanCat-4 v1r1 due to factory reset/pwdn GPIO swap!
- * 2. I2C 7-bit address: 0x30 (when SID pin C4 is LOW / floating with internal pull-down; 0x32 if pulled HIGH).
- * 3. LubanCat-4 CAM0 I2C3 & GPIO levels are natively 1.8V, matching SC233HGS DOVDD = 1.8V without level shifters!
- * 4. Clock Note:
- *    - Bare 30-Pin / Micro-Coax head (no onboard crystal): use RK3588S <&cru CLK_MIPI_CAMARAOUT_M3> (24MHz).
- *    - 22-Pin RPi-style module WITH onboard 24MHz/27MHz active crystal: DO NOT drive SoC MCLK into crystal out!
- *      Leave MCLK disconnected on adapter or mux pin as input, and point clocks to a fixed-clock node.
- * 5. External LiDAR Sync: Connect rotating LiDAR sync pulse (1.8V logic!) to SC233HGS FSYNC (D3) or EFSYNC (B5).
+ * Verified against official EmbedFire rk3588s-lubancat-4-csi.dtsi:
+ * 1. CAM0 physical connector: Panasonic AXE530127D (30-Pin 0.4mm BTB).
+ *     Bus & PHY path: &i2c1 (i2c1m2_xfer) -> &csi2_dcphy0 -> &mipi0_csi2 -> &rkcif_mipi_lvds -> &rkisp0_vir0.
+ *     Reset GPIO: <&gpio1 RK_PA4 GPIO_ACTIVE_LOW>, Power-Down/Enable: <&gpio1 RK_PA3 GPIO_ACTIVE_HIGH>.
+ *     (Avoid CAM2 on LubanCat-4 v1r1 due to factory GPIO3_A6 / GPIO4_A0 swap!)
+ * 2. I2C 7-bit address: 0x30 (SID pin C4 LOW default; 0x32 if pulled HIGH). Chip ID @ 0x3107 = 0xCB61.
+ * 3. Clock Selection:
+ *    - Bare head / Micro-Coax without onboard crystal: use <&ext_cam_24m_clk> (24MHz) from base DTSI.
+ *    - 22-Pin RPi-style module WITH onboard 27MHz crystal: disconnect MCLK wire and use <&sc233_27m_clk> below.
+ * 4. External LiDAR Sync (No BMI270): Connect rotating LiDAR sync pulse (divided to 1.8V!) to FSYNC (Pin D3).
  */
 
-&i2c3 {
-	status = "okay";
-	#address-cells = <1>;
-	#size-cells = <0>;
-
-	/* Disable default camera nodes on CAM0 if present in base DTB */
-	/delete-node/ ov5648@36;
-	/delete-node/ imx415@1a;
-	/delete-node/ gc2053@37;
-
-	sc233hgs_cam0: sc233hgs@30 {
-		compatible = "smartsens,sc233hgs";
-		status = "okay";
-		reg = <0x30>;
-
-		/* Case A: Module uses RK3588S 24MHz MCLK output on CAM0 */
-		clocks = <&cru CLK_MIPI_CAMARAOUT_M3>;
-		clock-names = "xvclk";
-		pinctrl-names = "default";
-		pinctrl-0 = <&mipim0_camera3_clk>;
-
-		/* LubanCat-4 CAM0 Power & Reset GPIOs (1.8V domain) */
-		power-domains = <&power RK3588_PD_VI>;
-		reset-gpios = <&gpio1 11 GPIO_ACTIVE_LOW>; /* GPIO1_B3: XSHUTDN active low */
-		pwdn-gpios  = <&gpio1 12 GPIO_ACTIVE_LOW>; /* GPIO1_B4: optional LDO enable */
-
-		/* Rockchip RKAIQ ISP30 Module Metadata -> loads /etc/iqfiles/sc233hgs_default_default.json */
-		rockchip,camera-module-index = <0>;
-		rockchip,camera-module-facing = "back";
-		rockchip,camera-module-name = "default";
-		rockchip,camera-module-lens-name = "default";
-
-		port {
-			sc233hgs_cam0_out: endpoint {
-				remote-endpoint = <&csidphy0_in_sc233>;
-				/* Use <1 2 3 4> for 4-Lane (0x3018=0x7a), or <1 2> for 2-Lane micro-coax (0x3018=0x3a) */
-				data-lanes = <1 2 3 4>;
+/ {
+	fragment@0 {
+		target-path = "/";
+		__overlay__ {
+			sc233_27m_clk: sc233hgs-external-27m-clock {
+				compatible = "fixed-clock";
+				#clock-cells = <0>;
+				clock-frequency = <27000000>;
+				clock-output-names = "sc233_27m_clk";
 			};
 		};
 	};
-};
 
-&csi2_dphy0_hw {
-	status = "okay";
-};
-
-&csi2_dphy0 {
-	status = "okay";
-
-	ports {
-		#address-cells = <1>;
-		#size-cells = <0>;
-
-		port@0 {
-			reg = <0>;
+	fragment@1 {
+		target = <&i2c1>;
+		__overlay__ {
+			status = "okay";
 			#address-cells = <1>;
 			#size-cells = <0>;
 
-			csidphy0_in_sc233: endpoint@1 {
-				reg = <1>;
-				remote-endpoint = <&sc233hgs_cam0_out>;
-				data-lanes = <1 2 3 4>;
-			};
-		};
+			dcphy0_sc233hgs: sc233hgs@30 {
+				compatible = "smartsens,sc233hgs";
+				status = "okay";
+				reg = <0x30>;
 
-		port@1 {
-			reg = <1>;
-			#address-cells = <1>;
-			#size-cells = <0>;
+				/* Use <&sc233_27m_clk> for 22Pin module w/ 27MHz crystal, or <&ext_cam_24m_clk> for bare head */
+				clocks = <&sc233_27m_clk>;
+				clock-names = "xvclk";
 
-			csidphy0_out: endpoint@0 {
-				reg = <0>;
-				remote-endpoint = <&mipi2_csi2_input>;
-			};
-		};
-	};
-};
+				dovdd-supply = <&cam_dovdd>; /* 1.8V */
+				avdd-supply  = <&cam_avdd>;  /* 2.8V */
+				dvdd-supply  = <&cam_dvdd>;  /* 1.2V */
+				pwdn-gpios   = <&gpio1 RK_PA3 GPIO_ACTIVE_HIGH>;
+				reset-gpios  = <&gpio1 RK_PA4 GPIO_ACTIVE_LOW>; /* XSHUTDN active low */
 
-&mipi2_csi2 {
-	status = "okay";
+				/* Matches /etc/iqfiles/sc233hgs_default_default.json */
+				rockchip,camera-module-index = <0>;
+				rockchip,camera-module-facing = "back";
+				rockchip,camera-module-name = "default";
+				rockchip,camera-module-lens-name = "default";
 
-	ports {
-		#address-cells = <1>;
-		#size-cells = <0>;
-
-		port@0 {
-			reg = <0>;
-			mipi2_csi2_input: endpoint@1 {
-				reg = <1>;
-				remote-endpoint = <&csidphy0_out>;
-			};
-		};
-
-		port@1 {
-			reg = <1>;
-			mipi2_csi2_output: endpoint@0 {
-				reg = <0>;
-				remote-endpoint = <&cif_mipi2_in0>;
+				port {
+					sc233hgs_dcphy0_out: endpoint {
+						remote-endpoint = <&dcphy0_in_sc233hgs>;
+						/* <1 2 3 4> for 4-Lane (0x3018=0x7a); <1 2> for 2-Lane micro-coax (0x3018=0x3a) */
+						data-lanes = <1 2 3 4>;
+						link-frequencies = /bits/ 64 <270000000>;
+					};
+				};
 			};
 		};
 	};
-};
 
-&rkcif {
-	status = "okay";
-};
-
-&rkcif_mipi_lvds2 {
-	status = "okay";
-
-	port {
-		cif_mipi2_in0: endpoint {
-			remote-endpoint = <&mipi2_csi2_output>;
+	fragment@2 {
+		target = <&csi2_dcphy0>;
+		__overlay__ {
+			status = "okay";
+			ports {
+				port@0 {
+					dcphy0_in_sc233hgs: endpoint@8 {
+						reg = <8>;
+						remote-endpoint = <&sc233hgs_dcphy0_out>;
+						data-lanes = <1 2 3 4>;
+					};
+				};
+			};
 		};
 	};
-};
 
-&rkcif_mipi_lvds2_sditf {
-	status = "okay";
-
-	port {
-		mipi_lvds2_sditf: endpoint {
-			remote-endpoint = <&isp0_vir0>;
-		};
-	};
-};
-
-&rkcif_mmu {
-	status = "okay";
-};
-
-&rkisp0 {
-	status = "okay";
-};
-
-&isp0_mmu {
-	status = "okay";
-};
-
-&rkisp0_vir0 {
-	status = "okay";
-
-	port {
-		#address-cells = <1>;
-		#size-cells = <0>;
-
-		isp0_vir0: endpoint@0 {
-			reg = <0>;
-			remote-endpoint = <&mipi_lvds2_sditf>;
-		};
-	};
+	fragment@3  { target = <&mipi_dcphy0>;           __overlay__ { status = "okay"; }; };
+	fragment@4  { target = <&mipi0_csi2>;            __overlay__ { status = "okay"; }; };
+	fragment@5  { target = <&rkcif>;                 __overlay__ { status = "okay"; }; };
+	fragment@6  { target = <&rkcif_mmu>;             __overlay__ { status = "okay"; }; };
+	fragment@7  { target = <&rkcif_mipi_lvds>;       __overlay__ { status = "okay"; }; };
+	fragment@8  { target = <&rkcif_mipi_lvds_sditf>; __overlay__ { status = "okay"; }; };
+	fragment@9  { target = <&rkisp0>;                __overlay__ { status = "okay"; }; };
+	fragment@10 { target = <&isp0_mmu>;              __overlay__ { status = "okay"; }; };
+	fragment@11 { target = <&rkisp0_vir0>;           __overlay__ { status = "okay"; }; };
 };

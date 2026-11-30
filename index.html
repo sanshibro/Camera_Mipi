@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RK3588S (鲁班猫4 / 瑞莎5C) × SC233HGS &amp; AR0234 全局快门相机 × FAST-LIVO 全栈门户</title>
+  <title>RK3588S (鲁班猫4 V1 / 瑞莎 ROCK 5C) × 思特威 SC233HGS × FAST-LIVO 全栈实战门户</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -11,24 +11,22 @@
     <!-- 左侧导航栏 -->
     <aside class="sidebar">
       <div class="brand">
-        <span class="brand-badge">Embedded Vision × SLAM v2.0</span>
-        <h1>RK3588S 全局快门相机开发全书</h1>
-        <p>面向旋转激光雷达 + FAST-LIVO2<br/>鲁班猫4 V1 / 瑞莎5C × SC233HGS &amp; AR0234</p>
+        <span class="brand-badge">RK3588S × SC233HGS · SLAM</span>
+        <h1>全局快门相机全栈开发门户</h1>
+        <p>面向旋转激光雷达 + FAST-LIVO2<br/>鲁班猫 4 V1 &amp; 瑞莎 ROCK 5C 双板全案</p>
       </div>
 
       <ul class="nav-list" id="navList">
-        <li><button class="nav-btn active" data-tab="tab1"><span class="nav-num">01</span><span>全局定型：芯片选型、鲁班猫4 V1与AR0234深度体检</span></button></li>
-        <li><button class="nav-btn" data-tab="tab2"><span class="nav-num">02</span><span>零基础课堂：MIPI / ISP / V4L2 / RKAIQ 与能力边界</span></button></li>
-        <li><button class="nav-btn" data-tab="tab3"><span class="nav-num">03</span><span>IQ文件解剖：ar0234 JSON 逐段精读与未适配破局</span></button></li>
-        <li><button class="nav-btn" data-tab="tab4"><span class="nav-num">04</span><span>硬件与驱动：30Pin转接、12MHz陷阱、ROI裁剪与DTS</span></button></li>
-        <li><button class="nav-btn" data-tab="tab5"><span class="nav-num">05</span><span>硬同步与ROS：旋转雷达亚毫秒触发同步与零拷贝采图</span></button></li>
-        <li><button class="nav-btn" data-tab="tab6"><span class="nav-num">06</span><span>光学实验室：交互式鱼眼 FOV + 成像圈 + 裁剪模拟器</span></button></li>
-        <li><button class="nav-btn" data-tab="tab7"><span class="nav-num">07</span><span>相机选型库：全局快门模组对比与淘宝采购指南</span></button></li>
-        <li><button class="nav-btn" data-tab="tab8"><span class="nav-num">08</span><span>作战路线图：6阶段从零到跑通 FAST-LIVO 进度看板</span></button></li>
-        <li><button class="nav-btn" data-tab="tab9"><span class="nav-num">09</span><span>接口扫盲与免画板：BTB/FPC图解、4捆电线与瑞莎AC020直连</span></button></li>
-        <li><button class="nav-btn" data-tab="tab10"><span class="nav-num">10</span><span>🆕 CMOS图解百科：结合SC233HGS手册与生活举例精讲</span></button></li>
-        <li><button class="nav-btn" data-tab="tab11"><span class="nav-num">11</span><span>🆕 SC233HGS双板全案：鲁班猫4与瑞莎5C开发全流程</span></button></li>
-        <li><button class="nav-btn" data-tab="tab12"><span class="nav-num">12</span><span>🆕 镜头手册与淘宝店：本地PDF资料库与源头店铺名录</span></button></li>
+        <li><button class="nav-btn active" data-tab="tab1"><span class="nav-num">01</span><span>全局定型：RK3588S双板对比与SC233HGS架构锁定</span></button></li>
+        <li><button class="nav-btn" data-tab="tab2"><span class="nav-num">02</span><span>零基础管道课：MIPI / VICAP / RKISP / V4L2 / RKAIQ</span></button></li>
+        <li><button class="nav-btn" data-tab="tab3"><span class="nav-num">03</span><span>CMOS深度百科：结合SC233HGS手册与生活举例精讲</span></button></li>
+        <li><button class="nav-btn" data-tab="tab4"><span class="nav-num">04</span><span>接口扫盲与双板接线：瑞莎免画板与鲁班猫转接全案</span></button></li>
+        <li><button class="nav-btn" data-tab="tab5"><span class="nav-num">05</span><span>内核驱动与DTS：开源初始化表、方形裁剪与双板设备树</span></button></li>
+        <li><button class="nav-btn" data-tab="tab6"><span class="nav-num">06</span><span>ISP30调优破局：黑白免调色、彩色JSON与减法参数</span></button></li>
+        <li><button class="nav-btn" data-tab="tab7"><span class="nav-num">07</span><span>雷达硬同步与ROS：FSYNC触发、STROBE中点与零拷贝</span></button></li>
+        <li><button class="nav-btn" data-tab="tab8"><span class="nav-num">08</span><span>光学实验室：SC233HGS鱼眼仿真与裁剪寄存器生成</span></button></li>
+        <li><button class="nav-btn" data-tab="tab9"><span class="nav-num">09</span><span>镜头手册与淘宝店：本地PDF资料库与适配店铺名录</span></button></li>
+        <li><button class="nav-btn" data-tab="tab10"><span class="nav-num">10</span><span>作战路线图：双主板 × SC233HGS 十五步落地看板</span></button></li>
       </ul>
 
       <div class="sidebar-footer">
@@ -55,8 +53,6 @@
       <section class="tab-panel" id="tab8"></section>
       <section class="tab-panel" id="tab9"></section>
       <section class="tab-panel" id="tab10"></section>
-      <section class="tab-panel" id="tab11"></section>
-      <section class="tab-panel" id="tab12"></section>
     </main>
   </div>
 
