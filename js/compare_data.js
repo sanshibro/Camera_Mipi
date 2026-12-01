@@ -23,6 +23,22 @@ window.COMPARE_DATA = {
     },
     {
       sensor: "SC233HGS",
+      tag: "RK3588 ISP30 适配版 IQ · 640KB JSON",
+      title: "sc233hgs_default_default.json (SLAM 魔改就绪版)",
+      meta: "已按 SC233HGS 线性增益律 (64×)、BLC=256 与鱼眼线性光度预校准，可直接放进 /etc/iqfiles/",
+      url: "rk_official_ref/sc233hgs_default_default.json",
+      primary: true
+    },
+    {
+      sensor: "AR0234CS",
+      tag: "RK3588 ISP30 原生开源 IQ · 642KB JSON",
+      title: "ar0234_default_default.json (Radxa 原版)",
+      meta: "瑞莎官方 RK3588 ISP30 原始全彩标定文件（全文无芯片ID锁，可直接下载使用或对比）",
+      url: "rk_official_ref/ar0234_default_default.json",
+      primary: true
+    },
+    {
+      sensor: "SC233HGS",
       tag: "真机寄存器实测笔记 · Markdown",
       title: "Camemake SC233HGS 隐藏寄存器实测解析",
       meta: "13.9 KB · 补齐公开手册未披露的 1/16 行曝光公式、0x2100 帧边沿与折点 HDR 开关",
