@@ -208,9 +208,9 @@
       <a href="#sec-summary">① 拍板结论</a>
       <a href="#sec-pdfs">② 官方手册下载</a>
       <a href="#sec-chips">③ 芯片22项官方参数</a>
-      <a href="#sec-sc233">④ SC233HGS 模组与价格(7款)</a>
+      <a href="#sec-sc233">④ SC233HGS 模组与价格(8款)</a>
       <a href="#sec-ar0234">⑤ AR0234CS 模组与价格(7款)</a>
-      <a href="#sec-matrix">⑥ 14款横向总表与并排PK</a>
+      <a href="#sec-matrix">⑥ 15款横向总表与并排PK</a>
       <a href="#sec-bom">⑦ 采购组合与预算</a>
     </nav>
     <div class="cmp-actions">
@@ -295,10 +295,10 @@
       </div>
     </section>
 
-    <!-- Section ④: SC233HGS 旗下 7 款成品模组详单 -->
+    <!-- Section ④: SC233HGS 旗下 8 款成品模组详单 -->
     <section class="card section-anchor" id="sec-sc233">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
-        <h3 style="margin:0;color:var(--primary);">四、<code class="inline">SC233HGS</code> 传感器成品模组全采集（共 7 款：含栋芯光电 ¥288.88 实拍款、德创信、奥唯思、合众恒跃等）</h3>
+        <h3 style="margin:0;color:var(--primary);">四、<code class="inline">SC233HGS</code> 传感器成品模组全采集（共 8 款：含仁恒 24Pin 图纸款、栋芯 ¥288.88 款、德创信、奥唯思等）</h3>
         <span class="badge">点击卡片右下角「加入并排对比」可在第六节同屏 PK</span>
       </div>
       <p style="font-size:13.5px;color:var(--text-muted);margin-top:0;">
@@ -319,26 +319,26 @@
       <div class="mod-grid" id="ar0234ModGrid"></div>
     </section>
 
-    <!-- Section ⑥: 14 款全系模组横向对比总表 + 勾选模组同屏并排 PK -->
+    <!-- Section ⑥: 15 款全系模组横向对比总表 + 勾选模组同屏并排 PK -->
     <section class="card section-anchor" id="sec-matrix">
-      <h3>六、全系 14 款成品模组同台横向对比矩阵 &amp; 任意勾选并排 PK 器</h3>
+      <h3>六、全系 15 款成品模组同台横向对比矩阵 &amp; 任意勾选并排 PK 器</h3>
 
       <!-- 动态勾选并排 PK 面板 -->
       <div style="background:var(--bg-elev);border:1px solid var(--primary);border-radius:12px;padding:16px;margin-bottom:20px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
           <div>
             <strong style="color:var(--primary);font-size:15px;">⚖️ 重点候选模组并排逐项 PK 台</strong>
-            <span style="font-size:12.5px;color:var(--text-muted);margin-left:8px;">（已默认载入最具代表性的 4 款热门型号；你可在上方卡片或下方总表自由勾选/取消任意 2~5 款模组实时对比）</span>
+            <span style="font-size:12.5px;color:var(--text-muted);margin-left:8px;">（已默认载入最具代表性的 5 款热门型号；你可在上方卡片或下方总表自由勾选/取消任意模组实时对比）</span>
           </div>
-          <button class="btn-link secondary" onclick="resetDefaultCompare()">重置默认 4 款热门 PK</button>
+          <button class="btn-link secondary" onclick="resetDefaultCompare()">重置默认 5 款热门 PK</button>
         </div>
         <div class="table-wrap" id="sideBySideWrap"></div>
       </div>
 
-      <!-- 14 款总表筛选栏 -->
+      <!-- 15 款总表筛选栏 -->
       <div class="filter-bar">
-        <button class="pill-btn active" onclick="filterMatrix('all', this)">全部成品模组 (14款)</button>
-        <button class="pill-btn" onclick="filterMatrix('SC233HGS', this)">🟦 仅看 SC233HGS 模组 (7款)</button>
+        <button class="pill-btn active" onclick="filterMatrix('all', this)">全部成品模组 (15款)</button>
+        <button class="pill-btn" onclick="filterMatrix('SC233HGS', this)">🟦 仅看 SC233HGS 模组 (8款)</button>
         <button class="pill-btn" onclick="filterMatrix('AR0234CS', this)">🟩 仅看 AR0234CS 模组 (7款)</button>
         <button class="pill-btn" onclick="filterMatrix('easyPower', this)">🔌 单 3.3V 内置LDO易接款</button>
         <button class="pill-btn" onclick="filterMatrix('miniFlex', this)">🧵 超小体积/软排线/同轴款</button>
@@ -404,7 +404,7 @@
   <script>
     (function () {
       const D = window.COMPARE_DATA;
-      let selectedIds = ["sc-dongxin-dl0191", "sc-decxin-22p", "ar-decxin-3478v1", "ar-decxin-2950v1"];
+      let selectedIds = ["sc-renheng-24p", "sc-dongxin-dl0191", "sc-decxin-22p", "ar-decxin-3478v1", "ar-decxin-2950v1"];
       let currentMatrixFilter = "all";
       let priceSortedAsc = false;
 
@@ -644,7 +644,7 @@
       };
 
       window.resetDefaultCompare = function () {
-        selectedIds = ["sc-dongxin-dl0191", "sc-decxin-22p", "ar-decxin-3478v1", "ar-decxin-2950v1"];
+        selectedIds = ["sc-renheng-24p", "sc-dongxin-dl0191", "sc-decxin-22p", "ar-decxin-3478v1", "ar-decxin-2950v1"];
         renderAllCards();
         renderSideBySide();
         renderMatrixTable();
