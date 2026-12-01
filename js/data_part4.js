@@ -5,20 +5,20 @@ window.PORTAL_DATA = window.PORTAL_DATA || {};
  * ========================================================================= */
 window.PORTAL_DATA.cameras = [
   {
-    rank: "⭐ 免画板 22Pin 首选",
+    rank: "🏆 免画板+4P同步座首选",
     brand: "德创信 (DECXIN)",
-    model: "DC-SC233HGS 全局曝光 22PIN-4L 模组",
+    model: "DECXIN-3535V1 (SC233HGS 22PIN-4L 模组)",
     shop: "淘宝：深圳市德创信影像科技企业店",
-    sensor: "思特威 SC233HGS (彩色 -CS / 可询黑白)",
+    sensor: "思特威 SC233HGS (SID低电平 0x30 · 彩色/可询黑白)",
     color: "color",
     isp: "raw",
     res: "1920×1200 (阵列1928×1208，裁1200×1200)",
-    size: "25×24mm 刚性板 · 树莓派 22Pin 4-Lane",
-    trig: "支持 FSYNC/EFSYNC 硬触发 + STROBE",
-    price: "¥165 ~ ¥230",
+    size: "25×24mm 刚性板 · 树莓派5标准 22Pin-4L",
+    trig: "顶部自带 4Pin 1.25mm 卧式座 (1:TRG, 2:VSYNC, 3:STRB, 4:GND)",
+    price: "¥262 ~ ¥302 (含200°鱼眼)",
     rk_diff: "easy",
-    lens_match: "店内可代配 175°/200° 鱼眼，或自拧 f=1.5mm M12 鱼眼",
-    note: "可直接插【瑞莎 ROCK 5C + AC020 转接排线】实现零画板落地！也可接鲁班猫 4 转接小板。"
+    lens_match: "链接内可直接选 M12-166° 或 M12-200° 全景镜头，或自拧 f=1.5mm 鱼眼",
+    note: "封神硬件！直插【瑞莎 ROCK 5C + AC020 排线】实现零画板+零飞线落地！接鲁班猫 4 也仅需纯铜线无源转接板。"
   },
   {
     rank: "⭐ 黑白免调色极速款",
