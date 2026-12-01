@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SC233HGS vs AR0234CS 官方参数、数据手册与全系淘宝成品模组价格深度对比报告</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .cmp-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .cmp-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .cmp-nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .cmp-nav-links a:hover {
+      color: var(--primary);
+      background: var(--primary-dim);
+      border-color: var(--primary);
+    }
+    .cmp-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .cmp-container {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, var(--card) 0%, var(--bg-elev) 100%);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-banner h1 {
+      margin: 8px 0 10px;
+      font-size: 26px;
+      line-height: 1.35;
+    }
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .vs-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .vs-box.sc { border-top: 4px solid var(--primary); }
+    .vs-box.ar { border-top: 4px solid var(--success); }
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .pdf-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      padding: 15px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .pdf-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .pdf-card.highlight {
+      border-color: var(--primary);
+      background: var(--primary-dim);
+    }
+    .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(410px, 1fr));
+      gap: 16px;
+    }
+    .mod-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s;
+    }
+    .mod-card:hover { border-color: var(--primary); }
+    .mod-card.selected-cmp {
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-dim);
+    }
+    .price-tag {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--warn);
+    }
+    .kv-list {
+      margin: 12px 0;
+      padding: 0;
+      list-style: none;
+      font-size: 13px;
+    }
+    .kv-list li {
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 8px;
+    }
+    .kv-list li:last-child { border-bottom: none; }
+    .kv-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background: var(--primary-dim);
+      color: var(--primary);
+      transition: all 0.15s;
+    }
+    .btn-link:hover {
+      background: var(--primary);
+      color: #08101d;
+    }
+    .btn-link.secondary {
+      border-color: var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+    .btn-link.secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .win-sc {
+      background: rgba(56, 189, 248, 0.10);
+      border-left: 3px solid var(--primary);
+    }
+    .win-ar {
+      background: rgba(52, 211, 153, 0.10);
+      border-left: 3px solid var(--success);
+    }
+    .mod-thumb {
+      width: 100%;
+      max-height: 185px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin: 10px 0 4px;
+    }
+    .section-anchor { scroll-margin-top: 74px; }
+    @media (max-width: 920px) {
+      .vs-grid { grid-template-columns: 1fr; }
+      .mod-grid { grid-template-columns: 1fr; }
+      .cmp-container { padding: 16px 12px 60px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部吸顶快速导航栏 -->
+  <header class="cmp-topbar">
+    <nav class="cmp-nav-links">
+      <strong style="color:var(--primary);font-size:14px;margin-right:6px;">📊 双芯片与模组选型对比专页</strong>
+      <a href="#sec-summary">① 拍板结论</a>
+      <a href="#sec-pdfs">② 官方手册下载</a>
+      <a href="#sec-chips">③ 芯片22项官方参数</a>
+      <a href="#sec-sc233">④ SC233HGS 模组与价格(7款)</a>
+      <a href="#sec-ar0234">⑤ AR0234CS 模组与价格(7款)</a>
+      <a href="#sec-matrix">⑥ 14款横向总表与并排PK</a>
+      <a href="#sec-bom">⑦ 采购组合与预算</a>
+    </nav>
+    <div class="cmp-actions">
+      <button class="btn-link secondary" onclick="copyShareUrl()" id="copyUrlBtn">🔗 复制本页公网链接</button>
+      <button class="btn-link secondary" id="cmpThemeBtn">☀️ 切换浅色/深色</button>
+      <a class="btn-link" href="index.html">⬅ 打开 RK3588S 全栈开发门户</a>
+    </div>
+  </header>
+
+  <main class="cmp-container">
+    <!-- Hero & 核心拍板结论 -->
+    <section class="hero-banner section-anchor" id="sec-summary">
+      <span class="badge badge-ok">面向旋转激光雷达 + FAST-LIVO2 · RK3588S（鲁班猫 4 V1 / 瑞莎 ROCK 5C）硬件选型决策报告</span>
+      <h1>思特威 <code class="inline">SC233HGS</code> vs 安森美 <code class="inline">AR0234CS</code>：官方芯片参数、数据手册与全系淘宝模组价格全解</h1>
+      <p style="margin:0;color:var(--text-muted);font-size:14.5px;">
+        本页同时覆盖 <strong>① 芯片晶圆级官方数据手册 22 项硬核指标对比（附官方原版 PDF 在线阅读/下载）</strong> 与 <strong>② 两款传感器名下共 14 款主流成品摄像头模组的具体尺寸、接口供电、外触发引脚、RK3588 适配度及淘宝实测价格/直达链接</strong>，方便直接对照拍板。
+      </p>
+
+      <div class="vs-grid">
+        <div class="vs-box sc">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h3 style="margin:0;color:var(--primary);">🟦 思特威 SmartSens SC233HGS（国产新锐 BSI）</h3>
+            <span class="badge">淘宝模组 ¥163 ~ ¥368</span>
+          </div>
+          <ul style="margin:12px 0 0;padding-left:18px;font-size:13.5px;">
+            <li><strong>核心光电胜出项：</strong> 采用新一代 <strong>BSI 背照式全局快门架构</strong>，可见光灵敏度高达 <strong><code class="inline">8004 mV/lux·s</code>（彩色）/ <code class="inline">9200 mV/lux·s</code>（黑白）</strong>，约为 AR0234CS 的 <strong>2 倍</strong>！在旋转雷达强制 <code class="inline">≤3ms</code> 短曝光防运动模糊时，暗光信噪比优势极大。</li>
+            <li><strong>超低功耗与鱼眼亲和：</strong> 60fps 功耗仅 <strong><code class="inline">146mW</code></strong>（低约 40%）；全系 <strong><code class="inline">CRA = 15°</code></strong> 天然契合 M12 大广角鱼眼镜头；极细同轴圆线模组（合众恒跃 / 视元）生态丰富。</li>
+            <li><strong>工程注意点（IQ 文件）：</strong> 开源库暂无现成 RK3588 <code class="inline">ISP30</code> JSON。若买<strong>黑白版 (<code class="inline">-MS</code>)</strong> 免调色极速落地；若买<strong>彩色版 (<code class="inline">-CS</code>)</strong> 需下单时让卖家附送 RK3588 JSON 或借用 ar0234 JSON 改黑电平。</li>
+          </ul>
+        </div>
+
+        <div class="vs-box ar">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h3 style="margin:0;color:var(--success);">🟩 安森美 onsemi AR0234CS（成熟工业标杆 FSI）</h3>
+            <span class="badge badge-ok">淘宝模组 ¥198 ~ ¥450</span>
+          </div>
+          <ul style="margin:12px 0 0;padding-left:18px;font-size:13.5px;">
+            <li><strong>核心工程胜出项（开箱即用）：</strong> 瑞芯微 / 瑞莎 Linux 内核<strong>原生内置 <code class="inline">ar0234.c</code> 驱动</strong>，且开源仓库自带现成 <strong><code class="inline">ar0234_default_default.json</code>（RK3588 ISP30 专用）</strong>——完全不求卖家，插上就能出准彩画面！</li>
+            <li><strong>强光线性动态范围更高：</strong> 原生线性动态范围达 <strong><code class="inline">71.4 dB</code></strong>（高于 SC233HGS 线性模式的 <code class="inline">62.65 dB</code>），室外正午烈日与阴影交界处高光更不易过曝死白。</li>
+            <li><strong>神级现货模组：</strong> 德创信 <strong><code class="inline">DECXIN-3478V1</code>（¥245~¥298）</strong> 单 3.3V 供电、22Pin 4-Lane，且<strong>板边自带独立 3Pin 硬触发插座（STRB/TRG/GND）</strong>，落地阻力全网最低！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="alert alert-info" style="margin-top:16px;margin-bottom:0;font-size:13.5px;">
+        <strong>💡 光学完全兼容定心丸：</strong> 两颗芯片的靶面尺寸（均为 <strong><code class="inline">1/2.6"</code></strong>）、像元大小（均为 <strong><code class="inline">3.0 µm × 3.0 µm</code></strong>）及有效分辨率（均为 <strong><code class="inline">1920 × 1200</code></strong>）<strong>100% 分毫不差</strong>！无论最终拍板买哪一款，配套的 <strong><code class="inline">f = 1.5mm (1/2.5" 带 IR650)</code> M12 等距鱼眼镜头</strong>（居中裁 <code class="inline">1200×1200</code> 正方形后均为黄金 <code class="inline">137.5° × 137.5°</code> 视场角）完全通用，绝不重复浪费一分钱光学件！
+      </div>
+    </section>
+
+    <!-- Section ②: 官方数据手册与 CAD 图纸下载区 -->
+    <section class="card section-anchor" id="sec-pdfs">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <h3 style="margin:0;">二、官方数据手册（Datasheet）与模组 CAD 引脚图纸库（公网免登录一键打开/下载）</h3>
+        <span style="font-size:12.5px;color:var(--text-muted);">共归档 8 份权威原厂文档 · 点击卡片直接在新标签页预览或保存 PDF</span>
+      </div>
+      <div class="pdf-grid" id="pdfVaultGrid"></div>
+    </section>
+
+    <!-- Section ③: 芯片级 22 项官方参数对比表 -->
+    <section class="card section-anchor" id="sec-chips">
+      <h3>三、CMOS 传感器芯片级官方参数逐项精算对比（<code class="inline">SmartSens SC233HGS</code> vs <code class="inline">onsemi AR0234CS</code>）</h3>
+      <div class="filter-bar" id="chipFilterBar">
+        <button class="pill-btn active" onclick="filterChipSpecs('all', this)">全部 22 项官方参数</button>
+        <button class="pill-btn" onclick="filterChipSpecs('diff', this)">⚡ 仅看核心差异决胜项 (12项)</button>
+        <button class="pill-btn" onclick="filterChipSpecs('arch', this)">📐 靶面/帧率/架构</button>
+        <button class="pill-btn" onclick="filterChipSpecs('optical', this)">🌈 感光度/动态范围/CRA</button>
+        <button class="pill-btn" onclick="filterChipSpecs('interface', this)">🔌 接口/硬触发/功耗封装</button>
+        <button class="pill-btn" onclick="filterChipSpecs('rk3588', this)">🚀 RK3588驱动IQ与芯片价格</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:17%;">对比参数维度</th>
+              <th style="width:31%;">🟦 思特威 SmartSens SC233HGS（官方手册实标）</th>
+              <th style="width:31%;">🟩 安森美 onsemi AR0234CS（官方手册实标）</th>
+              <th style="width:21%;">胜出方与 SLAM 工程影响</th>
+            </tr>
+          </thead>
+          <tbody id="chipSpecBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section ④: SC233HGS 旗下 7 款成品模组详单 -->
+    <section class="card section-anchor" id="sec-sc233">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <h3 style="margin:0;color:var(--primary);">四、<code class="inline">SC233HGS</code> 传感器成品模组全采集（共 7 款：含栋芯光电 ¥288.88 实拍款、德创信、奥唯思、合众恒跃等）</h3>
+        <span class="badge">点击卡片右下角「加入并排对比」可在第六节同屏 PK</span>
+      </div>
+      <p style="font-size:13.5px;color:var(--text-muted);margin-top:0;">
+        涵盖淘宝/天猫现货<strong>刚性 22Pin 方板</strong>、<strong>双耳软排线分体小头（栋芯光电 <code class="inline">DL0191-G233H-V1.0</code>）</strong>、<strong>20Pin I-PEX 极细同轴圆线模组</strong>及 <strong>USB3.0 对比参照款</strong>：
+      </p>
+      <div class="mod-grid" id="sc233ModGrid"></div>
+    </section>
+
+    <!-- Section ⑤: AR0234CS 旗下 7 款成品模组详单 -->
+    <section class="card section-anchor" id="sec-ar0234">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <h3 style="margin:0;color:var(--success);">五、<code class="inline">AR0234CS</code> 传感器成品模组全采集（共 7 款：含德创信 3478V1 独立触发座款、2950V1 微型款、维也纳光电、Arducam 等）</h3>
+        <span class="badge badge-ok">天然共享 RK3588 开源驱动与 ar0234_default_default.json</span>
+      </div>
+      <p style="font-size:13.5px;color:var(--text-muted);margin-top:0;">
+        涵盖<strong>带独立 3Pin 硬触发插座的 22Pin 刚性板</strong>、<strong>18×17mm 超微型 30Pin 软排线裸头</strong>、<strong>官方原生支持 RK3588 的工业黑白单板</strong>及<strong>车规级内置 ISP 抗振模组</strong>：
+      </p>
+      <div class="mod-grid" id="ar0234ModGrid"></div>
+    </section>
+
+    <!-- Section ⑥: 14 款全系模组横向对比总表 + 勾选模组同屏并排 PK -->
+    <section class="card section-anchor" id="sec-matrix">
+      <h3>六、全系 14 款成品模组同台横向对比矩阵 &amp; 任意勾选并排 PK 器</h3>
+
+      <!-- 动态勾选并排 PK 面板 -->
+      <div style="background:var(--bg-elev);border:1px solid var(--primary);border-radius:12px;padding:16px;margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div>
+            <strong style="color:var(--primary);font-size:15px;">⚖️ 重点候选模组并排逐项 PK 台</strong>
+            <span style="font-size:12.5px;color:var(--text-muted);margin-left:8px;">（已默认载入最具代表性的 4 款热门型号；你可在上方卡片或下方总表自由勾选/取消任意 2~5 款模组实时对比）</span>
+          </div>
+          <button class="btn-link secondary" onclick="resetDefaultCompare()">重置默认 4 款热门 PK</button>
+        </div>
+        <div class="table-wrap" id="sideBySideWrap"></div>
+      </div>
+
+      <!-- 14 款总表筛选栏 -->
+      <div class="filter-bar">
+        <button class="pill-btn active" onclick="filterMatrix('all', this)">全部成品模组 (14款)</button>
+        <button class="pill-btn" onclick="filterMatrix('SC233HGS', this)">🟦 仅看 SC233HGS 模组 (7款)</button>
+        <button class="pill-btn" onclick="filterMatrix('AR0234CS', this)">🟩 仅看 AR0234CS 模组 (7款)</button>
+        <button class="pill-btn" onclick="filterMatrix('easyPower', this)">🔌 单 3.3V 内置LDO易接款</button>
+        <button class="pill-btn" onclick="filterMatrix('miniFlex', this)">🧵 超小体积/软排线/同轴款</button>
+        <button class="pill-btn" onclick="filterMatrix('monoOpt', this)">⬛ 原生黑白免调色款</button>
+        <button class="pill-btn" onclick="sortMatrixByPrice(this)">💰 按淘宝价格从低到高排序</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:56px;">PK勾选</th>
+              <th>所属芯片</th>
+              <th>品牌与具体模组型号</th>
+              <th>板型尺寸 &amp; 物理接口</th>
+              <th>供电 / 晶振 / 通道</th>
+              <th>硬件外触发引出方式</th>
+              <th>RK3588S 驱动与 IQ 现状</th>
+              <th>淘宝参考价</th>
+              <th>直达链接</th>
+            </tr>
+          </thead>
+          <tbody id="matrixTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section ⑦: 最终采购拍板建议与 BOM 预算表 -->
+    <section class="card section-anchor" id="sec-bom">
+      <h3>七、给团队的最终选型拍板建议（按不同诉求 3 选 1，附单套完整光学+转接 BOM 预算）</h3>
+      <div class="grid-3">
+        <div class="stat-card" style="border-top:4px solid var(--success);">
+          <span class="badge badge-ok">方案 A · 最快出全彩点云（零 IQ 调色风险）</span>
+          <h4 style="margin:10px 0 6px;">德创信 <code class="inline">DECXIN-3478V1 (AR0234)</code> + <code class="inline">f=1.5mm</code> 鱼眼</h4>
+          <p style="font-size:13px;margin:0 0 10px;">
+            <strong>推荐理由：</strong> 既有单 3.3V 22Pin-4L（配瑞莎 5C + AC020 免画板直插！），又自带<strong>独立 3Pin <code class="inline">STRB/TRG/GND</code> 硬触发插座</strong>，最关键是直接吃瑞莎开源 <code class="inline">ar0234.c</code> + <code class="inline">ar0234_default_default.json</code>，一天内全彩点亮！<br/>
+            <strong>相机+鱼眼镜头+线材总价：约 <code class="inline">¥310 ~ ¥370</code></strong>
+          </p>
+        </div>
+
+        <div class="stat-card" style="border-top:4px solid var(--primary);">
+          <span class="badge">方案 B · 极致暗光高信噪比（国产 BSI 高敏王）</span>
+          <h4 style="margin:10px 0 6px;">德创信 <code class="inline">DC-SC233HGS-22P</code> 或 奥唯思 <code class="inline">VS-SC233HGS</code> + <code class="inline">f=1.5mm</code> 鱼眼</h4>
+          <p style="font-size:13px;margin:0 0 10px;">
+            <strong>推荐理由：</strong> 想要 <code class="inline">SC233HGS</code> 翻倍的暗光灵敏度（8004/9200 mV/lux·s）与超低功耗：若无需彩色点云直接拍<strong>奥唯思黑白版 (<code class="inline">-MS</code>)</strong> 免调 ISP 最强；若要彩色拍<strong>德创信 22Pin 款</strong>并让客服随单发 RK3588 <code class="inline">ISP30</code> JSON。<br/>
+            <strong>相机+鱼眼镜头+线材总价：约 <code class="inline">¥310 ~ ¥430</code></strong>
+          </p>
+        </div>
+
+        <div class="stat-card" style="border-top:4px solid var(--warn);">
+          <span class="badge badge-warn">方案 C · 极狭小云台穿孔（软排线小头 / 同轴圆线）</span>
+          <h4 style="margin:10px 0 6px;">合众恒跃 <code class="inline">20P 同轴 SC233HGS</code> / 栋芯 <code class="inline">DL0191</code> / 德创信 <code class="inline">2950V1</code></h4>
+          <p style="font-size:13px;margin:0 0 10px;">
+            <strong>推荐理由：</strong> 若旋转雷达支架放不下 25~32mm 方板：优先选<strong>合众恒跃 20Pin I-PEX 同轴款</strong>（引脚全公开+内置 3.3V LDO）或<strong>德创信 <code class="inline">DC-AR0234-2950V1</code></strong>（18×17mm 图纸齐全）；若选<strong>栋芯光电 <code class="inline">DL0191-G233H</code> (¥288.88)</strong>，拍前务必先让客服发 BTB 引脚图。<br/>
+            <strong>相机+鱼眼+嘉立创免费打样转接板：约 <code class="inline">¥260 ~ ¥350</code></strong>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/compare_data.js"></script>
+  <script>
+    (function () {
+      const D = window.COMPARE_DATA;
+      let selectedIds = ["sc-dongxin-dl0191", "sc-decxin-22p", "ar-decxin-3478v1", "ar-decxin-2950v1"];
+      let currentMatrixFilter = "all";
+      let priceSortedAsc = false;
+
+      /* 主题切换 */
+      const savedTheme = localStorage.getItem("rk_portal_theme") || "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      document.getElementById("cmpThemeBtn").addEventListener("click", function () {
+        const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("rk_portal_theme", cur);
+      });
+
+      /* 复制分享链接 */
+      window.copyShareUrl = function () {
+        const url = window.location.href.split("#")[0];
+        navigator.clipboard.writeText(url).then(function () {
+          const btn = document.getElementById("copyUrlBtn");
+          const old = btn.textContent;
+          btn.textContent = "✅ 已复制链接，可直接发微信！";
+          setTimeout(function () { btn.textContent = old; }, 2200);
+        });
+      };
+
+      /* 1. 渲染 PDF 手册下载库 */
+      function renderPdfs() {
+        const grid = document.getElementById("pdfVaultGrid");
+        grid.innerHTML = D.datasheets.map(function (p) {
+          const badgeCls = p.sensor === "SC233HGS" ? "badge" : "badge badge-ok";
+          return (
+            '<a class="pdf-card ' + (p.primary ? 'highlight' : '') + '" href="' + p.url + '" target="_blank">' +
+              '<div>' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">' +
+                  '<span class="' + badgeCls + '">' + p.sensor + '</span>' +
+                  '<span style="font-size:12px;color:var(--text-muted);">' + p.tag + '</span>' +
+                '</div>' +
+                '<h4 style="margin:0 0 6px;font-size:15px;color:var(--primary);">📄 ' + p.title + '</h4>' +
+                '<p style="margin:0 0 10px;font-size:12.5px;color:var(--text-muted);">' + p.meta + '</p>' +
+              '</div>' +
+              '<div style="font-size:12.5px;font-weight:600;color:var(--primary);">点击在线打开 / 下载文件 ↗</div>' +
+            '</a>'
+          );
+        }).join("");
+      }
+
+      /* 2. 渲染芯片官方 22 项参数表 */
+      window.filterChipSpecs = function (cat, btn) {
+        if (btn) {
+          document.querySelectorAll("#chipFilterBar .pill-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+        }
+        const rows = D.chipSpecs.filter(function (r) {
+          if (cat === "all") return true;
+          if (cat === "diff") return r.isDiff;
+          return r.cat === cat;
+        });
+        document.getElementById("chipSpecBody").innerHTML = rows.map(function (r) {
+          const scCls = r.winner === "sc233" ? "win-sc" : "";
+          const arCls = r.winner === "ar0234" ? "win-ar" : "";
+          let winBadge = '<span class="badge">⚖️ 平手 / 完全一致</span>';
+          if (r.winner === "sc233") winBadge = '<span class="badge" style="border-color:var(--primary);color:var(--primary);">🟦 SC233HGS 占优</span>';
+          if (r.winner === "ar0234") winBadge = '<span class="badge badge-ok">🟩 AR0234CS 占优</span>';
+          return (
+            '<tr>' +
+              '<td><strong>' + r.name + '</strong></td>' +
+              '<td class="' + scCls + '">' + r.sc233 + '</td>' +
+              '<td class="' + arCls + '">' + r.ar0234 + '</td>' +
+              '<td>' + winBadge + '<div style="font-size:12px;color:var(--text-muted);margin-top:4px;">' + r.note + '</div></td>' +
+            '</tr>'
+          );
+        }).join("");
+      };
+
+      /* 3. 渲染模组卡片 */
+      function renderModuleCard(m) {
+        const isSel = selectedIds.indexOf(m.id) !== -1;
+        let bCls = "badge";
+        if (m.badgeType === "ok") bCls = "badge badge-ok";
+        if (m.badgeType === "warn") bCls = "badge badge-warn";
+        if (m.badgeType === "danger") bCls = "badge badge-danger";
+        const imgHtml = m.image
+          ? '<a href="' + m.image + '" target="_blank" title="点击查看清晰原图"><img class="mod-thumb" src="' + m.image + '" alt="' + m.model + '" /></a>'
+          : '';
+        const extraLinkHtml = m.extraUrl
+          ? '<a class="btn-link secondary" href="' + m.extraUrl + '" target="_blank">📐 ' + m.extraUrlLabel + '</a>'
+          : '';
+        return (
+          '<div class="mod-card ' + (isSel ? 'selected-cmp' : '') + '" id="card-' + m.id + '">' +
+            '<div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">' +
+                '<span class="' + bCls + '">' + m.badge + '</span>' +
+                '<div style="text-align:right;">' +
+                  '<div class="price-tag">' + m.priceText + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<h4 style="margin:4px 0 2px;font-size:16px;">' + m.vendor + ' · ' + m.model + '</h4>' +
+              '<div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">🏪 ' + m.shop + ' ｜ ' + m.priceSub + '</div>' +
+              imgHtml +
+              '<ul class="kv-list">' +
+                '<li><span class="kv-label">色彩型号</span><span>' + m.colorType + '</span></li>' +
+                '<li><span class="kv-label">尺寸与形态</span><span>' + m.boardSize + '</span></li>' +
+                '<li><span class="kv-label">物理接口</span><span>' + m.interface + '</span></li>' +
+                '<li><span class="kv-label">通道与帧率</span><span>' + m.lanesFps + '</span></li>' +
+                '<li><span class="kv-label">供电与晶振</span><span>' + m.powerClock + '</span></li>' +
+                '<li><span class="kv-label">外触发同步</span><span>' + m.trigger + '</span></li>' +
+                '<li><span class="kv-label">镜头配置</span><span>' + m.lens + '</span></li>' +
+                '<li><span class="kv-label">RK3588适配</span><span>' + m.rk3588Ready + '</span></li>' +
+              '</ul>' +
+              '<div style="font-size:12.5px;padding:8px 10px;border-radius:8px;background:var(--card);margin-bottom:12px;">' +
+                '<div style="color:var(--success);margin-bottom:3px;"><strong>👍 优势：</strong>' + m.pros + '</div>' +
+                '<div style="color:var(--text-muted);"><strong>⚠️ 注意：</strong>' + m.cons + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;">' +
+              '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+                '<a class="btn-link" href="' + m.url + '" target="_blank">🛒 ' + m.urlLabel + ' ↗</a>' +
+                extraLinkHtml +
+              '</div>' +
+              '<label style="font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:var(--primary);font-weight:600;">' +
+                '<input type="checkbox" ' + (isSel ? 'checked' : '') + ' onchange="toggleSelectMod(\'' + m.id + '\')" /> 加入并排对比' +
+              '</label>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderAllCards() {
+        document.getElementById("sc233ModGrid").innerHTML = D.modules.filter(function (m) { return m.sensor === "SC233HGS"; }).map(renderModuleCard).join("");
+        document.getElementById("ar0234ModGrid").innerHTML = D.modules.filter(function (m) { return m.sensor === "AR0234CS"; }).map(renderModuleCard).join("");
+      }
+
+      /* 4. 渲染勾选模组并排 PK 面板 */
+      function renderSideBySide() {
+        const wrap = document.getElementById("sideBySideWrap");
+        const list = D.modules.filter(function (m) { return selectedIds.indexOf(m.id) !== -1; });
+        if (list.length === 0) {
+          wrap.innerHTML = '<div style="padding:14px;color:var(--text-muted);font-size:13.5px;">请至少勾选 1~2 款模组以生成并排对比表。</div>';
+          return;
+        }
+        const fields = [
+          { label: "搭载 CMOS 芯片", key: "sensor" },
+          { label: "厂商与店铺", key: "shop" },
+          { label: "淘宝实测价格", key: "priceText", strong: true },
+          { label: "色彩可选性", key: "colorType" },
+          { label: "物理尺寸与板型", key: "boardSize" },
+          { label: "连接器接口", key: "interface" },
+          { label: "MIPI 通道与帧率", key: "lanesFps" },
+          { label: "供电与板载晶振", key: "powerClock" },
+          { label: "外触发 / 闪光引出", key: "trigger" },
+          { label: "配套镜头与换镜", key: "lens" },
+          { label: "RK3588S 驱动与IQ", key: "rk3588Ready" },
+          { label: "核心优缺点总结", key: "prosCons" },
+          { label: "淘宝 / 图纸直达", key: "actionLinks" }
+        ];
+        let thead = '<thead><tr><th style="min-width:125px;">并排对比维度</th>' + list.map(function (m) {
+          const sBadge = m.sensor === "SC233HGS" ? '<span class="badge">SC233HGS</span>' : '<span class="badge badge-ok">AR0234CS</span>';
+          return '<th style="min-width:230px;">' + sBadge + '<div style="margin-top:4px;font-size:14px;">' + m.vendor + '<br/>' + m.model + '</div></th>';
+        }).join("") + '</tr></thead>';
+
+        let tbody = '<tbody>' + fields.map(function (f) {
+          return '<tr><td><strong>' + f.label + '</strong></td>' + list.map(function (m) {
+            if (f.key === "priceText") {
+              return '<td><span class="price-tag" style="font-size:17px;">' + m.priceText + '</span><div style="font-size:11.5px;color:var(--text-muted);">' + m.priceSub + '</div></td>';
+            }
+            if (f.key === "prosCons") {
+              return '<td style="font-size:12.5px;"><span style="color:var(--success);">✓ ' + m.pros + '</span><br/><span style="color:var(--text-muted);">! ' + m.cons + '</span></td>';
+            }
+            if (f.key === "actionLinks") {
+              const ex = m.extraUrl ? ' <a href="' + m.extraUrl + '" target="_blank" style="color:var(--primary);font-size:12px;margin-left:6px;">[图纸/文档↗]</a>' : '';
+              return '<td><a class="btn-link" href="' + m.url + '" target="_blank">🛒 淘宝/官网 ↗</a>' + ex + '</td>';
+            }
+            return '<td style="font-size:13px;">' + m[f.key] + '</td>';
+          }).join("") + '</tr>';
+        }).join("") + '</tbody>';
+
+        wrap.innerHTML = '<table>' + thead + tbody + '</table>';
+      }
+
+      /* 5. 渲染 14 款横向总表 */
+      function renderMatrixTable() {
+        let rows = D.modules.filter(function (m) {
+          if (currentMatrixFilter === "all") return true;
+          return m.tags.indexOf(currentMatrixFilter) !== -1;
+        });
+        if (priceSortedAsc) {
+          rows = rows.slice().sort(function (a, b) { return a.priceNum - b.priceNum; });
+        }
+        document.getElementById("matrixTableBody").innerHTML = rows.map(function (m) {
+          const isSel = selectedIds.indexOf(m.id) !== -1;
+          const sBadge = m.sensor === "SC233HGS"
+            ? '<span class="badge">SC233HGS</span>'
+            : '<span class="badge badge-ok">AR0234CS</span>';
+          const ex = m.extraUrl ? '<br/><a href="' + m.extraUrl + '" target="_blank" style="font-size:12px;color:var(--text-muted);">📄 规格/图纸↗</a>' : '';
+          return (
+            '<tr>' +
+              '<td style="text-align:center;"><input type="checkbox" ' + (isSel ? 'checked' : '') + ' onchange="toggleSelectMod(\'' + m.id + '\')" /></td>' +
+              '<td>' + sBadge + '<div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">' + m.colorType + '</div></td>' +
+              '<td><strong>' + m.vendor + '</strong><br/><code class="inline">' + m.model + '</code><div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">' + m.shop + '</div></td>' +
+              '<td style="font-size:12.5px;">' + m.boardSize + '<br/><span style="color:var(--primary);">' + m.interface + '</span></td>' +
+              '<td style="font-size:12.5px;">' + m.powerClock + '<br/><span style="color:var(--text-muted);">' + m.lanesFps + '</span></td>' +
+              '<td style="font-size:12.5px;">' + m.trigger + '</td>' +
+              '<td style="font-size:12.5px;">' + m.rk3588Ready + '</td>' +
+              '<td><strong style="color:var(--warn);font-size:15px;">' + m.priceText + '</strong></td>' +
+              '<td><a class="btn-link" href="' + m.url + '" target="_blank">打开链接 ↗</a>' + ex + '</td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      window.filterMatrix = function (tag, btn) {
+        currentMatrixFilter = tag;
+        priceSortedAsc = false;
+        if (btn) {
+          btn.parentElement.querySelectorAll(".pill-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+        }
+        renderMatrixTable();
+      };
+
+      window.sortMatrixByPrice = function (btn) {
+        priceSortedAsc = !priceSortedAsc;
+        if (btn) {
+          btn.classList.toggle("active", priceSortedAsc);
+        }
+        renderMatrixTable();
+      };
+
+      window.toggleSelectMod = function (id) {
+        const idx = selectedIds.indexOf(id);
+        if (idx === -1) {
+          selectedIds.push(id);
+        } else {
+          selectedIds.splice(idx, 1);
+        }
+        renderAllCards();
+        renderSideBySide();
+        renderMatrixTable();
+      };
+
+      window.resetDefaultCompare = function () {
+        selectedIds = ["sc-dongxin-dl0191", "sc-decxin-22p", "ar-decxin-3478v1", "ar-decxin-2950v1"];
+        renderAllCards();
+        renderSideBySide();
+        renderMatrixTable();
+      };
+
+      renderPdfs();
+      filterChipSpecs("all", null);
+      renderAllCards();
+      renderSideBySide();
+      renderMatrixTable();
+    })();
+  </script>
+</body>
+</html>
