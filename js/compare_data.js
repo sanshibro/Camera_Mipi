@@ -258,7 +258,7 @@ window.COMPARE_DATA = {
     {
       cat: "rk3588",
       name: "RK3588 ISP30 (.json) IQ 图像标定文件现状",
-      sc233: "⚠️ <strong>五大官方/开源仓库均无公开现成 <code>sc233hgs</code> JSON！</strong><br/>• 黑白版 (<code>-MS</code>)：免 JSON 极速落地<br/>• 彩色版 (<code>-CS</code>)：需下单时让模组卖家附送 RK3588 ISP30 JSON，或借用 ar0234 JSON 改黑电平过渡",
+      sc233: "⚠️ <strong>五大官方/开源仓库均无公开现成 <code>sc233hgs</code> JSON！</strong><br/>• 黑白版 (<code>-MS</code>)：纯灰度免 JSON 极速落地<br/>• 彩色版 (<code>-CS</code>)：让卖家附送 RK3588 JSON；若卖家无 JSON，<strong>可借用开源 <code>ar0234</code> 彩色 JSON 微调 BLC 暗部底数，依然照常输出真彩色图像（约 85~90 分色彩）！</strong>",
       ar0234: "🔥 <strong>全网唯一拥有官方开源 RK3588 <code>ISP30</code> 全局快门 IQ 文件（<code>radxa-pkg/rockchip-iqfiles</code> 自带 <code>ar0234_default_default.json</code>）！</strong> 到手零等待直接出准彩画面",
       winner: "ar0234",
       isDiff: true,
