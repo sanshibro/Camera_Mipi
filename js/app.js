@@ -26,7 +26,7 @@
   var savedTheme = localStorage.getItem("rk_portal_theme") || "dark";
   document.documentElement.setAttribute("data-theme", savedTheme);
   document.getElementById("themeToggleBtn").addEventListener("click", function () {
-    var cur = document.documentElement.setAttribute ? document.documentElement.getAttribute("data-theme") : "dark";
+    var cur = document.documentElement.getAttribute("data-theme") || "dark";
     var next = cur === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem("rk_portal_theme", next);
@@ -53,7 +53,39 @@
     setTimeout(function () { btn.innerText = old; }, 1600);
   };
 
-  // 5. Module 02: Interactive Pipeline Explorer
+  // 5. Module 02: Interactive Ultra-Compact RK3588S/RK3588 SoM + Carrier Filter
+  window.filterSoms = function (mode, btn) {
+    if (btn) {
+      btn.parentElement.querySelectorAll(".pill-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+    }
+    var tbody = document.getElementById("somTableBody");
+    if (!tbody || !D.somCatalog) return;
+    var html = "";
+    D.somCatalog.forEach(function (s) {
+      if (mode !== "all" && s.cat.indexOf(mode) === -1) return;
+      var tbs = "";
+      (s.tbLinks || []).forEach(function (l) {
+        tbs += '<div style="margin-bottom:5px;"><a href="' + l.url + '" target="_blank" style="color:var(--primary);font-weight:600;text-decoration:none;font-size:12.5px;">' + l.label + ' ↗</a></div>';
+      });
+      var docs = "";
+      (s.docLinks || []).forEach(function (l) {
+        docs += '<div style="margin-bottom:5px;"><a href="' + l.url + '" target="_blank" style="color:var(--success);font-weight:600;text-decoration:none;font-size:12.5px;">' + l.label + ' ↗</a></div>';
+      });
+      html += '<tr>' +
+        '<td><span class="badge badge-ok" style="margin-bottom:5px;">' + s.rank + '</span><br/><strong>' + s.vendor + ' · ' + s.model + '</strong><div style="font-size:12px;color:var(--text-muted);margin-top:3px;">' + s.soc + '</div></td>' +
+        '<td><strong style="color:var(--primary);font-size:14.5px;">核心板: ' + s.somSize + '</strong><div style="font-size:12px;color:var(--text-muted);margin-top:4px;">底板: ' + s.baseSize + '</div></td>' +
+        '<td style="font-size:12.8px;"><strong>' + s.conn + '</strong><div style="color:var(--text-muted);margin-top:4px;">' + s.res + '</div><div style="margin-top:5px;color:var(--warn);font-size:12px;">💡 ' + s.note + '</div></td>' +
+        '<td><strong>' + s.price + '</strong></td>' +
+        '<td>' + tbs + '</td>' +
+        '<td>' + docs + '</td>' +
+      '</tr>';
+    });
+    tbody.innerHTML = html;
+  };
+  window.filterSoms("all");
+
+  // 6. Module 03: Interactive Pipeline Explorer + CMOS Encyclopedia & Timing Calculator
   var flowBar = document.getElementById("pipelineFlowBar");
   var detailBox = document.getElementById("pipelineDetailBox");
   window.selectPipeNode = function (idx) {
@@ -81,7 +113,6 @@
     selectPipeNode(0);
   }
 
-  // 6. Module 03: Interactive CMOS Encyclopedia & Timing Calculator
   var topicBar = document.getElementById("cmosTopicBar");
   var topicDetail = document.getElementById("cmosTopicDetail");
   window.selectCmosTopic = function (idx) {
@@ -129,15 +160,15 @@
     var expRows = Math.round((expMs * 1000.0) / lineTimeUs);
     var degMoved = omega * (expMs / 1000.0);
     var pxBlur = degMoved / (137.5 / 1200.0);
-    var expFits = expRows < (vts - 16);
+    var expFits = expRows < (vts - 6);
     var blurOk = pxBlur <= 2.5;
 
     var statusCls = (expFits && blurOk) ? "alert-success" : "alert-danger";
     var statusMsg = !expFits
-      ? "⚠️ 当前曝光行数 (" + expRows + " 行) 超过了帧长 VTS (" + vts + " 行)，硬件会被迫拉长帧周期导致掉帧！请增大 VTS 或缩短曝光时间。"
+      ? "⚠️ 当前曝光行数 (" + expRows + " 行) 超过了 VTS-6 (" + (vts - 6) + " 行)，硬件会被迫拉长帧周期导致掉帧！请增大 VTS 或缩短曝光时间。"
       : (blurOk
-          ? "✅ 时序与防抖健康！单行耗时 " + lineTimeUs.toFixed(2) + " μs，旋转运动拖影仅 " + pxBlur.toFixed(2) + " 像素，适合 FAST-LIVO2 跟踪。"
-          : "⚠️ 运动模糊偏大（拖影 " + pxBlur.toFixed(1) + " 像素 > 2.5px）！建议将曝光时间锁死在 ≤ 3ms 并提高模拟增益。");
+          ? "✅ 时序与防抖健康！单行耗时 " + lineTimeUs.toFixed(2) + " μs，旋转运动拖影仅 " + pxBlur.toFixed(2) + " 像素，完美契合 FAST-LIVO2 跟踪。"
+          : "⚠️ 运动模糊偏大（拖影 " + pxBlur.toFixed(1) + " 像素 > 2.5px）！建议将曝光时间锁死在 ≤ 3ms（本库预置 JSON 已帮你自动锁好！）。");
 
     document.getElementById("cmosCalcResult").innerHTML =
       '<div class="grid-3" style="margin-bottom:10px;">' +
@@ -149,21 +180,21 @@
   };
   window.updateCmosCalc();
 
-  // 7. Module 04: 4-Bundle Schematic Highlighter, Dual-Board Plan Switcher & Pinout Filter
+  // 7. Module 04: 4-Bundle Schematic Highlighter, SoM+Carrier Plan Switcher & 22P+4P Pinout Filter
   var schemPins = [
     {n:"D1",s:"XCLKI",g:"ctrl"},{n:"A6",s:"DOGND",g:"pwr"},{n:"A5",s:"XSHUTDN",g:"ctrl"},{n:"A3",s:"SCL",g:"ctrl"},{n:"B3",s:"SDA",g:"ctrl"},
     {n:"C4",s:"SID(0x30)",g:"ctrl"},{n:"F6",s:"MD0P",g:"mipi"},{n:"E6",s:"MD0N",g:"mipi"},{n:"F4",s:"MD1P",g:"mipi"},{n:"E4",s:"MD1N",g:"mipi"},
     {n:"F5",s:"MCP(CLK+)",g:"mipi"},{n:"E5",s:"MCN(CLK-)",g:"mipi"},{n:"F7",s:"MD2P",g:"mipi"},{n:"E7",s:"MD2N",g:"mipi"},{n:"F3",s:"MD3P",g:"mipi"},
     {n:"E3",s:"MD3N",g:"mipi"},{n:"B1",s:"AVDD 2.8V",g:"pwr"},{n:"C5",s:"DOVDD 1.8V",g:"pwr"},{n:"B6",s:"DVDD 1.2V",g:"pwr"},{n:"A8",s:"AGND",g:"pwr"},
-    {n:"D3",s:"FSYNC(入)",g:"sync"},{n:"B5",s:"EFSYNC(入)",g:"sync"},{n:"A7",s:"STROBE(出)",g:"sync"},{n:"E2",s:"DOGND",g:"pwr"},{n:"C3",s:"INTR",g:"nc"},
+    {n:"D3",s:"TRG/FSYNC",g:"sync"},{n:"B5",s:"EFSYNC",g:"sync"},{n:"A7",s:"STRB(出)",g:"sync"},{n:"E2",s:"DOGND",g:"pwr"},{n:"C3",s:"INTR",g:"nc"},
     {n:"E1",s:"GPIO1",g:"nc"},{n:"F2",s:"GPIO0",g:"nc"},{n:"A4",s:"SCL_EEP",g:"nc"},{n:"B4",s:"SDA_EEP",g:"nc"},{n:"F8",s:"DOGND",g:"pwr"}
   ];
   var explain = {
-    all: "这是《SC233HGS 数据手册 P8~P9》核心引脚浓缩视图。无论外面套的是 22Pin FPC 还是视元同轴线，内部永远是这 4 捆电线！点击上方按钮逐一高亮：",
-    pwr: "【① 三路供电与屏蔽地】AVDD(2.8V 模拟抽水工，最怕纹波)、DOVDD(1.8V 接口电，决定信号耐压上限 2.1V！)、DVDD(1.2V 数字核电)；22Pin 刚性板已内置 LDO 只需外部喂一路 3.3V。",
-    ctrl: "【② 1.8V 慢速控制面】SCL/SDA 走 I2C 协议（SID 默认下拉对应地址 0x30）下发初始化表、窗口裁剪与曝光增益；XSHUTDN 低电平复位；XCLKI 输入 24MHz/27MHz 参考时钟。",
-    mipi: "【③ MIPI 高速差分通道】1 对时钟线 MCP/MCN + 4 对数据线 MD0~MD3（2-Lane 同轴款只用 MD0/MD1），单向把 10-bit RAW 原始图像高速送入 RK3588S D-PHY。",
-    sync: "【④ 旋转雷达硬同步灵魂线（无 BMI270）】D3(FSYNC) 或 B5(EFSYNC) 接收雷达同步脉冲（3.3V 需分压至 1.8V！）触发全局同时曝光；A7(LED STROBE) 输出真实曝光窗口高电平测算微秒级中点！"
+    all: "这是《SC233HGS 数据手册》48-pin 芯片核心引脚浓缩图。德创信 DECXIN-3535V1 已把它们整整齐齐分流到底部 22Pin FPC 与顶部 4Pin 同步座！点击上方按钮逐组高亮：",
+    pwr: "【① 三路供电与屏蔽地】德创信 22Pin 的 Pin1 喂入一路 3.3V，相机板内置超低噪声 LDO 自动生成 AVDD(2.8V)、DOVDD(1.8V，决定所有数字引脚耐压上限 2.1V！) 与 DVDD(1.2V)。",
+    ctrl: "【② 1.8V 慢速控制面】22Pin 的 Pin2/3 (SDA/SCL，地址 0x30) 负责下发初始化表、1200×1200 裁剪与曝光增益；Pin6 (RST) 控制 XSHUTDN；板载有源晶振直喂 XCLKI。",
+    mipi: "【③ MIPI 4-Lane 高速差分通道】22Pin 的 Pin8~21 包含 1 对时钟线 MCP/MCN + 4 对数据线 MD0~MD3 及伴随屏蔽地，单向把 10-bit RAW 原始图像送入超小核心板 D-PHY。",
+    sync: "【④ 顶部独立 4Pin 硬同步灵魂座】Pin1(TRG/FSYNC) 接收 20Hz 同步触发脉冲（3.3V 脉冲必串 10k+15k 分压至 1.8V！）；Pin3(STRB) 输出真实曝光窗口高电平供核心板测微秒级中点！"
   };
   var borderColor = { pwr: "var(--danger)", ctrl: "var(--warn)", mipi: "var(--primary)", sync: "var(--success)", nc: "var(--border)" };
 
@@ -204,10 +235,10 @@
         '</div>' +
         '<p style="margin:0 0 10px;font-size:13.5px;color:var(--text-muted);">' + p.summary + '</p>' +
         p.hwSteps +
-        '<div style="margin-top:10px;font-size:12.5px;">📄 <strong>配套本地设备树源码：</strong> <a href="' + p.dtsFile + '" target="_blank" style="color:var(--primary);">' + p.dtsFile + '</a></div>' +
+        '<div style="margin-top:10px;font-size:12.5px;">📄 <strong>配套通用核心板设备树模板：</strong> <a href="' + p.dtsFile + '" target="_blank" style="color:var(--primary);font-weight:600;">' + p.dtsFile + ' ↗</a></div>' +
       '</div>';
   };
-  window.selectSc233Plan("radxa_22p");
+  window.selectSc233Plan("som_nano");
 
   window.filterPins = function (mode, btn) {
     if (btn) {
@@ -221,7 +252,7 @@
       if (mode === "warn" && !p.warn) return;
       var badgeCls = p.warn ? "badge-warn" : "";
       rows += '<tr>' +
-        '<td><strong>#' + p.pin + '</strong></td>' +
+        '<td><strong>' + p.pin + '</strong></td>' +
         '<td><code class="inline">' + p.name + '</code></td>' +
         '<td><span class="badge ' + badgeCls + '">' + p.type + '</span></td>' +
         '<td><strong>' + p.volt + '</strong></td>' +
@@ -371,7 +402,7 @@
 
     var verdictCls = (fovOk && icOk && sqOk) ? "alert-success" : "alert-danger";
     var verdictTxt = (fovOk && icOk && sqOk)
-      ? "✅ 满足旋转雷达 + FAST-LIVO2 视场指标！近似正方形、无暗角黑边且覆盖充分！"
+      ? "✅ 满足旋转雷达 + FAST-LIVO2 视场指标！正方形视场、无暗角黑边且全向覆盖充分！"
       : "⚠️ 参数提醒：" +
         (!fovOk ? "【水平或垂直视场角偏离 117°~150° 目标范围】 " : "") +
         (!icOk ? "【镜头成像圈小于 ROI 对角线 " + roiDiagMm.toFixed(2) + "mm，画面四角有黑圈！】 " : "") +
@@ -405,14 +436,14 @@
         "};";
     } else {
       regPre.innerText =
-        "/* 当前对比传感器: " + s.name + " */\n" +
+        "/* 当前参考传感器: " + s.name + " */\n" +
         "/* 居中偶对齐裁剪参数: left = " + leftOff + ", top = " + topOff + ", width = " + roiW + ", height = " + roiH + " */\n" +
         "/* (切换回 SmartSens SC233HGS 即可实时生成 0x3208~0x3213 精确寄存器数组) */";
     }
   };
   updateOptSim();
 
-  // 9. Module 09: Camera & Shop Filter Table
+  // 9. Module 09: Camera & Shop Filter Table (with clickable Taobao / Source URLs)
   window.filterCams = function (mode, btn) {
     if (btn) {
       btn.parentElement.querySelectorAll(".pill-btn").forEach(function (b) { b.classList.remove("active"); });
@@ -427,9 +458,12 @@
       if (mode === "easy" && c.rk_diff !== "easy") return;
 
       var cBadge = c.color === "color" ? '<span class="badge badge-ok">彩色 -CS</span>' : '<span class="badge">黑白 -MS</span>';
+      var linkHtml = c.url
+        ? '<div style="margin-top:5px;"><a href="' + c.url + '" target="_blank" style="color:var(--primary);font-weight:700;font-size:12.5px;text-decoration:none;">🛒 点击打开淘宝/资料页 ↗</a></div>'
+        : "";
       html += '<tr>' +
         '<td><strong>' + c.rank + '</strong><div style="margin-top:4px;">' + cBadge + '</div></td>' +
-        '<td><strong>' + c.brand + ' · ' + c.model + '</strong><div style="font-size:12px;color:var(--primary);margin-top:3px;">' + c.shop + '</div></td>' +
+        '<td><strong>' + c.brand + ' · ' + c.model + '</strong><div style="font-size:12px;color:var(--text-muted);margin-top:3px;">' + c.shop + '</div>' + linkHtml + '</td>' +
         '<td><strong>' + c.sensor + '</strong><div style="font-size:12.5px;color:var(--text-muted);">' + c.res + '</div></td>' +
         '<td>' + c.size + '<div style="font-size:12px;color:var(--success);margin-top:3px;">' + c.trig + '</div></td>' +
         '<td>' + c.lens_match + '</td>' +
@@ -441,8 +475,8 @@
   };
   filterCams("all");
 
-  // 10. Module 10: Persistent Checklist (v3 key for SC233HGS dual-board roadmap)
-  var checkKey = "rk3588s_sc233hgs_fastlivo_checks_v3";
+  // 10. Module 10: Persistent Checklist (v4 key for Ultra-Small SoM + SC233HGS roadmap)
+  var checkKey = "rk3588s_som_sc233hgs_checks_v4";
   function getChecks() {
     try { return JSON.parse(localStorage.getItem(checkKey) || "{}"); } catch (e) { return {}; }
   }

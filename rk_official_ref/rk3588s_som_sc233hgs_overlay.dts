@@ -1,0 +1,169 @@
+/dts-v1/;
+/plugin/;
+
+/*
+ * ============================================================================
+ * 通用超小尺寸 RK3588S / RK3588 核心板 (SoM) + 微型扩展底板 × SC233HGS 设备树叠加层
+ * 适用核心板：Radxa CM5 (55x40mm) / OrangePi CM5 (55x40mm) / 野火 LubanCat-4/5 BTB / 自绘迷你载板
+ * 适用相机：德创信 DECXIN-3535V1 (25x24mm, 22Pin-4L + 4Pin 硬同步座, 7-bit I2C = 0x30)
+ *
+ * 【换任意核心板/底板只需核对修改标注 ★ 的 3 处硬件编号】：
+ *   ★1. &i2c3          -> 改为你扩展底板相机座所挂的 I2C 控制器（如 &i2c2 / &i2c3 / &i2c7）
+ *   ★2. reset-gpios    -> 改为底板连到相机 Pin6 (RST) 的 GPIO 脚（若相机板自上电复位可删去）
+ *   ★3. &csi2_dphy0    -> 改为底板所连的 MIPI CSI 接收器（4-Lane 常用 csi2_dphy0 或 csi2_dcphy0）
+ * ============================================================================
+ */
+
+&{/} {
+	/* DECXIN-3535V1 等 22Pin 硬板自带 27MHz(或24MHz) 有源晶振，用虚拟时钟满足驱动 clk_get，切勿强推主控 MCLK */
+	sc233hgs_xvclk: sc233hgs-xvclk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <27000000>;
+	};
+};
+
+/* ★1：按扩展底板原理图修改 I2C 总线节点 */
+&i2c3 {
+	status = "okay";
+	clock-frequency = <400000>;
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	sc233hgs: sc233hgs@30 {
+		compatible = "smartsens,sc233hgs";
+		reg = <0x30>; /* SID 低电平默认 7-bit 地址 0x30 */
+		clocks = <&sc233hgs_xvclk>;
+		clock-names = "xvclk";
+
+		/* ★2：按扩展底板实际连线修改复位脚（0 = GPIO_ACTIVE_HIGH / 1 = GPIO_ACTIVE_LOW，视驱动极性而定） */
+		reset-gpios = <&gpio1 4 1>;
+
+		/* 必须与 /etc/iqfiles/sc233hgs_default_default.json 文件名严格对应！ */
+		rockchip,camera-module-index = <0>;
+		rockchip,camera-module-facing = "back";
+		rockchip,camera-module-name = "default";
+		rockchip,camera-module-lens-name = "default";
+
+		port {
+			sc233hgs_out0: endpoint {
+				remote-endpoint = <&mipi_in_ucam0>;
+				data-lanes = <1 2 3 4>; /* 若使用 2-Lane 同轴模组则改为 <1 2> */
+			};
+		};
+	};
+};
+
+/* ★3：RK3588S 四级媒体管道：Sensor -> csi2_dphy0 -> mipi2_csi2 -> rkcif_mipi_lvds2 -> rkisp0_vir0 */
+&csi2_dphy0 {
+	status = "okay";
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			mipi_in_ucam0: endpoint@1 {
+				reg = <1>;
+				remote-endpoint = <&sc233hgs_out0>;
+				data-lanes = <1 2 3 4>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			csidphy0_out: endpoint@0 {
+				reg = <0>;
+				remote-endpoint = <&mipi2_csi2_input>;
+			};
+		};
+	};
+};
+
+&mipi2_csi2 {
+	status = "okay";
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			mipi2_csi2_input: endpoint@1 {
+				reg = <1>;
+				remote-endpoint = <&csidphy0_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			mipi2_csi2_output: endpoint@0 {
+				reg = <0>;
+				remote-endpoint = <&cif_mipi_in2>;
+			};
+		};
+	};
+};
+
+&rkcif {
+	status = "okay";
+};
+
+&rkcif_mipi_lvds2 {
+	status = "okay";
+
+	port {
+		cif_mipi_in2: endpoint {
+			remote-endpoint = <&mipi2_csi2_output>;
+		};
+	};
+};
+
+&rkcif_mipi_lvds2_sditf {
+	status = "okay";
+
+	port {
+		mipi_lvds2_sditf: endpoint {
+			remote-endpoint = <&isp0_vir0>;
+		};
+	};
+};
+
+&rkcif_mmu {
+	status = "okay";
+};
+
+&rkisp0 {
+	status = "okay";
+};
+
+&isp0_mmu {
+	status = "okay";
+};
+
+&rkisp0_vir0 {
+	status = "okay";
+
+	port {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		isp0_vir0: endpoint@0 {
+			reg = <0>;
+			remote-endpoint = <&mipi_lvds2_sditf>;
+		};
+	};
+};

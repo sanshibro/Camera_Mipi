@@ -1,30 +1,49 @@
 window.PORTAL_DATA = window.PORTAL_DATA || {};
 
 /* =========================================================================
- * Module 09: Lens Manual, Local Datasheets & Taobao Shop Directory for SC233HGS
+ * Module 09: Official Datasheets, Pre-Built JSON/DTS Hub & SC233HGS Taobao Directory
  * ========================================================================= */
 window.PORTAL_DATA.cameras = [
   {
-    rank: "🏆 免画板+4P同步座首选",
+    rank: "🏆 最终拍板主力款",
     brand: "德创信 (DECXIN)",
     model: "DECXIN-3535V1 (SC233HGS 22PIN-4L 模组)",
     shop: "淘宝：深圳市德创信影像科技企业店",
+    url: "https://item.taobao.com/item.htm?id=1068630474712",
     sensor: "思特威 SC233HGS (SID低电平 0x30 · 彩色/可询黑白)",
     color: "color",
     isp: "raw",
     res: "1920×1200 (阵列1928×1208，裁1200×1200)",
-    size: "25×24mm 刚性板 · 树莓派5标准 22Pin-4L",
-    trig: "顶部自带 4Pin 1.25mm 卧式座 (1:TRG, 2:VSYNC, 3:STRB, 4:GND)",
-    price: "¥262 ~ ¥302 (含200°鱼眼)",
+    size: "25×24mm · 底部树莓派5标准 22Pin-4L",
+    trig: "顶部独立 4Pin 1.25mm 座 (1:TRG, 2:VSYNC, 3:STRB, 4:GND)",
+    price: "¥262 ~ ¥302 (含166°/200°鱼眼)",
     rk_diff: "easy",
-    lens_match: "链接内可直接选 M12-166° 或 M12-200° 全景镜头，或自拧 f=1.5mm 鱼眼",
-    note: "封神硬件！直插【瑞莎 ROCK 5C + AC020 排线】实现零画板+零飞线落地！接鲁班猫 4 也仅需纯铜线无源转接板。"
+    lens_match: "随单选 M12-166° / 200° 全景镜头，或自拧 f=1.5mm IR650 鱼眼",
+    note: "黄金标准件！底部 22Pin 直插【微雪 CM4-NANO-B (56×41mm)】或自绘刀片底板免转接板；顶部独立 4Pin 硬同步座直接接 TRG/STRB！"
+  },
+  {
+    rank: "📐 24Pin 紧凑工业款",
+    brand: "仁恒影像 (Renheng)",
+    model: "RH-SC233HGS-24P 全局快门模组",
+    shop: "淘宝：深圳市仁恒影像科技有限公司",
+    url: "https://s.taobao.com/search?q=%E4%BB%81%E6%81%92%E5%BD%B1%E5%83%8F+SC233HGS",
+    sensor: "思特威 SC233HGS (1/2.6\" · M12双耳座)",
+    color: "color",
+    isp: "raw",
+    res: "1920×1200 (可裁 1200×1200)",
+    size: "27×27mm · 背面 24Pin 0.5mm 翻盖座",
+    trig: "24Pin 内同时引出 Pin4 FSYNC + Pin22 LED_STROBE + Pin24 EFSYNC",
+    price: "¥230 ~ ¥290",
+    rk_diff: "med",
+    lens_match: "配 f=1.5mm / 2.1mm 4G+IR 鱼眼",
+    note: "完整图纸已归档本库！适合采用方案 C 自绘微底板时，把电源、4-Lane MIPI 与 FSYNC/STROBE 全部合并在一根 24Pin 软排线里走完。"
   },
   {
     rank: "⭐ 黑白免调色极速款",
     brand: "奥唯思 (OVS)",
     model: "VS-SC233HGS-Mono 120FPS 机器视觉模组",
     shop: "淘宝：奥唯思FPGA (深圳市奥唯思科技)",
+    url: "https://s.taobao.com/search?q=%E5%A5%A5%E5%94%AF%E6%80%9D+SC233HGS",
     sensor: "思特威 SC233HGS-MS1NN00 (原生黑白)",
     color: "mono",
     isp: "raw",
@@ -33,210 +52,190 @@ window.PORTAL_DATA.cameras = [
     trig: "完整引出 FSYNC + LED STROBE",
     price: "¥180 ~ ¥260",
     rk_diff: "easy",
-    lens_match: "配 f=1.5mm 1/2.5\" M12 鱼眼",
-    note: "若不需要真彩点云，强烈推荐黑白版！进光量高出近 3 倍，完全跳过彩色 ISP JSON 调优，资料给得极其痛快。"
+    lens_match: "配 f=1.5mm 1/2.5\" M12 无滤片或 IR650 鱼眼",
+    note: "若不需要真彩点云，选黑白版进光量再高近 3 倍，直接从核心板 rkcif (/dev/video0) 拿原生无损灰度图，零 ISP 开销！"
   },
   {
-    rank: "彩色现货资料齐全款",
+    rank: "彩色机器视觉资料款",
     brand: "奥唯思 (OVS)",
     model: "VS-SC233HGS-Color 彩色全局 120帧模组",
     shop: "淘宝：奥唯思FPGA (深圳市奥唯思科技)",
+    url: "https://s.taobao.com/search?q=%E5%A5%A5%E5%94%AF%E6%80%9D+SC233HGS",
     sensor: "思特威 SC233HGS-CS1NN00 (彩色 BGGR)",
     color: "color",
     isp: "raw",
     res: "1920×1200 (可裁 1200×1200)",
-    size: "标准 M12 镜头座小板",
+    size: "24×25mm 标准 M12 镜头座小板",
     trig: "完整引出 FSYNC + LED STROBE",
     price: "¥180 ~ ¥260",
-    rk_diff: "med",
+    rk_diff: "easy",
     lens_match: "配 f=1.5mm 带 IR650 滤光片 M12 鱼眼",
-    note: "机器视觉专业卖家，黑白/彩色型号区分清晰，提供完整引脚序原理图，非常适合配合鲁班猫 4 V1 转接开发。"
+    note: "专业机器视觉老店，黑白/彩色区分清晰，提供完整原理图，可直接搭配本库 sc233hgs_default_default.json 使用。"
+  },
+  {
+    rank: "高性价比源头厂款",
+    brand: "东芯光电 / 创腾兴",
+    model: "DL0191 / SC233HGS 工业全局快门模组",
+    shop: "淘宝搜：东芯光电 SC233HGS / 创腾兴 SC233HGS",
+    url: "https://s.taobao.com/search?q=SC233HGS+MIPI+%E6%91%84%E5%83%8F%E5%A4%B4%E6%A8%A1%E7%BB%84",
+    sensor: "思特威 SC233HGS (黑白/彩色可选)",
+    color: "color",
+    isp: "raw",
+    res: "1920×1200 (可裁 1200×1200)",
+    size: "支持 22Pin / 24Pin / 30Pin 软硬结合定制",
+    trig: "支持引出 FSYNC 硬触发",
+    price: "¥165 ~ ¥245",
+    rk_diff: "med",
+    lens_match: "可选 M8 / M12 超薄广角与鱼眼镜头",
+    note: "适合后期批量装进超紧凑机身时，按你的核心板底板位置定制特定长度 FPC 排线或 M8 迷你镜座（M8 座可把相机进一步缩到 16×16mm！）。"
   },
   {
     rank: "🧵 极细同轴公开引脚款",
     brand: "合众恒跃 (HGZON)",
     model: "HZ-RK3576 拆卖单颗 SC233HGS 20Pin I-PEX 子模组",
-    shop: "天猫/淘宝：合众恒跃旗舰店 (hzhytech.com)",
-    sensor: "思特威 SC233HGS (1/2.6\" · 6G+650IR · 内置LDO)",
+    shop: "天猫/淘宝：合众恒跃旗舰店",
+    url: "https://s.taobao.com/search?q=%E5%90%88%E4%BC%97%E6%81%92%E8%B7%83+RK3576",
+    sensor: "思特威 SC233HGS (1/2.6\" · 内置3.3V转三路LDO)",
     color: "color",
     isp: "raw",
-    res: "1920×1200 (原装 2.2mm 裁方 96.6°，换拧 1.5mm 达 137.5°)",
+    res: "1920×1200 (换拧 1.5mm 鱼眼裁方达 137.5°)",
     size: "M12 双耳小板 + 20Pin I-PEX 极细同轴圆线",
     trig: "J1-Pin16 原生引出 MIPI_FSYNC + Pin18~20 单 3.3V 供电",
-    price: "联系厂家单买摄像头子模组 (约 ¥180~¥300)",
+    price: "单买子模组约 ¥180 ~ ¥300",
     rk_diff: "easy",
-    lens_match: "嘱咐厂家不点死镜头胶，拧下 2.2mm 换装 f=1.5mm M12 鱼眼",
-    note: "比视元款强在规格书第7页100%公开 20Pin I-PEX 引脚定义且直接吃 +3.3V_CAM，转接鲁班猫4零盲猜！(注：整板RK3576仅百兆网口，勿替主控)"
+    lens_match: "嘱咐不点死镜头胶，换拧 f=1.5mm M12 鱼眼",
+    note: "规格书第 7 页 100% 公开 20Pin I-PEX 线序！若你的相机头必须装在云台外侧穿过细圆轴，可在自绘微底板上焊 20P I-PEX 母座直连它。"
   },
   {
-    rank: "🧵 极细同轴圆头拆机款",
+    rank: "🧵 Φ18mm 超微圆头同轴款",
     brand: "视元智能 (ShiYuan)",
-    model: "EGO 四目拆卖单颗 SC233HGS 极细同轴子模组",
+    model: "EGO 四目拆卖单颗 SC233HGS 极细同轴圆头",
     shop: "淘宝搜：视元智能 / Seeker OMNI",
-    sensor: "思特威 SC233HGS (客服已实锤认证)",
+    url: "https://s.taobao.com/search?q=%E8%A7%86%E5%85%83%E6%99%BA%E8%83%BD+EGO",
+    sensor: "思特威 SC233HGS (彩色)",
     color: "color",
     isp: "raw",
     res: "1920×1200 (原装 206°×117°，裁方 117°×117°)",
-    size: "Φ18mm 级双耳圆头 + AWG40 极细屏蔽同轴圆线",
-    trig: "同轴 BTB 线束内含 FSYNC 同步线",
-    price: "客服单拆询价 (约 ¥200~¥350，不买 BMI270)",
+    size: "Φ18mm 级圆头 + AWG40 极细屏蔽同轴线",
+    trig: "同轴 BTB 线束内含 FSYNC",
+    price: "单拆询价约 ¥200 ~ ¥350",
     rk_diff: "med",
-    lens_match: "出厂自带点胶锁死 f≈1.84mm 等立体角鱼眼",
-    note: "细圆线可三维扭转穿过旋转雷达狭小轴承过线孔！买前必须让客服确认附送 BTB 引脚图与 RK3588 ISP30 JSON。"
+    lens_match: "出厂自带点胶锁死 f≈1.84mm 微型鱼眼",
+    note: "镜头+电路板体积极致微小（Φ18mm 级），买前务必让客服提供末端 BTB 连接器型号与引脚定义图。"
   },
   {
-    rank: "定制排线/板型源头店",
-    brand: "创腾兴光电 / 鸿岚电子",
-    model: "SC233HGS 工业全局快门定制 MIPI 模组",
-    shop: "淘宝搜：SC233HGS MIPI 摄像头模组",
-    sensor: "思特威 SC233HGS (黑白/彩色可选)",
-    color: "color",
-    isp: "raw",
-    res: "1920×1200 (可裁 1200×1200)",
-    size: "支持 22Pin / 24Pin / 30Pin 软硬排线定制",
-    trig: "支持引出 FSYNC 硬触发",
-    price: "¥160 ~ ¥240",
-    rk_diff: "med",
-    lens_match: "可选 M8 / M12 广角与鱼眼镜头",
-    note: "适合首版跑通后根据你的旋转雷达外壳尺寸定制特定长度排线或异形单层小板。"
-  },
-  {
-    rank: "开源驱动同源硬件",
-    brand: "Camemake (凯茉锐生态)",
-    model: "CameVision SC233HGS 4-Lane MIPI Module",
-    shop: "GitHub / 淘宝搜：Camemake SC233HGS",
+    rank: "开源寄存器同源硬件",
+    brand: "Camemake 生态",
+    model: "CameVision SC233HGS 4-Lane 22Pin Module",
+    shop: "GitHub 开源参考仓库",
+    url: "https://github.com/Camemake",
     sensor: "思特威 SC233HGS (27MHz 板载晶振)",
     color: "color",
     isp: "raw",
     res: "1920×1200 (SBGGR10 4-Lane)",
     size: "22Pin 0.5mm 4-Lane 标准接口",
     trig: "预留同步焊盘",
-    price: "¥190 ~ ¥280",
+    price: "开源参考 / ¥190~¥280",
     rk_diff: "easy",
-    lens_match: "标准 M12 接口配 f=1.5mm 鱼眼",
-    note: "本仓库归档的 camemake_sc233hgs_regs.inc 真机初始化序列即出自该开源项目，寄存器 100% 原生匹配。"
+    lens_match: "标准 M12 配 f=1.5mm 鱼眼",
+    note: "本库归档的 camemake_sc233hgs_regs.inc 200行初始化序列与隐藏寄存器笔记即源自该真机工程。"
   }
 ];
 
 window.PORTAL_DATA.tab9 = `
 <div class="page-header">
-  <div class="kicker">Module 09 · Optical Lens Manual, Local Datasheets &amp; Verified Taobao Directory</div>
-  <h2>镜头光学手册库、本地 PDF 资料直达与适配淘宝店家全景名录</h2>
-  <p>点击即可直接打开归档在本地仓库的《SC233HGS 数据手册》等权威资料，对照光学参数表在淘宝精准锁单。</p>
+  <div class="kicker">Module 09 · Local PDF Datasheets, Ready-to-Use JSON/DTS Downloads &amp; Taobao Directory</div>
+  <h2>官方数据手册 PDF 总库、预置 <code class="inline">JSON/DTS</code> 一键下载与 <code class="inline">SC233HGS</code> 淘宝名录</h2>
+  <p>所有核心芯片手册、模组 CAD 图纸、核心板 64 页硬件规范、预置 <code class="inline">ISP30 JSON</code> 与通用设备树均已打包进本网站，随时免登录一键打开或下载。</p>
 </div>
 
 <div class="card">
-  <h3>一、本地工程资料包一键直达（均已保存在你的本地磁盘与 GitHub 仓库中）</h3>
-  <div class="grid-2" style="margin-bottom:10px;">
-    <a href="docs/datasheets/SmartSens_SC233HGS_Datasheet_V1.4.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1px solid var(--primary);background:var(--primary-dim);display:block;">
-      <span class="badge badge-ok">最新芯片手册 · V1.4 PDF</span>
+  <h3>一、本地与公网同步归档工程包（点击卡片直接打开 PDF / JSON / DTS 源文件）</h3>
+  <div class="grid-3" style="margin-bottom:12px;">
+    <a href="docs/datasheets/SmartSens_SC233HGS_Datasheet_V1.4.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1.5px solid var(--primary);background:var(--primary-dim);display:block;">
+      <span class="badge badge-ok">芯片手册 · 英文 V1.4 (44页)</span>
       <h4 style="margin:8px 0 4px;color:var(--primary);">SmartSens SC233HGS Datasheet V1.4</h4>
-      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">思特威官方 V1.4 正式版数据手册（最新归档），公网网页可直接点击在线查阅。</p>
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">思特威官方 V1.4 正式版完整数据手册（含光电指标、封装尺寸、时序与寄存器总表）。</p>
     </a>
-    <a href="docs/datasheets/SmartSens_SC233HGS_Datasheet_V0.2_CN.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1px solid var(--primary);background:var(--primary-dim);display:block;">
-      <span class="badge badge-ok">中文芯片手册 · V0.2 PDF</span>
-      <h4 style="margin:8px 0 4px;color:var(--primary);">SmartSens SC233HGS 数据手册 V0.2 (中文版)</h4>
-      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">含 48-pin CSP 引脚定义、I2C/MIPI 寄存器、FSYNC/Slave 外触发时序、Group Hold 与 CRA 曲线。</p>
+    <a href="docs/datasheets/SmartSens_SC233HGS_Datasheet_V0.2_CN.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1.5px solid var(--primary);background:var(--primary-dim);display:block;">
+      <span class="badge badge-ok">芯片手册 · 中文 V0.2 (36页)</span>
+      <h4 style="margin:8px 0 4px;color:var(--primary);">SC233HGS 中文数据手册 V0.2</h4>
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">全中文详述 48-pin 引脚、FSYNC 外触发波形、LED STROBE 与 Group Hold 机制。</p>
+    </a>
+    <a href="rk_official_ref/sc233hgs_default_default.json" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1.5px solid var(--success);background:var(--success-dim);display:block;">
+      <span class="badge badge-ok">直接上板 · RK3588 ISP30 (755KB)</span>
+      <h4 style="margin:8px 0 4px;color:var(--success);">sc233hgs_default_default.json</h4>
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">本库专制 ISP30 调优文件（已修正线性 GainRange、BLC=256、锁 ≤3ms 短曝光、关 TNR/LSC）。</p>
     </a>
   </div>
+
   <div class="grid-3">
-    <a href="docs/datasheets/HGZON_HZ_RK3576_EGO_QuadCam_Spec.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1px solid var(--primary);background:var(--primary-dim);display:block;">
-      <span class="badge badge-ok">同轴引脚全公开 · 16页 PDF</span>
-      <h4 style="margin:8px 0 4px;color:var(--primary);">合众恒跃 HZ-RK3576 四目规格书</h4>
-      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">第 7~10 页完整公开 SC233HGS 20Pin I-PEX 同轴引脚图（含 Pin16 FSYNC 与 +3.3V_CAM）。</p>
+    <a href="docs/datasheets/EmbedFire_LubanCat5_BTB_Hardware_Spec_V1.1.2.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1px solid var(--warn);background:var(--bg-elev);display:block;">
+      <span class="badge badge-warn">核心板底板设计参考 · 64页 PDF</span>
+      <h4 style="margin:8px 0 4px;color:var(--warn);">野火鲁班猫 5-BTB 核心板硬件规格书</h4>
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">自绘微底板必读参考：含 400Pin DF40C 引脚全表、电源上电时序、MIPI/千兆网布线规范。</p>
     </a>
-    <a href="docs/datasheets/ShiYuan_RK3576_EGO_QuadCam_Brief.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elev);display:block;">
-      <span class="badge">同轴模组参考 · 4页 PDF</span>
-      <h4 style="margin:8px 0 4px;">视元智能 EGO 四目模组规格书</h4>
-      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">极细同轴圆头子模组（1920×1200 · 206°×117°）实物形态与参数参照。</p>
+    <a href="docs/datasheets/HGZON_HZ_RK3576_EGO_QuadCam_Spec.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elev);display:block;">
+      <span class="badge">20P 同轴引脚公开 · 16页 PDF</span>
+      <h4 style="margin:8px 0 4px;">合众恒跃 SC233HGS 四目同轴规格书</h4>
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">第 7~10 页完整公开 20Pin I-PEX 极细同轴子模组引脚序与 +3.3V_CAM 供电设计。</p>
     </a>
-    <a href="docs/datasheets/EmbedFire_LubanCat4_Hardware_Spec_V1.2.1.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elev);display:block;">
-      <span class="badge badge-warn">主板官方规格书 · 38页 PDF</span>
-      <h4 style="margin:8px 0 4px;">野火鲁班猫 4 硬件规格书 V1.2.1</h4>
-      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">含 EBF410116V1R0 版本变动、40Pin 引脚图及 AXE530127D 30Pin BTB 摄像头座说明。</p>
+    <a href="rk_official_ref/rk3588s_som_sc233hgs_overlay.dts" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1px solid var(--primary);background:var(--bg-elev);display:block;">
+      <span class="badge">通用核心板设备树 · DTS 源码</span>
+      <h4 style="margin:8px 0 4px;color:var(--primary);">rk3588s_som_sc233hgs_overlay.dts</h4>
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">适用于 Radxa CM5 / OrangePi CM5 / ArmSoM / 野火 BTB 等任意核心板，仅改 3 行即通！</p>
     </a>
   </div>
-  <div style="margin-top:12px;font-size:13px;color:var(--text-muted);">
-    📐 <strong>机械结构图纸与更多附件：</strong>
-    <a href="docs/datasheets/DC-AR0234-65MM-2950V1_Drawing_Pinout.pdf" target="_blank" style="color:var(--primary);">德创信 22Pin 模组尺寸与引脚图.pdf</a> ·
-    <a href="docs/datasheets/DECXIN_3478V1_123deg_Drawing.pdf" target="_blank" style="color:var(--primary);">德创信 3478V1 123° 结构图纸.pdf</a><br/>
-    🛠️ <strong>本地驱动、手册与双板设备树源码直达：</strong>
-    <a href="docs/05_sc233hgs_rk3588s_dual_board_and_lens_manual.md" target="_blank" style="color:var(--primary);">05_双板方案与镜头全书.md</a> ·
-    <a href="rk_official_ref/camemake_sc233hgs_REGISTERS.md" target="_blank" style="color:var(--primary);">camemake_sc233hgs_REGISTERS.md (隐藏寄存器实测解析)</a> ·
-    <a href="rk_official_ref/camemake_sc233hgs_regs.inc" target="_blank" style="color:var(--primary);">camemake_sc233hgs_regs.inc (真机初始化表)</a> ·
-    <a href="rk_official_ref/lubancat4_cam0_sc233hgs_overlay.dts" target="_blank" style="color:var(--primary);">lubancat4_cam0_sc233hgs_overlay.dts (鲁班猫4 DTS)</a> ·
-    <a href="rk_official_ref/radxa_rock5c_sc233hgs_overlay.dts" target="_blank" style="color:var(--primary);">radxa_rock5c_sc233hgs_overlay.dts (瑞莎5C DTS)</a> ·
-    <a href="rk_official_ref/rk3588_sc233hgs_fastlivo_patches.h" target="_blank" style="color:var(--primary);">rk3588_sc233hgs_fastlivo_patches.h (裁剪+硬触发补丁)</a>
+
+  <div style="margin-top:12px;font-size:13px;color:var(--text-muted);line-height:1.8;">
+    📐 <strong>模组实测 CAD 尺寸与引脚原图：</strong>
+    <a href="docs/images/decxin_3535v1_sc233hgs_cad.jpg" target="_blank" style="color:var(--primary);">德创信 DECXIN-3535V1 外形与顶部4Pin同步座图纸.jpg</a> ·
+    <a href="docs/images/decxin_sc233hgs_22p_pinout.jpg" target="_blank" style="color:var(--primary);">德创信 22Pin-4L 完整引脚定义图.jpg</a> ·
+    <a href="docs/images/renheng_sc233hgs_24p_drawing.png" target="_blank" style="color:var(--primary);">仁恒影像 SC233HGS 24Pin 尺寸引脚图.png</a><br/>
+    🛠️ <strong>驱动寄存器与补丁源码包：</strong>
+    <a href="rk_official_ref/camemake_sc233hgs_REGISTERS.md" target="_blank" style="color:var(--primary);">camemake_sc233hgs_REGISTERS.md (寄存器详解)</a> ·
+    <a href="rk_official_ref/camemake_sc233hgs_regs.inc" target="_blank" style="color:var(--primary);">camemake_sc233hgs_regs.inc (200行初始化表)</a> ·
+    <a href="rk_official_ref/rk3588_sc233hgs_fastlivo_patches.h" target="_blank" style="color:var(--primary);">rk3588_sc233hgs_fastlivo_patches.h (1200×1200裁剪+硬触发补丁)</a> ·
+    <a href="rk_official_ref/sc132gs_rk6.1.c" target="_blank" style="color:var(--primary);">sc132gs_rk6.1.c (RK6.1驱动壳参考)</a>
   </div>
 </div>
 
 <div class="card">
-  <h3>二、<code class="inline">SC233HGS (1/2.6")</code> 配套鱼眼镜头完整光学技术规格书</h3>
-  <p style="font-size:13.5px;">基于 <code class="inline">SC233HGS</code> 物理感光面 <code class="inline">5.76 × 3.60 mm</code>（居中裁方后 <code class="inline">3.60 × 3.60 mm</code>，对角线 <code class="inline">5.09 mm</code>，主光线角 <code class="inline">CRA = 15°</code>），为你整理出<strong>视元原装还原款</strong>与<strong>单目配旋转雷达黄金推荐款</strong>的完整光学指标：</p>
+  <h3>二、<code class="inline">SC233HGS (1/2.6")</code> 配套鱼眼镜头光学技术参数速查表</h3>
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
-          <th>光学 / 机械参数项</th>
-          <th>⭐ 旋转雷达 + FAST-LIVO 黄金自配镜头（最推荐）</th>
-          <th>视元 EGO 拆机原装镜头（光学反推还原参数）</th>
-          <th>选错踩坑后果</th>
+          <th>光学 / 机械指标</th>
+          <th>⭐ 独立自配黄金镜头（137.5°×137.5°）</th>
+          <th>德创信链接内置可选 M12-166° / 200° 鱼眼</th>
+          <th>选错后果提醒</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><strong>有效焦距 (EFL)</strong></td>
-          <td><strong><code class="inline">1.48 mm ~ 1.56 mm</code></strong>（中心优选值 <code class="inline">1.50 mm</code>）</td>
-          <td><strong><code class="inline">1.80 mm ~ 1.85 mm</code></strong>（反推中心值 <code class="inline">1.84 mm</code>）</td>
-          <td>若选 ≥2.1mm 广角镜，垂直视场 &lt;95°，大量点云落入视觉盲区</td>
+          <td><strong><code class="inline">1.48 mm ~ 1.56 mm</code></strong>（优选 <code class="inline">1.50 mm</code>）</td>
+          <td><code class="inline">1.25 mm ~ 1.85 mm</code> 全景鱼眼系列</td>
+          <td>若误拍 92°/123° 常规镜头（f≥2.0mm），裁方后垂直视场不足 95°</td>
         </tr>
         <tr>
-          <td><strong>光学投影模型</strong></td>
-          <td><strong>等距鱼眼投影 <code class="inline">r = f·θ</code></strong>（Kalibr <code class="inline">pinhole-equi</code>）</td>
-          <td>等立体角鱼眼投影 <code class="inline">r = 2f·sin(θ/2)</code></td>
-          <td>禁止选“无畸变针孔镜”（物理上无法做到 130°+ 方形且边缘极糊）</td>
-        </tr>
-        <tr>
-          <td><strong>1200×1200 裁方视场角</strong></td>
-          <td><strong><code class="inline">137.5° (H) × 137.5° (V)</code></strong>（正中 120°~150° 靶心！）</td>
-          <td><strong><code class="inline">117° (H) × 117° (V)</code></strong>（贴近 120° 下限，完全可用）</td>
-          <td>正方形视场与旋转雷达全向扫描点云密度匹配最佳</td>
-        </tr>
-        <tr>
-          <td><strong>1920×1200 全幅视场角</strong></td>
-          <td><code class="inline">~185° (H) × 137.5° (V)</code></td>
-          <td><strong><code class="inline">206° (H) × 117° (V)</code></strong>（与视元规格书 0.3° 内严丝合缝）</td>
-          <td>全幅水平超 180° 会拍进侧面雷达支架与线缆，务必寄存器裁方</td>
+          <td><strong>1200×1200 裁方视场</strong></td>
+          <td><strong><code class="inline">137.5° (H) × 137.5° (V)</code></strong> 无黑边正方形</td>
+          <td>166° 款裁方约 <code class="inline">118°×118°</code>；200° 款注意确认四角成像圈直径</td>
+          <td>正方形大视场与旋转雷达全向点云重叠率最高</td>
         </tr>
         <tr>
           <td><strong>最小成像圈直径 (Φ)</strong></td>
-          <td>全幅选 <strong><code class="inline">Φ ≥ 6.8mm (1/2.5")</code></strong>；仅裁方 <strong><code class="inline">Φ ≥ 5.2mm</code></strong> 即可</td>
-          <td><code class="inline">Φ ≈ 5.8 mm ~ 6.0 mm</code></td>
-          <td>误买成 1/4"（Φ3.6mm）小靶面鱼眼会导致画面四角出现大黑圈</td>
+          <td><strong><code class="inline">Φ ≥ 5.2mm</code></strong>（买 <code class="inline">1/2.5"</code> 靶面镜 <code class="inline">Φ6.8mm</code> 最稳）</td>
+          <td>下单前向德创信客服确认裁 <code class="inline">1200×1200</code>（对角 5.09mm）无暗角黑圈</td>
+          <td>误买 1/4" 小靶面圆周鱼眼会在正方形四角留下黑弧</td>
         </tr>
         <tr>
-          <td><strong>光圈 (F/#) &amp; 光学像素</strong></td>
-          <td><strong><code class="inline">F2.0</code> 大光圈 · <code class="inline">≥ 5MP (500万像素全玻镜片)</code></strong></td>
-          <td><code class="inline">F2.0 ~ F2.2</code> · 3MP~5MP 全玻</td>
-          <td>F2.0 保证 ≤3ms 短曝光依然明亮；全玻镜片防室外暴晒热跑焦</td>
-        </tr>
-        <tr>
-          <td><strong>像方主光线角 (CRA)</strong></td>
-          <td><strong><code class="inline">≤ 15°</code></strong>（工业 1/2.5" M12 鱼眼实测 7°~13°）</td>
-          <td><code class="inline">≤ 13°</code></td>
-          <td>严配 SC233HGS 手册 P32 的 15° CRA，避免边缘暗角与偏红绿</td>
-        </tr>
-        <tr>
-          <td><strong>红外截止滤光片</strong></td>
-          <td><strong>彩色版必带 <code class="inline">650nm IR-Cut</code></strong>；黑白版可选无滤片或 IR650</td>
-          <td>彩色版内置 <code class="inline">650nm IR-Cut</code></td>
-          <td>彩色版漏装 IR650 会导致白天树叶和黑衣全部变成粉紫色</td>
-        </tr>
-        <tr>
-          <td><strong>螺纹规格与防振锁焦</strong></td>
-          <td>标准 <strong><code class="inline">M12 × P0.5</code> 金属镜筒</strong> + 18/20mm 孔距金属镜座</td>
-          <td>微型定制座（出厂已对焦无穷远并点胶锁死）</td>
-          <td>M12 镜头拧清焦距后，<strong>必须在螺纹缝点 UV 紫外固化胶防雷达微振</strong></td>
+          <td><strong>光圈、材质与滤光片</strong></td>
+          <td><strong><code class="inline">F2.0</code> 大光圈 · 5MP 全玻璃 · 彩色必带 <code class="inline">IR650</code></strong></td>
+          <td>全玻镜片 + 内置 <code class="inline">650nm IR-Cut</code> 滤片</td>
+          <td>漏装 IR650 会导致室外阳光下树叶全紫；塑料镜片暴晒会热失焦</td>
         </tr>
       </tbody>
     </table>
@@ -244,116 +243,208 @@ window.PORTAL_DATA.tab9 = `
 </div>
 
 <div class="card">
-  <h3>三、<code class="inline">SC233HGS</code> 适配模组实时筛选库（7 大真实渠道横向对比）</h3>
+  <h3>三、<code class="inline">SC233HGS</code> 模组 8 大采购渠道实时筛选表（含可点击淘宝直达链接）</h3>
   <div class="filter-bar">
-    <button class="pill-btn active" onclick="filterCams('all', this)">全部 SC233HGS 推荐渠道 (7款)</button>
+    <button class="pill-btn active" onclick="filterCams('all', this)">显示全部 8 款 SC233HGS 模组</button>
     <button class="pill-btn" onclick="filterCams('color', this)">🌈 彩色版 (-CS · 支持真彩点云)</button>
-    <button class="pill-btn" onclick="filterCams('mono', this)">⬛ 黑白版 (-MS · 免调色高信噪比)</button>
-    <button class="pill-btn" onclick="filterCams('easy', this)">🟢 低门槛快速落地款</button>
+    <button class="pill-btn" onclick="filterCams('mono', this)">⬛ 黑白版 (-MS · 免调色极限暗光)</button>
+    <button class="pill-btn" onclick="filterCams('easy', this)">🟢 对接超小核心板最省心款</button>
   </div>
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
           <th>定位标签</th>
-          <th>厂商型号与淘宝店铺</th>
-          <th>传感器后缀 &amp; 分辨率</th>
-          <th>物理尺寸 &amp; 同步脚</th>
-          <th>鱼眼镜头配对建议</th>
+          <th>品牌型号与淘宝直达</th>
+          <th>传感器 &amp; 分辨率</th>
+          <th>外形尺寸 &amp; 硬触发脚</th>
+          <th>鱼眼配镜建议</th>
           <th>参考价</th>
-          <th>适配鲁班猫 4 / 瑞莎 5C 工程评价</th>
+          <th>对接超小核心板+底板工程评价</th>
         </tr>
       </thead>
       <tbody id="camTableBody"></tbody>
     </table>
   </div>
-
-  <div class="alert alert-info" style="margin-top:14px;margin-bottom:0;">
-    <strong>📌 合众恒跃 <code class="inline">HZ-RK3576</code> 极细同轴子模组 <code class="inline">20Pin I-PEX (J1)</code> 引脚速查与鲁班猫 4 <code class="inline">CAM0</code> 对接映射：</strong><br/>
-    • <strong>MIPI 2-Lane 高速对：</strong> <code class="inline">J1-1/2 = D1P/D1N</code>（接鲁班猫 Pin16/17） · <code class="inline">J1-4/5 = D0P/D0N</code>（接鲁班猫 Pin10/11） · <code class="inline">J1-7/8 = CLKP/CLKN</code>（接鲁班猫 Pin13/14） · <code class="inline">J1-3,6,9,11,15 = GND</code>。<br/>
-    • <strong>时钟 / 控制 / 同步：</strong> <code class="inline">J1-10 = CAM_CLK0 (MCLK)</code>（接鲁班猫 Pin1） · <code class="inline">J1-12/13 = 1.8V I2C SCL/SDA</code>（接鲁班猫 Pin4/5） · <code class="inline">J1-14 = RST</code>（接鲁班猫 Pin3） · <strong><code class="inline">J1-16 = MIPI_FSYNC</code>（接旋转雷达 10k+15k 分压触发脉冲！）</strong>。<br/>
-    • <strong>单电源供电：</strong> <code class="inline">J1-18/19/20 = +3.3V_CAM</code>（直连鲁班猫 Pin21/22 的 <code class="inline">VCC3V3_SYS</code>，子模组内已含 2.8V/1.8V/1.2V LDO！）；切记换拧 <code class="inline">f=1.5mm</code> M12 鱼眼以将裁方视场从 <code class="inline">96.6°</code> 提升至 <code class="inline">137.5°</code>。
-  </div>
 </div>
 
 <div class="card">
-  <h3>四、配套镜头源头店、转接配件店与一键复制淘宝客服询盘模板</h3>
+  <h3>四、配套微底板配件、鱼眼镜头淘宝搜索词与一键复制客服话术</h3>
   <div class="grid-2" style="margin-bottom:14px;">
     <div style="padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elev);">
-      <h4 style="margin:0 0 8px;color:var(--warn);">🔭 淘宝单买 <code class="inline">1/2.5" 1.5mm</code> M12 鱼眼镜头去哪家搜？</h4>
-      <p style="margin:0;font-size:13px;">直接复制关键词搜：<strong><code class="inline">M12 鱼眼镜头 1.5mm 1/2.5 500万 IR650</code></strong> 或 <strong><code class="inline">M12 1.56mm 1/2.5 广角鱼眼</code></strong>（¥35~¥85）。<br/>
-      <strong>常驻靠谱源头光学店：</strong> <strong>杰瑞通光学、瑞杰光学、景明光学、微视工业镜头、星瞳 OpenMV 周边光学店</strong>（注：长步道/慕藤光主做大型 C 口工业镜头，不主打微型 M12；顺手搜买一管 ¥12 的 <code class="inline">UV紫外锁焦胶+小灯</code>）。</p>
+      <h4 style="margin:0 0 8px;color:var(--warn);">🔭 鱼眼镜头与锁焦辅料淘宝直搜词</h4>
+      <p style="margin:0;font-size:13px;">• 黄金镜头搜：<strong><a href="https://s.taobao.com/search?q=M12+%E9%B1%BC%E7%9C%BC%E9%95%9C%E5%A4%B4+1.5mm+1%2F2.5+500%E4%B8%87+IR650" target="_blank" style="color:var(--primary);">M12 鱼眼镜头 1.5mm 1/2.5 500万 IR650 ↗</a></strong>（杰瑞通光学 / 瑞杰光学 / 景明光学，¥35~¥85）。<br/>
+      • 锁焦必买：<strong><a href="https://s.taobao.com/search?q=UV%E7%B4%AB%E5%A4%96%E5%9B%BA%E5%8C%96%E8%83%B6+%E9%95%9C%E5%A4%B4%E5%9B%BA%E5%AE%9A+%E7%B4%AB%E5%85%89%E7%81%AF" target="_blank" style="color:var(--primary);">UV紫外固化胶 + 迷你紫光手电 ↗</a></strong>（¥12，调完焦距滴两滴照 30 秒，杜绝雷达旋转微振跑焦！）。</p>
     </div>
     <div style="padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elev);">
-      <h4 style="margin:0 0 8px;color:var(--primary);">🔌 鲁班猫 4 &amp; 瑞莎 ROCK 5C 转接件去哪家买？</h4>
-      <p style="margin:0;font-size:13px;">• <strong>瑞莎免画板路线：</strong> 淘宝进 <strong><code class="inline">瑞莎官方旗舰店</code></strong> 拍 <code class="inline">ROCK 5C (8/16GB)</code> + <strong><code class="inline">Radxa Camera Adapter (AC020 31P转22P)</code></strong>。<br/>
-      • <strong>鲁班猫 4 转接板元器件：</strong> 淘宝搜 <strong><code class="inline">AXE630124 30P 0.4mm 公头</code></strong>（¥2/颗）+ <code class="inline">FPC 0.5mm 22P 翻盖下接座</code> + <code class="inline">GH1.25 3P 贴片座带线</code>，嘉立创 EDA 免费打样。</p>
+      <h4 style="margin:0 0 8px;color:var(--primary);">🔌 微底板排线与立创打样元器件</h4>
+      <p style="margin:0;font-size:13px;">• 方案 A 软排线搜：<strong><a href="https://s.taobao.com/search?q=0.5mm+22Pin+FPC%E6%8E%92%E7%BA%BF+10cm" target="_blank" style="color:var(--primary);">0.5mm间距 22Pin FPC软排线 8cm/10cm ↗</a></strong>（同向/异向各备 2 根才 ¥5，万用表一测即准）。<br/>
+      • 方案 C 立创商城搜：<code class="inline">DF40C-100DS-0.4V</code>（核心板母座）、<code class="inline">SG24001G</code>（1.8mm超薄千兆网变）、<code class="inline">GH1.25-4P/8P</code> 卧贴锁扣座。</p>
     </div>
   </div>
 
-  <div class="grid-2" style="margin-bottom:0;">
-    <div class="code-box" style="margin:0;">
-      <div class="code-header"><span>旺旺话术 ①：发给【德创信 / 奥唯思】拍 22Pin SC233HGS</span><button class="copy-btn" onclick="copyCode(this)">一键复制</button></div>
-      <pre>你好，我们要在瑞芯微 RK3588S 上用你们家的 SC233HGS 22Pin-4Lane 全局快门模组做激光雷达 SLAM，下单前请技术帮忙确认 4 点：
-1. 请问现货有【黑白版(-MS)】和【彩色版(-CS)】可选吗？
-2. 小板 22Pin 接口是树莓派 CM4/Pi5 标准 4-Lane 线序吗？板上晶振是 24MHz 还是 27MHz？请发一下小板原理图或引脚表（重点核对 FSYNC/STROBE 外触发焊盘位置，以及 SDA/SCL 上拉电压是否为 1.8V）。
-3. 能否直接帮配一颗【1/2.5英寸、焦距约 1.5mm~1.56mm、500万像素全玻、带 IR650 滤光片（若拍彩色）】的 M12 鱼眼镜头？
-4. 请问有没有适配 RK3588 (ISP30) 的 sc233hgs.c 驱动和 rkaiq .json 文件可发我们参考？</pre>
-    </div>
-
-    <div class="code-box" style="margin:0;">
-      <div class="code-header"><span>旺旺话术 ②：发给【视元智能】单买拆机极细同轴 SC233HGS</span><button class="copy-btn" onclick="copyCode(this)">一键复制</button></div>
-      <pre>你好，之前确认了你们的 EGO 相机可拆卖，我们只需要【单颗 SC233HGS 镜头子模组 + 极细同轴线】（不需要 BMI270 小板，也不需要 RK3576 主板），准备自己画转接板接 RK3588S 跑激光雷达 SLAM，拍前请确认 4 点：
-1. 拆卖的子模组是彩色版(-CS)还是黑白版(-MS)？单颗含同轴线价格多少？
-2. 麻烦确认能否提供【同轴线末端 BTB 连接器型号】及【完整引脚定义图 Pinout】（核对供电、I2C、引出几路 MIPI Lane 及 FSYNC/STROBE 同步脚）。
-3. 你们有 RK3588 产品线，请问买模组能一并提供适配 RK3588 (ISP30) 的 .json 调优文件吗？（RK3576 的 ISP39 JSON 在 3588 上不通用）
-4. 圆形相机小板内部是否已集成 2.8V/1.8V/1.2V LDO 稳压芯片？</pre>
-    </div>
+  <div class="code-box" style="margin:0;">
+    <div class="code-header"><span>淘宝客服一键询盘模板：拍【德创信 DECXIN-3535V1 (SC233HGS)】前发给客服确认细节</span><button class="copy-btn" onclick="copyCode(this)">一键复制话术</button></div>
+    <pre>老板你好，我准备拍你们这款 DECXIN-3535V1 (230万 SC233HGS 22PIN-4L) 接瑞芯微 RK3588S 核心板做激光雷达视觉融合，麻烦帮确认 4 个小细节：
+1. 我们需要配大广角鱼眼并居中裁 1200×1200 正方形画面（有效区 3.6×3.6mm，对角 5.09mm），请问规格里的【M12-166度】和【M12-200度】镜头成像圈直径分别是多少毫米？带 650nm IR-Cut 滤光片且不点死镜头胶（方便我们微调焦距）吗？
+2. 请问小板上的有源晶振频率是 24MHz 还是 27MHz？I2C (SDA/SCL) 在相机板上默认上拉到了 1.8V 吗？
+3. 顶部 4Pin 1.25mm 座 (1:TRG, 2:VSYNC, 3:STRB, 4:GND) 发货会附送一根配套 4Pin 端子线吗？
+4. 拍下后麻烦把完整 PDF 尺寸原理图（以及若有的 RK3588 驱动/ISP 参考资料）发我邮箱，非常感谢！</pre>
   </div>
 </div>
 `;
 
 /* =========================================================================
- * Module 10: Actionable 5-Phase Roadmap Checklist for RK3588S × SC233HGS
+ * Module 10: Step-by-Step Kalibr Fisheye Calibration, Extrinsic Calib, FAST-LIVO2 YAML & 16-Step Checklist
  * ========================================================================= */
 window.PORTAL_DATA.checklist = [
-  { phase: "Phase 1 · 硬件路线拍板与淘宝锁单 (Day 1 ~ Day 3)", items: [
-    { id: "s1", title: "拍板主控路线：【瑞莎 ROCK 5C + 官方 AC020 免画板】或【手头鲁班猫 4 V1 + 嘉立创免费打样 20×18mm 小转接板】" },
-    { id: "s2", title: "拍板色彩路线：无需真彩点云选【奥唯思/德创信 SC233HGS 黑白版 -MS】；需真彩点云选【彩色版 -CS】并向客服索要原理图与 RK3588 ISP30 JSON" },
-    { id: "s3", title: "选配鱼眼镜头：采购 M12 f=1.50mm (1/2.5\", F2.0, 5MP, 彩色带 IR650) 等距鱼眼镜头 + UV 紫外固化锁焦胶（视元同轴拆机头自带点胶镜可跳过）" }
+  { phase: "Phase 1 · 超小核心板×微底板与 SC233HGS 采购锁单 (Day 1 ~ Day 2)", items: [
+    { id: "c1", title: "拍板超小算力底座：【方案A：Radxa CM5 + 微雪 CM4-NANO-B (56×41mm)】或【方案B：OrangePi CM5 + 90×66mm NVMe底板】或【方案C：自绘零外扩刀片底板】" },
+    { id: "c2", title: "下单相机与光学件：拍【德创信 DECXIN-3535V1 (SC233HGS 22Pin-4L + 4Pin同步座)】+ 1.5mm (或166°) IR650 鱼眼镜头 + UV 锁焦胶 + 1.5Mbps 串口模块" },
+    { id: "c3", title: "（若走方案C自绘底板）完成嘉立创 6 层沉金微底板打样：核对核心板供电电压（CM5=5V，野火BTB=4V！）、100Ω MIPI 等长与 10k+15k TRG 分压电阻" }
   ]},
-  { phase: "Phase 2 · 物理接线与 1.8V 安全上电体检 (Day 4 ~ Day 5)", items: [
-    { id: "s4", title: "万用表上电前核查：确认供电无短路，SDA/SCL 上拉在 1.8V 域（无 3.3V 倒灌），且旋转雷达 3.3V 触发脉冲已串 10kΩ+15kΩ 分压至 ≤1.98V" },
-    { id: "s5", title: "检查板载晶振策略：22Pin 模组含 27MHz/24MHz 有源晶振时断开主控 MCLK 输出，使用本仓库设备树中的 fixed-clock" },
-    { id: "s6", title: "加载本仓库对应 .dtbo（鲁班猫插 CAM0 扫 i2c-1；瑞莎扫 i2c-3），确认扫出地址 0x30 且 dmesg 打印 SC233HGS id 0xcb61" }
+  { phase: "Phase 2 · 万用表防烧体检与核心板刷机点亮 (Day 3 ~ Day 4)", items: [
+    { id: "c4", title: "严格执行上电前万用表 4 步体检：确认 22Pin 排线 Pin1(3.3V)/Pin22(GND) 未反接、电源无短路、SDA/SCL 为 1.8V 上拉、TRG 输入电压 ≤1.98V" },
+    { id: "c5", title: "进入 MaskRom 模式烧写核心板 Ubuntu 22.04 (Rockchip Linux 6.1 BSP) 固件至板载 64GB eMMC，打通千兆网口静态 IP 与激光雷达 ping 通零丢包" }
   ]},
-  { phase: "Phase 3 · 内核驱动、1200×1200 方形裁切与 ISP30 打通 (Day 6 ~ Day 8)", items: [
-    { id: "s7", title: "合入 sc233hgs.c（套用 camemake_sc233hgs_regs.inc，确认开流寄存器为 0x2100、关闭片上 AEC 0x3e03=0x0b）并内置编入内核 (=y)" },
-    { id: "s8", title: "合入居中偶对齐 1200×1200 裁剪补丁（0x3208~0x3213，列起点 0x0170），先在自发流模式 (0x3222=0) 抓出清晰无紫边的正方形图像" },
-    { id: "s9", title: "完成 ISP 减法配置：黑白版直通 Y8/Y10；彩色版部署 sc233hgs_default_default.json 并锁死曝光上限 ≤4ms、关 lsc_v2、关 bayertnr_v2" }
+  { phase: "Phase 3 · 板端编译 sc233hgs.ko、挂载 DTS 与部署预置 JSON (Day 5 ~ Day 7)", items: [
+    { id: "c6", title: "从底板原理图查出 I2C号、复位GPIO、DPHY节点填入 rk3588s_som_sc233hgs_overlay.dts，编译 .dtbo 挂载重启" },
+    { id: "c7", title: "在核心板上直接编译安装 sc233hgs.ko（含 0x2100 开流、关闭片上 AEC 0x3e03=0x0b、偶对齐 1200×1200 裁剪与线性增益拆分），验证 dmesg 读出 0xcb61" },
+    { id: "c8", title: "将本仓库预置 sc233hgs_default_default.json 拷入 /etc/iqfiles/ 重启 rkaiq_3A，盖镜头盖跑 Python 脚本复核暗场黑电平，抓出清晰全彩 NV12 方形图" }
   ]},
-  { phase: "Phase 4 · 旋转激光雷达 FSYNC 硬触发与曝光中点闭环 (Day 9 ~ Day 11)", items: [
-    { id: "s10", title: "开启 SC233HGS 外触发寄存器组（0x300a=0x00, 0x3224=0x92, 0x34f0=0x00, 0x3222=0x01），验证雷达每发一脉冲相机精准出一帧" },
-    { id: "s11", title: "雷达同步板定时器捕获 Pin A7 (LED STROBE) 上升/下降沿，实时解算真实曝光中点 t_mid = (t_rise + t_fall)/2 发往 RK3588S" },
-    { id: "s12", title: "部署 V4L2 DMABUF + RGA 硬件零拷贝 ROS 节点，连续跑满 20Hz/30Hz 两小时验证 CPU 占用 <5% 且零丢帧、零序号错位" }
+  { phase: "Phase 4 · TRG/STRB 微秒硬同步与 ROS2 零拷贝节点压测 (Day 8 ~ Day 10)", items: [
+    { id: "c9", title: "通过 ptp4l / chrony 对齐核心板与旋转激光雷达系统时钟，开启 SC233HGS 外触发寄存器组 (0x3222=0x01, 0x34f0=0x00)" },
+    { id: "c10", title: "接入核心板硬件 PWM（或雷达同步板脉冲）至 4Pin-1(TRG)，验证断脉冲即停流、给 20Hz 脉冲精准稳定输出 20.00 fps" },
+    { id: "c11", title: "编译运行本门户提供的 sc233hgs_ros2_cam 节点（V4L2 DMABUF + RGA NV12→BGR8 + libgpiod 抓 STRB 曝光中点），连续拷机 2 小时零丢帧、CPU <5%" }
   ]},
-  { phase: "Phase 5 · 鱼眼内外参标定与 FAST-LIVO2 实机建图 (Day 12 ~ Day 14)", items: [
-    { id: "s13", title: "对准 3~5 米清晰目标调好 M12 镜头焦距，点涂 UV 胶紫外灯照射 30 秒彻底锁死内参（防旋转雷达高频微振跑焦）" },
-    { id: "s14", title: "使用 Kalibr (pinhole-equi 等距鱼眼模型) 标定相机内参，再与旋转激光雷达联合标定 6-DoF 外参矩阵 T_cam_lidar" },
-    { id: "s15", title: "实机启动 FAST-LIVO2，快速旋转与进出明暗走廊测试：验证三维点云边缘色彩/纹理严丝合缝无重影、里程计轨迹闭合！" }
+  { phase: "Phase 5 · Kalibr 鱼眼标定、外参配准与 FAST-LIVO2 实机建图 (Day 11 ~ Day 14)", items: [
+    { id: "c12", title: "实时预览画面将 M12 鱼眼镜头对准 3~5m 细节调至最锐利，在镜头螺纹处点涂 UV 胶紫光灯固化 30 秒彻底锁死内参" },
+    { id: "c13", title: "录制 4Hz AprilGrid 标定包，用 Kalibr (pinhole-equi 等距鱼眼模型) 解算 fx, fy, cx, cy 与 k1~k4，确认重投影误差 < 0.25 px" },
+    { id: "c14", title: "使用 direct_visual_lidar_calibration 联合标定旋转激光雷达与 SC233HGS 的 6-DoF 外参矩阵 Rcl / Pcl（投影边缘严丝合缝）" },
+    { id: "c15", title: "填入本页 FAST-LIVO2 专属 YAML 模板启动实机建图：快速旋转并进出明暗走廊，验证彩色三维点云零重影、零果冻畸变、轨迹完美闭合！" },
+    { id: "c16", title: "整理全套实测标定参数与机械安装结构件，完成最终超小型化整机封箱交付！" }
   ]}
 ];
 
 window.PORTAL_DATA.tab10 = `
 <div class="page-header">
-  <div class="kicker">Module 10 · 14-Day Execution Roadmap &amp; Persistent Checklist</div>
-  <h2>作战路线图：RK3588S（鲁班猫 4 V1 / 瑞莎 ROCK 5C）× SC233HGS 十五步落地看板</h2>
-  <p>已全部按最新敲定的 <strong>SC233HGS + 无外部 BMI270 + 双主板方案</strong> 重构，勾选进度自动保存在你的本地浏览器中。</p>
+  <div class="kicker">Module 10 · Step-by-Step Calibration, FAST-LIVO2 Config &amp; 16-Step Execution Board</div>
+  <h2>手把手标定与联调终章：锁焦、<code class="inline">Kalibr</code> 鱼眼内参、雷达外参与 <code class="inline">FAST-LIVO2</code> 配置文件全模板</h2>
+  <p>打通图像流与硬同步之后，严格按下面 4 步完成高精度光学标定与参数填写，即可在超小 <code class="inline">RK3588S</code> 核心板上跑出教科书级真彩三维点云地图！</p>
+</div>
+
+<div class="card">
+  <h3>手把手第 1 步：上标定台前的第一铁律——物理对焦 + UV 紫外胶锁死镜筒！</h3>
+  <div class="alert alert-danger" style="margin:0;">
+    <strong>🚨 90% 新手白做标定的血泪教训：</strong> M12 螺纹镜头出厂只是粗略拧在镜座上，如果不涂胶锁死，旋转激光雷达的高频机械微振会在 10 分钟内让镜筒轻微转动 2°，导致光心 <code class="inline">(cx, cy)</code> 漂移好几个像素，之前标定的内外参全部报废！<br/>
+    <strong>标准动作：</strong> ① 打开实时图像放大观察 <strong>3米~5米处</strong> 的细小文字或砖缝（这对应超焦距无穷远清晰区），慢拧镜头直到边缘锐度最高；② 在 M12 螺纹与镜座交界缝隙对称点 <strong>2~3 小滴 UV 紫外固化胶</strong>，用紫光小手电照射 <strong>30 秒</strong> 彻底硬化，从此刻起严禁再拧动镜头！
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3>手把手第 2 步：用 <code class="inline">Kalibr</code> 标定 <code class="inline">SC233HGS</code> 等距鱼眼内参 (<code class="inline">pinhole-equi</code>)</h3>
+    <p style="font-size:13px;">大视场鱼眼镜头（137.5°~166°）<strong>绝不能用普通针孔 <code class="inline">radtan</code> 模型</strong>，必须使用等距鱼眼模型 <code class="inline">pinhole-equi</code>（对应 OpenCV <code class="inline">cv::fisheye</code> 的 <code class="inline">k1, k2, k3, k4</code>）：</p>
+    <div class="code-box">
+      <div class="code-header"><span>1. april_6x6.yaml 标定板配置 + Docker 一键跑 Kalibr 命令</span><button class="copy-btn" onclick="copyCode(this)">复制标定命令</button></div>
+      <pre># ① 打印一块 A3/A2 硬质铝塑板 AprilGrid，实测单格边长填入 april_6x6.yaml：
+target_type: 'aprilgrid'
+tagCols: 6
+tagRows: 6
+tagSize: 0.055       # 实测黑色方块边长 (单位: 米)
+tagSpacing: 0.3      # 间距比例 = 小间隔 / tagSize
+
+# ② 将相机话题降频到 4Hz 录制约 60 秒（覆盖画面正中及四角大倾角！）
+# (若使用 ROS2 bag，可用 rosbags-convert 一行命令无损转为 Kalibr 所需的 ROS1 .bag：)
+pip install rosbags
+rosbags-convert --src ./calib_ros2_bag --dst ./calib_4hz.bag
+
+# ③ 启动 Kalibr 容器运行等距鱼眼标定（查看报告重投影误差应 &lt; 0.20 ~ 0.25 px！）：
+docker run --rm -v $(pwd):/data stereolabs/kalibr \
+  rosrun kalibr kalibr_calibrate_cameras \
+  --bag /data/calib_4hz.bag \
+  --topics /camera/image_color \
+  --models pinhole-equi \
+  --target /data/april_6x6.yaml \
+  --dont-show-report</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>手把手第 3 步：免标定板！旋转激光雷达 ↔ 鱼眼相机稠密外参标定</h3>
+    <p style="font-size:13px;">因为旋转激光雷达能在静止几秒内扫出极高密度三维点云（且自带反射率 Intensity），强烈推荐使用开源神器 <strong><code class="inline">direct_visual_lidar_calibration</code></strong>（直接原生支持 <code class="inline">fisheye / equidistant</code> 鱼眼模型！）：</p>
+    <div class="code-box">
+      <div class="code-header"><span>静止对准纹理丰富墙角录 10 秒包 ➔ 自动边缘互信息精配准</span><button class="copy-btn" onclick="copyCode(this)">复制外参标定流程</button></div>
+      <pre># 1. 把整机固定在三脚架上静止不动，对准有门窗/柜子棱角的室内外场景录 10 秒 ros2 bag
+ros2 bag record -o ./extrinsic_bag /camera/image_color /lidar/points
+
+# 2. 预处理生成稠密点云反射率图（把 Kalibr 算出的 fx,fy,cx,cy 和 k1..k4 填进去）：
+ros2 run direct_visual_lidar_calibration preprocess ./extrinsic_bag ./calib_work \
+  --camera_model fisheye \
+  --camera_intrinsics "438.2,438.5,604.1,583.7" \
+  --camera_distortion_coeffs "-0.021,0.004,-0.001,0.0002"
+
+# 3. 初值选点 + 全自动 Direct 互信息精化，导出毫秒级对齐的 T_lidar_camera！
+ros2 run direct_visual_lidar_calibration initial_guess_manual ./calib_work
+ros2 run direct_visual_lidar_calibration calibrate ./calib_work</pre>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>手把手第 4 步：开箱即抄的 <code class="inline">FAST-LIVO2</code> 专属配置文件模板（适配 <code class="inline">SC233HGS 1200×1200</code>）</h3>
+  <p style="font-size:13.5px;">将标定出的内参和外参矩阵 <code class="inline">Rcl / Pcl</code> 填入下面两段 YAML，直接在 RK3588S 核心板上启动 <code class="inline">FAST-LIVO2</code>：</p>
+  <div class="code-box">
+    <div class="code-header"><span>config/camera_sc233hgs_1200.yaml &amp; fast_livo2_vio.yaml 核心配置模板</span><button class="copy-btn" onclick="copyCode(this)">复制 YAML 配置</button></div>
+    <pre># ==================== 1. camera_sc233hgs_1200.yaml ====================
+cam_model: Equidistant        # 对应 Kalibr 的 pinhole-equi 等距鱼眼模型！
+cam_width: 1200               # 驱动寄存器居中偶对齐裁剪宽度
+cam_height: 1200              # 驱动寄存器裁剪高度（1:1 黄金正方形视场）
+scale: 0.5                    # 金字塔缩放因子（RK3588S 设 0.5 兼顾 600×600 高精度与极低耗时！）
+cam_fx: 438.20                # 替换为 Kalibr 实测值（f=1.5mm / 3.0μm 理论初值约 500px）
+cam_fy: 438.50
+cam_cx: 604.10                # 手册物理中心微偏约 17px，不等于 600.0 属正常现象！
+cam_cy: 583.70
+cam_d0: -0.0214               # 对应 Kalibr equidistant 的 k1
+cam_d1:  0.0042               # k2
+cam_d2: -0.0011               # k3
+cam_d3:  0.0002               # k4
+
+# ==================== 2. 主配置 YAML 中的 VIO 与外参关键段 ====================
+common:
+  img_topic: "/camera/image_color"
+  lid_topic: "/lidar/points"
+  imu_topic: "/lidar/imu"     # 直接使用旋转雷达系统高精 IMU（无外部相机 BMI270）
+  img_en: 1
+  lidar_en: 1
+
+time_offset:
+  imu_time_offset: 0.0
+  img_time_offset: 0.0        # 因已用 STRB 硬件捕获真实曝光中点 t_mid，此处直接为 0.0！
+  exposure_time_init: 0.002   # 初始曝光估计 2ms
+
+vio:
+  max_iterations: 5
+  outlier_threshold: 1000
+  img_point_cov: 100
+  patch_size: 8               # 8×8 图像块直接法光度跟踪
+  patch_pyrimid_level: 4
+   grid_size: 40               # 均匀网格特征抽取尺寸
+  exposure_estimate_en: true  # 在线联合估计微小的逆曝光时间变化，应对室内外明暗过渡！
+  inv_expo_cov: 0.1
+
+extrin_calib:
+  # 填入第 3 步标定出的 LiDAR -> Camera 旋转矩阵 Rcl (按行展开) 与平移向量 Pcl (米)
+  Rcl: [ 0.0, -1.0,  0.0,
+         0.0,  0.0, -1.0,
+         1.0,  0.0,  0.0 ]
+  Pcl: [ 0.012, -0.035, -0.042 ]</pre>
+  </div>
 </div>
 
 <div class="card">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-    <h3 style="margin:0;">五阶段 15 节点实操打卡清单</h3>
+    <h3 style="margin:0;">五阶段 16 节点全栈通关打卡看板（进度自动保存在浏览器本地）</h3>
     <button class="pill-btn" onclick="resetChecklist()">重置全部勾选进度</button>
   </div>
   <div id="checklistContainer"></div>

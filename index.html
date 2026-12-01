@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RK3588S (鲁班猫4 V1 / 瑞莎 ROCK 5C) × 思特威 SC233HGS × FAST-LIVO 全栈实战门户</title>
+  <title>超小尺寸 RK3588S 核心板+扩展板 × 思特威 SC233HGS × FAST-LIVO2 全栈手把手实战门户</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -11,30 +11,30 @@
     <!-- 左侧导航栏 -->
     <aside class="sidebar">
       <div class="brand">
-        <span class="brand-badge">RK3588S × SC233HGS · SLAM</span>
-        <h1>全局快门相机全栈开发门户</h1>
-        <p>面向旋转激光雷达 + FAST-LIVO2<br/>鲁班猫 4 V1 &amp; 瑞莎 ROCK 5C 双板全案</p>
+        <span class="brand-badge">RK3588S SoM × SC233HGS · SLAM</span>
+        <h1>超小核心板 × 全局快门全栈门户</h1>
+        <p>锁定思特威 <strong>SC233HGS</strong> 模组<br/>超小核心板+扩展板选型与保姆级教程</p>
         <a href="compare.html" style="display:block;margin-top:10px;padding:8px 10px;border-radius:8px;border:1px solid var(--primary);background:var(--primary-dim);color:var(--primary);text-decoration:none;font-size:12.5px;font-weight:700;text-align:center;">
-          📊 进入 SC233HGS vs AR0234 芯片与全系模组价格对比专页 ↗
+          📊 历史归档：SC233HGS vs AR0234 对比专页 ↗
         </a>
       </div>
 
       <ul class="nav-list" id="navList">
-        <li><button class="nav-btn active" data-tab="tab1"><span class="nav-num">01</span><span>全局定型：RK3588S双板对比与SC233HGS架构锁定</span></button></li>
-        <li><button class="nav-btn" data-tab="tab2"><span class="nav-num">02</span><span>零基础管道课：MIPI / VICAP / RKISP / V4L2 / RKAIQ</span></button></li>
-        <li><button class="nav-btn" data-tab="tab3"><span class="nav-num">03</span><span>CMOS深度百科：结合SC233HGS手册与生活举例精讲</span></button></li>
-        <li><button class="nav-btn" data-tab="tab4"><span class="nav-num">04</span><span>接口扫盲与双板接线：瑞莎免画板与鲁班猫转接全案</span></button></li>
-        <li><button class="nav-btn" data-tab="tab5"><span class="nav-num">05</span><span>内核驱动与DTS：开源初始化表、方形裁剪与双板设备树</span></button></li>
-        <li><button class="nav-btn" data-tab="tab6"><span class="nav-num">06</span><span>ISP30调优破局：黑白免调色、彩色JSON与减法参数</span></button></li>
-        <li><button class="nav-btn" data-tab="tab7"><span class="nav-num">07</span><span>雷达硬同步与ROS：FSYNC触发、STROBE中点与零拷贝</span></button></li>
-        <li><button class="nav-btn" data-tab="tab8"><span class="nav-num">08</span><span>光学实验室：SC233HGS鱼眼仿真与裁剪寄存器生成</span></button></li>
-        <li><button class="nav-btn" data-tab="tab9"><span class="nav-num">09</span><span>镜头手册与淘宝店：本地PDF资料库与适配店铺名录</span></button></li>
-        <li><button class="nav-btn" data-tab="tab10"><span class="nav-num">10</span><span>作战路线图：双主板 × SC233HGS 十五步落地看板</span></button></li>
+        <li><button class="nav-btn active" data-tab="tab1"><span class="nav-num">01</span><span>全局定型：SC233HGS锁定与超小核心板×底板三路线</span></button></li>
+        <li><button class="nav-btn" data-tab="tab2"><span class="nav-num">02</span><span>RK全系与核心板选型：尺寸/资源/淘宝与官方资料库</span></button></li>
+        <li><button class="nav-btn" data-tab="tab3"><span class="nav-num">03</span><span>零基础管道与CMOS百科：7站数据流与时序计算器</span></button></li>
+        <li><button class="nav-btn" data-tab="tab4"><span class="nav-num">04</span><span>手把手硬件教程：接口接线、万用表体检与自绘底板</span></button></li>
+        <li><button class="nav-btn" data-tab="tab5"><span class="nav-num">05</span><span>手把手驱动与DTS：查原理图、编译ko与设备树排错</span></button></li>
+        <li><button class="nav-btn" data-tab="tab6"><span class="nav-num">06</span><span>手把手ISP30调优：预置JSON部署、黑电平实测与锁曝光</span></button></li>
+        <li><button class="nav-btn" data-tab="tab7"><span class="nav-num">07</span><span>手把手硬同步与ROS2：TRG/STRB中点对齐与RGA零拷贝</span></button></li>
+        <li><button class="nav-btn" data-tab="tab8"><span class="nav-num">08</span><span>交互式光学实验室：SC233HGS鱼眼仿真与裁剪代码生成</span></button></li>
+        <li><button class="nav-btn" data-tab="tab9"><span class="nav-num">09</span><span>手册与淘宝总库：本地PDF/JSON直达与模组镜头名录</span></button></li>
+        <li><button class="nav-btn" data-tab="tab10"><span class="nav-num">10</span><span>手把手标定与联调：Kalibr鱼眼、FAST-LIVO2配置与看板</span></button></li>
       </ul>
 
       <div class="sidebar-footer">
         <div class="progress-mini">
-          <span>开发看板完成度</span>
+          <span>全栈通关完成度</span>
           <strong id="progressText">0%</strong>
         </div>
         <div class="progress-bar-wrap">
