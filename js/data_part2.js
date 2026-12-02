@@ -44,6 +44,20 @@ window.PORTAL_DATA.sc233BoardPlans = {
       </ol>
     `,
     dtsFile: "rk_official_ref/rk3588s_som_sc233hgs_overlay.dts"
+  },
+  rock5c_sbc: {
+    title: "方案 3/4（紧凑一体小单板 · 86×56mm / 89×56mm）：瑞莎 ROCK 5C (+ AC020) 或 香橙派 OrangePi 5 Pro",
+    tag: "⚡ 原厂一体免底板 · 银行卡级高性价比",
+    summary: "若安装仓放得下一张身份证大小（86×56×21mm）且后期无需自绘超薄底板，ROCK 5C 配官方 AC020 转接排线是最省钱省心的现货单板方案；需 M.2 NVMe 录包则选 89×56mm 的 OrangePi 5 Pro。",
+    hwSteps: `
+      <ol style="padding-left:18px;font-size:13.5px;margin:0;">
+        <li><strong>必装扣式 eMMC 模块（防振动掉盘）：</strong> 无论买 <code class="inline">ROCK 5C</code> 还是 <code class="inline">OrangePi 5 Pro</code>，务必把 <code class="inline">64GB 扣式 eMMC 模块</code> 按紧在主板背面的 eMMC BTB 座上刷系统，不要只插弹簧 TF 卡上无人机/旋转云台！</li>
+        <li><strong>ROCK 5C 免画板直插德创信 22Pin：</strong> 将瑞莎官方 <strong><code class="inline">AC020</code>（31Pin 0.3mm 转 22Pin 0.5mm 同面排线，¥20）</strong> 小头插进 <code class="inline">ROCK 5C</code> 的 CAM 座，大头直插德创信 <code class="inline">DECXIN-3535V1</code> 底部 22Pin 座，直接加载本库现成的 <code class="inline">radxa_rock5c_sc233hgs_overlay.dts</code> 即可出图！</li>
+        <li><strong>OrangePi 5 Pro 扩展 NVMe 与转接 CSI：</strong> 在主板背面装入 <code class="inline">M.2 2280 NVMe SSD</code> 挂载为高速录包盘；对照香橙派原理图将板载 4-Lane CSI 转接至标准 22Pin 对接相机。</li>
+        <li><strong>硬同步接线：</strong> 德创信顶部 <code class="inline">4Pin 1.25mm</code> 座的 <code class="inline">Pin1 (TRG)</code> 经 <code class="inline">10kΩ+15kΩ</code> 分压后接主板 40Pin 硬件 PWM/脉冲源，<code class="inline">Pin3 (STRB)</code> 接 40Pin 中断 GPIO，<code class="inline">Pin4</code> 共地。</li>
+      </ol>
+    `,
+    dtsFile: "rk_official_ref/radxa_rock5c_sc233hgs_overlay.dts"
   }
 };
 
@@ -152,11 +166,12 @@ window.PORTAL_DATA.tab4 = `
 </div>
 
 <div class="card">
-  <h3>三、三种“尽可能小”核心板×扩展底板接线实操指南（点击切换你的方案）</h3>
+  <h3>三、精选 5 款主控接线实操一键切换指南（点击对应方案查看逐条接线动作）</h3>
   <div class="filter-bar">
-    <button class="pill-btn active" onclick="selectSc233Plan('som_nano', this)">🏆 方案 A：Radxa CM5 + 微雪 Nano-B (56×41mm 成品最小)</button>
-    <button class="pill-btn" onclick="selectSc233Plan('opi_cm5', this)">⭐ 方案 B：OrangePi CM5 + 官方底板 (90×66mm 原厂+NVMe)</button>
-    <button class="pill-btn" onclick="selectSc233Plan('custom_blade', this)">🔪 方案 C：超薄核心板 + 自绘零外扩刀片底板 (46×51×9mm)</button>
+    <button class="pill-btn active" onclick="selectSc233Plan('som_nano', this)">🥇 1. Radxa CM5 + 微雪 Nano-B (56×41mm 成品最小)</button>
+    <button class="pill-btn" onclick="selectSc233Plan('custom_blade', this)">🥈 2. 超薄核心板 + 自绘刀片底板 (46×51×9mm)</button>
+    <button class="pill-btn" onclick="selectSc233Plan('rock5c_sbc', this)">🥉 3/4. 瑞莎 ROCK 5C / 香橙派 5 Pro (86~89×56mm 单板)</button>
+    <button class="pill-btn" onclick="selectSc233Plan('opi_cm5', this)">5️⃣ 5. 香橙派 CM5 + 原厂底板 (90×66mm 三网口+NVMe)</button>
   </div>
   <div id="sc233PlanBox" style="margin-top:14px;"></div>
 </div>

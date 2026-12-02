@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SC233HGS vs AR0234CS 官方参数、数据手册与全系淘宝成品模组价格深度对比报告</title>
+  <title>RK3588S 精选5款超小主控对比表 &amp; SC233HGS 模组选型决策总表</title>
   <link rel="stylesheet" href="css/style.css" />
   <style>
     .cmp-topbar {
@@ -204,26 +204,165 @@
   <!-- 顶部吸顶快速导航栏 -->
   <header class="cmp-topbar">
     <nav class="cmp-nav-links">
-      <strong style="color:var(--primary);font-size:14px;margin-right:6px;">📊 双芯片与模组选型对比专页</strong>
-      <a href="#sec-summary">① 拍板结论</a>
-      <a href="#sec-pdfs">② 官方手册下载</a>
-      <a href="#sec-chips">③ 芯片22项官方参数</a>
-      <a href="#sec-sc233">④ SC233HGS 模组与价格(8款)</a>
-      <a href="#sec-ar0234">⑤ AR0234CS 模组与价格(7款)</a>
-      <a href="#sec-matrix">⑥ 15款横向总表与并排PK</a>
-      <a href="#sec-bom">⑦ 采购组合与预算</a>
+      <strong style="color:var(--primary);font-size:14px;margin-right:6px;">📊 主控与相机选型总表专页</strong>
+      <a href="#sec-rk5" style="color:var(--success);font-weight:700;border-color:var(--success);background:var(--success-dim);">🔥 ① RK主控精选5款对比表(尺寸优先)</a>
+      <a href="#sec-summary">② 相机锁定结论(SC233HGS)</a>
+      <a href="#sec-pdfs">③ 官方手册/JSON下载</a>
+      <a href="#sec-chips">④ 芯片22项参数</a>
+      <a href="#sec-sc233">⑤ SC233HGS模组(8款)</a>
+      <a href="#sec-ar0234">⑥ AR0234模组(7款)</a>
+      <a href="#sec-matrix">⑦ 15款模组总表PK</a>
     </nav>
     <div class="cmp-actions">
       <button class="btn-link secondary" onclick="copyShareUrl()" id="copyUrlBtn">🔗 复制本页公网链接</button>
       <button class="btn-link secondary" id="cmpThemeBtn">☀️ 切换浅色/深色</button>
-      <a class="btn-link" href="index.html">⬅ 打开 RK3588S 全栈开发门户</a>
+      <a class="btn-link" href="index.html">⬅ 打开手把手开发全栈门户</a>
     </div>
   </header>
 
   <main class="cmp-container">
-    <!-- Hero & 核心拍板结论 -->
+    <!-- 新增置顶 Section ①：RK3588S 精选 5 款超小尺寸主控板直列对比总表 -->
+    <section class="card section-anchor" id="sec-rk5" style="border-top:4px solid var(--success);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <div>
+          <span class="badge badge-ok" style="margin-bottom:6px;">最新定型更新 · 尺寸第一优先级 · 综合资源优中选优</span>
+          <h2 style="margin:4px 0 0;font-size:22px;">一、<code class="inline">RK3588S / RK3588</code> 小尺寸主控精选 5 款终极对比总表（核心板+微底板 vs 紧凑单板机）</h2>
+        </div>
+        <a class="btn-link" href="index.html">📘 查看配套驱动/ISP30/硬同步手把手教程 ↗</a>
+      </div>
+      <p style="font-size:13.5px;color:var(--text-muted);margin:0 0 14px;">
+        相机已锁定 <strong>思特威 <code class="inline">SC233HGS</code>（主力：德创信 <code class="inline">DECXIN-3535V1</code> <code class="inline">25×24mm</code>，22Pin-4L + 4Pin 硬同步座）</strong>，且本仓库已备妥全部 5 款主控 100% 通用的 <a href="rk_official_ref/sc233hgs_default_default.json" target="_blank" style="color:var(--primary);font-weight:700;">sc233hgs_default_default.json (ISP30)</a>。下方剔除所有 165~180mm 大号评估板与弱算力芯片，按<strong>装机真实面积从小到大</strong>直接列出最优 5 款：
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="min-width:130px;">对比维度</th>
+              <th style="min-width:205px;border-top:3px solid var(--success);">🥇 NO.1 现货最小王<br/>瑞莎 Radxa CM5 +<br/>微雪 CM4-NANO-B</th>
+              <th style="min-width:205px;border-top:3px solid var(--primary);">🥈 NO.2 超薄极限王<br/>ArmSoM-LM7 (或CM5)<br/>+ 自绘零外扩刀片板</th>
+              <th style="min-width:205px;border-top:3px solid var(--warn);">🥉 NO.3 省心性价比王<br/>瑞莎 Radxa<br/>ROCK 5C (一体单板)</th>
+              <th style="min-width:205px;border-top:3px solid var(--accent);">4️⃣ NO.4 最小NVMe单板<br/>香橙派<br/>OrangePi 5 Pro</th>
+              <th style="min-width:205px;border-top:3px solid var(--primary);">5️⃣ NO.5 原厂全能套<br/>香橙派 OrangePi CM5<br/>+ 原厂微底板</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>架构形态</strong></td>
+              <td>核心板 + 第三方现货微底板<br/><span class="badge badge-ok">免画 PCB 最小体积</span></td>
+              <td>LGA/BTB核心板 + <strong>自绘底板</strong><br/><span class="badge">嘉立创6层免费打样</span></td>
+              <td><strong>原厂一体式单板机 (SBC)</strong><br/><span class="badge badge-warn">树莓派5银行卡尺寸</span></td>
+              <td><strong>原厂一体式单板机 (SBC)</strong><br/><span class="badge">LPDDR5 + 原生NVMe</span></td>
+              <td>核心板 + <strong>原厂配套底板</strong><br/><span class="badge">三网口 + NVMe</span></td>
+            </tr>
+            <tr style="background:rgba(52,211,153,0.08);">
+              <td><strong>📏 装机长×宽×高</strong></td>
+              <td><strong style="color:var(--success);font-size:15px;">56 × 41 × 18 mm</strong><br/><span style="font-size:12px;color:var(--text-muted);">(拆RJ45飞线可压至11mm高)</span></td>
+              <td><strong style="color:var(--primary);font-size:15px;">46 × 51 × 9 mm</strong><br/><span style="font-size:12px;color:var(--text-muted);">(或 55×42×10mm 刀片级!)</span></td>
+              <td><strong>86 × 56 × 21 mm</strong><br/><span style="font-size:12px;color:var(--text-muted);">(双层USB座锁死高度21mm)</span></td>
+              <td><strong>89 × 56 × 20 mm</strong><br/><span style="font-size:12px;color:var(--text-muted);">(仅比 ROCK 5C 长 3mm)</span></td>
+              <td><strong>90 × 66 × 20 mm</strong><br/><span style="font-size:12px;color:var(--text-muted);">(原厂底板里体积最小款)</span></td>
+            </tr>
+            <tr>
+              <td><strong>📐 面积 &amp; 裸重</strong></td>
+              <td><strong style="color:var(--success);">2,296 mm² (1.00×)</strong> · ~42g</td>
+              <td><strong style="color:var(--primary);">2,346 mm² (1.02×)</strong> · <strong>~28g</strong></td>
+              <td>4,816 mm² (2.10×) · ~48g</td>
+              <td>4,984 mm² (2.17×) · ~62g</td>
+              <td>5,940 mm² (2.59×) · ~68g</td>
+            </tr>
+            <tr>
+              <td><strong>核心板尺寸 / 演进性</strong></td>
+              <td><code class="inline">55 × 40 mm</code><br/>✅ 二期可拔下换自绘底板</td>
+              <td><code class="inline">45 × 50 × 4.5 mm</code><br/>✅ 一步到位圆筒/吊舱极限</td>
+              <td>无 (芯片焊死主板)<br/>❌ 后期不可缩体</td>
+              <td>无 (芯片焊死主板)<br/>❌ 后期不可缩体</td>
+              <td><code class="inline">55 × 40 mm</code><br/>✅ 二期可拔下换自绘底板</td>
+            </tr>
+            <tr>
+              <td><strong>SoC / 内存 / ISP</strong></td>
+              <td>RK3588S2 · 8/<strong>16G</strong> · <code class="inline">ISP30</code></td>
+              <td>RK3588/S2 · 8/<strong>16G</strong> · <code class="inline">ISP30</code></td>
+              <td>RK3588S2 · 8/<strong>16</strong>/32G · <code class="inline">ISP30</code></td>
+              <td>RK3588S · 8/<strong>16G D5</strong> · <code class="inline">ISP30</code></td>
+              <td>RK3588S · 8/<strong>16G</strong> · <code class="inline">ISP30</code></td>
+            </tr>
+            <tr>
+              <td><strong>抗振 eMMC &amp; NVMe</strong></td>
+              <td>✅ 焊死 64G eMMC<br/>❌ 无 M.2 NVMe</td>
+              <td>✅ 焊死 64G eMMC<br/>⭕ 背面可选画 2230 NVMe</td>
+              <td>⚠️ 需另拍扣式 64G eMMC<br/>❌ 无 M.2 NVMe</td>
+              <td>⚠️ 扣式 eMMC 座 +<br/>✅ <strong style="color:var(--success);">原生 M.2 2280 NVMe!</strong></td>
+              <td>✅ 焊死 64G eMMC +<br/>✅ <strong style="color:var(--success);">原生 M.2 NVMe 插槽!</strong></td>
+            </tr>
+            <tr>
+              <td><strong>有线网口 (接雷达)</strong></td>
+              <td>1 × 千兆 RJ45</td>
+              <td>1 × 千兆 (<code class="inline">GH1.25-8P</code> 航插)</td>
+              <td>1 × 千兆 RJ45 (+Wi-Fi 6)</td>
+              <td>1 × 千兆 RJ45 (+Wi-Fi 5)</td>
+              <td><strong style="color:var(--success);">1×千兆 + 2×2.5G (三网口!)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>📷 接德创信 22Pin</strong></td>
+              <td><strong style="color:var(--success);">22Pin 软排线直插底板！</strong></td>
+              <td><strong style="color:var(--primary);">底板直焊 22P+4P分压座！</strong></td>
+              <td>加官方 <strong><code class="inline">AC020</code> 排线(¥20)直插</strong></td>
+              <td>2×4L CSI (香橙派线序需转接)</td>
+              <td>4×CSI (香橙派线序需转接)</td>
+            </tr>
+            <tr>
+              <td><strong>💰 16G全套到手价</strong></td>
+              <td><strong>¥555 ~ ¥695</strong></td>
+              <td><strong>¥480 ~ ¥650</strong> (打样¥0)</td>
+              <td><strong style="color:var(--warn);">¥565 ~ ¥615 (含eMMC+线)</strong></td>
+              <td><strong>¥650 ~ ¥750</strong></td>
+              <td><strong>¥650 ~ ¥769</strong></td>
+            </tr>
+            <tr>
+              <td><strong>优缺点拍板总结</strong></td>
+              <td>👍 现货免画板体积最小<br/>⚠️ 建议备一块官方IO板刷机</td>
+              <td>👍 面积/9mm厚度/重量全冠<br/>⚠️ 需花 5~7 天画微底板打样</td>
+              <td>👍 原厂单板最稳最省钱<br/>⚠️ 面积大1倍、高21mm难减薄</td>
+              <td>👍 单板自带 M.2 NVMe 录包<br/>⚠️ CSI 座需加转接线</td>
+              <td>👍 原厂零踩坑+三网口+NVMe<br/>⚠️ 宽 66mm 适合稍宽舱体</td>
+            </tr>
+            <tr>
+              <td><strong>🛒 淘宝 &amp; 📘 资料</strong></td>
+              <td>
+                <a class="btn-link" href="https://www.taobao.com/list/item/aERULzhYb1g1ay9tZjRRY00vSnhmQT09.htm" target="_blank">🛒 CM5 ↗</a>
+                <a class="btn-link secondary" href="https://www.taobao.com/list/product/cm4%E5%8D%83%E5%85%86.htm" target="_blank">🛒 Nano-B ↗</a><br/>
+                <a href="https://docs.radxa.com/som/cm/cm5" target="_blank" style="font-size:12px;color:var(--primary);display:inline-block;margin-top:5px;">📘 CM5手册</a> ·
+                <a href="https://www.waveshare.net/wiki/CM4-NANO-B" target="_blank" style="font-size:12px;color:var(--primary);">📘 Nano原理图</a>
+              </td>
+              <td>
+                <a class="btn-link" href="https://s.taobao.com/search?q=ArmSoM+RK3588+%E6%A0%B8%E5%BF%83%E6%9D%BF" target="_blank">🛒 搜 LM7/CM5 ↗</a><br/>
+                <a href="https://docs.armsom.org/zh/armsom-lm7" target="_blank" style="font-size:12px;color:var(--primary);display:inline-block;margin-top:5px;">📘 LM7 DXF规格</a> ·
+                <a href="docs/datasheets/EmbedFire_LubanCat5_BTB_Hardware_Spec_V1.1.2.pdf" target="_blank" style="font-size:12px;color:var(--primary);">📄 底板设计PDF</a>
+              </td>
+              <td>
+                <a class="btn-link" href="https://s.taobao.com/search?q=%E7%91%9E%E8%8E%8E+ROCK+5C" target="_blank">🛒 ROCK 5C ↗</a>
+                <a class="btn-link secondary" href="https://s.taobao.com/search?q=Radxa+AC020" target="_blank">🛒 AC020线 ↗</a><br/>
+                <a href="https://docs.radxa.com/rock5/rock5c" target="_blank" style="font-size:12px;color:var(--primary);display:inline-block;margin-top:5px;">📘 官方原理图</a> ·
+                <a href="rk_official_ref/radxa_rock5c_sc233hgs_overlay.dts" target="_blank" style="font-size:12px;color:var(--primary);">📄 现成DTS</a>
+              </td>
+              <td>
+                <a class="btn-link" href="https://s.taobao.com/search?q=OrangePi+5+Pro+RK3588S" target="_blank">🛒 OrangePi 5 Pro ↗</a><br/>
+                <a href="http://www.orangepi.cn/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-5-Pro.html" target="_blank" style="font-size:12px;color:var(--primary);display:inline-block;margin-top:5px;">📘 官网手册与原理图</a>
+              </td>
+              <td>
+                <a class="btn-link" href="https://goods.taobao.com/t/yongmao_3325/746c92ed80909f43a1b4ffb754ce08bf.html" target="_blank">🛒 香橙派 CM5套 ↗</a><br/>
+                <a href="http://www.orangepi.cn/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-CM5.html" target="_blank" style="font-size:12px;color:var(--primary);display:inline-block;margin-top:5px;">📘 CM5底板原理图与镜像</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Hero & 相机拍板结论 -->
     <section class="hero-banner section-anchor" id="sec-summary">
-      <span class="badge badge-ok">面向旋转激光雷达 + FAST-LIVO2 · RK3588S（鲁班猫 4 V1 / 瑞莎 ROCK 5C）硬件选型决策报告</span>
+      <span class="badge badge-ok">相机端定型记录 · 已锁定思特威 SC233HGS（德创信 DECXIN-3535V1）· 下方保留双芯片与 15 款模组完整调研数据备查</span>
       <h1>思特威 <code class="inline">SC233HGS</code> vs 安森美 <code class="inline">AR0234CS</code>：官方芯片参数、数据手册与全系淘宝模组价格全解</h1>
       <p style="margin:0;color:var(--text-muted);font-size:14.5px;">
         本页同时覆盖 <strong>① 芯片晶圆级官方数据手册 22 项硬核指标对比（附官方原版 PDF 在线阅读/下载）</strong> 与 <strong>② 两款传感器名下共 14 款主流成品摄像头模组的具体尺寸、接口供电、外触发引脚、RK3588 适配度及淘宝实测价格/直达链接</strong>，方便直接对照拍板。
@@ -238,7 +377,7 @@
           <ul style="margin:12px 0 0;padding-left:18px;font-size:13.5px;">
             <li><strong>核心光电胜出项：</strong> 采用新一代 <strong>BSI 背照式全局快门架构</strong>，可见光灵敏度高达 <strong><code class="inline">8004 mV/lux·s</code>（彩色）/ <code class="inline">9200 mV/lux·s</code>（黑白）</strong>，约为 AR0234CS 的 <strong>2 倍</strong>！在旋转雷达强制 <code class="inline">≤3ms</code> 短曝光防运动模糊时，暗光信噪比优势极大。</li>
             <li><strong>超低功耗与鱼眼亲和：</strong> 60fps 功耗仅 <strong><code class="inline">146mW</code></strong>（低约 40%）；全系 <strong><code class="inline">CRA = 15°</code></strong> 天然契合 M12 大广角鱼眼镜头；极细同轴圆线模组（合众恒跃 / 视元）生态丰富。</li>
-            <li><strong>工程注意点（IQ 文件）：</strong> 开源库暂无现成 RK3588 <code class="inline">ISP30</code> JSON。若买<strong>黑白版 (<code class="inline">-MS</code>)</strong> 走纯灰度免调色；若买<strong>彩色版 (<code class="inline">-CS</code>)</strong> 可让卖家附送 RK3588 JSON，或<strong>直接借用开源 <code class="inline">ar0234</code> 彩色 JSON（仅改 1 个暗电流去皮底数，依然 100% 输出真彩色画面！）</strong>。</li>
+            <li><strong>工程已彻底打通（IQ 文件已备妥）：</strong> 本站已基于官方 ISP30 模板按思特威正比例线性增益律（<code class="inline">64×</code>）、<code class="inline">BLC=256</code> 与 <code class="inline">≤3ms</code> 短曝光锁生成现成的 <strong><a href="rk_official_ref/sc233hgs_default_default.json" target="_blank" style="color:var(--primary);">sc233hgs_default_default.json</a></strong>，放入上方任意一款 RK3588S 主控 <code class="inline">/etc/iqfiles/</code> 即可 100% 输出真彩色画面！</li>
           </ul>
         </div>
 
