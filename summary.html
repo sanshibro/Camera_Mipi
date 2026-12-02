@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RK3588S × SC233HGS 三大硬件方案终极总结 &amp; MIPI 底层原理解析</title>
+  <title>RK3588S × SC233HGS 三大硬件方案终极总结 &amp; 淘宝实测预算对比</title>
   <link rel="stylesheet" href="css/style.css" />
   <style>
     .sum-topbar {
@@ -47,9 +47,9 @@
       flex-wrap: wrap;
     }
     .sum-wrap {
-      max-width: 1400px;
+      max-width: 1420px;
       margin: 0 auto;
-      padding: 28px 24px 84px;
+      padding: 22px 24px 84px;
     }
     .section-anchor {
       scroll-margin-top: 76px;
@@ -59,30 +59,30 @@
       border: 1px solid var(--border);
       border-left: 5px solid var(--primary);
       border-radius: 14px;
-      padding: 24px 28px;
-      margin-bottom: 24px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
       box-shadow: var(--shadow);
     }
     .hero-card h1 {
-      margin: 8px 0 10px;
-      font-size: 25px;
+      margin: 6px 0 6px;
+      font-size: 22px;
       line-height: 1.35;
     }
     .req-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 16px;
+      gap: 11px;
+      margin-top: 12px;
     }
     .req-item {
       background: var(--bg-elev);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 15px 16px;
+      border-radius: 10px;
+      padding: 12px 14px;
     }
     .req-item h4 {
-      margin: 0 0 6px;
-      font-size: 15px;
+      margin: 0 0 4px;
+      font-size: 14.5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -90,10 +90,82 @@
     }
     .req-item p {
       margin: 0;
-      font-size: 13px;
+      font-size: 12.6px;
       color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .plan-card {
+      background: var(--bg-elev);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 19px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .plan-card.p1 { border-top: 5px solid var(--success); }
+    .plan-card.p2 { border-top: 5px solid var(--primary); }
+    .plan-card.p3 { border-top: 5px solid var(--warn); }
+    .tb-snap {
+      margin: 10px 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--code-bg);
+      padding: 8px;
+      display: grid;
+      grid-template-columns: 138px 1fr;
+      gap: 11px;
+      align-items: center;
+    }
+    .tb-snap a.img-wrap {
+      display: block;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .tb-snap img {
+      width: 100%;
+      height: 86px;
+      object-fit: cover;
+      display: block;
+    }
+    .tb-price-big {
+      font-size: 21px;
+      font-weight: 800;
+      color: #fbbf24;
+      line-height: 1.2;
+    }
+    .pros-cons {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pc-box {
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 12.8px;
       line-height: 1.6;
     }
+    .pc-box.pro {
+      background: var(--success-dim);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .pc-box.con {
+      background: var(--danger-dim);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+    .pc-box ul {
+      margin: 5px 0 0;
+      padding-left: 17px;
+    }
+    .pc-box li { margin-bottom: 4px; }
     .ego-grid {
       display: grid;
       grid-template-columns: 1.05fr 1.25fr;
@@ -121,7 +193,7 @@
     }
     .ego-photo-box img {
       width: 100%;
-      height: 210px;
+      height: 205px;
       object-fit: contain;
       border-radius: 6px;
       background: #05080f;
@@ -147,7 +219,7 @@
       border-left: 4px solid var(--danger);
       border-radius: 10px;
       padding: 12px 14px;
-      font-size: 13.3px;
+      font-size: 13.2px;
     }
     .reason-item.ok {
       border-left-color: var(--success);
@@ -158,49 +230,6 @@
       gap: 18px;
       align-items: stretch;
     }
-    .plan-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .plan-card {
-      background: var(--bg-elev);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow);
-    }
-    .plan-card.p1 { border-top: 5px solid var(--success); }
-    .plan-card.p2 { border-top: 5px solid var(--primary); }
-    .plan-card.p3 { border-top: 5px solid var(--warn); }
-    .pros-cons {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .pc-box {
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      line-height: 1.62;
-    }
-    .pc-box.pro {
-      background: var(--success-dim);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-    }
-    .pc-box.con {
-      background: var(--danger-dim);
-      border: 1px solid rgba(248, 113, 113, 0.35);
-    }
-    .pc-box ul {
-      margin: 6px 0 0;
-      padding-left: 18px;
-    }
-    .pc-box li { margin-bottom: 4px; }
     .asset-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -212,40 +241,28 @@
       border-radius: 12px;
       padding: 16px;
       display: grid;
-      grid-template-columns: 190px 1fr;
+      grid-template-columns: 225px 1fr;
       gap: 16px;
       align-items: stretch;
     }
     .asset-thumb {
-      border: 1.5px dashed var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 10px;
       background: var(--code-bg);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       padding: 8px;
       text-align: center;
       overflow: hidden;
-      min-height: 165px;
-    }
-    .asset-thumb.has-img {
-      border-style: solid;
     }
     .asset-thumb img {
       width: 100%;
-      height: 132px;
+      height: 148px;
       object-fit: contain;
       border-radius: 6px;
-    }
-    .slot-box {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px dashed var(--warn);
-      background: var(--warn-dim);
-      font-size: 12.2px;
-      line-height: 1.55;
+      background: #060a12;
     }
     .btn-link {
       display: inline-flex;
@@ -266,6 +283,15 @@
       background: var(--primary);
       color: #08101d;
     }
+    .btn-link.tb {
+      border-color: #fb923c;
+      background: rgba(251, 146, 60, 0.16);
+      color: #fdba74;
+    }
+    .btn-link.tb:hover {
+      background: #fb923c;
+      color: #08101d;
+    }
     .btn-link.secondary {
       border-color: var(--border);
       background: var(--card);
@@ -280,150 +306,492 @@
       .req-grid, .plan-grid, .asset-grid, .ego-grid, .bundle-grid {
         grid-template-columns: 1fr;
       }
-      .asset-card {
+      .asset-card, .tb-snap {
         grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <!-- 顶部常驻导航 -->
+  <!-- 顶部常驻导航（已按最新阅读动线重排：首屏看资源 -> 紧接着看三大方案与淘宝价格对比 -> 再看 MIPI 底层与实测排雷） -->
   <header class="sum-topbar">
-    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
       <span class="brand-badge" style="margin:0;">三大方案终极定案页</span>
-      <strong style="font-size:15px;">RK3588S × SC233HGS 融合架构选型总结</strong>
+      <strong style="font-size:15px;">RK3588S × SC233HGS 选型与预算总览</strong>
       <nav class="sum-nav">
-        <a href="#sec-req">① 核心板资源需求</a>
-        <a href="#sec-mipi">② 现有相机死结 &amp; 什么是MIPI</a>
-        <a href="#sec-plans">③ 三大方案与优劣势</a>
-        <a href="#sec-matrix">④ 尺寸比例尺 &amp; 全资源对比表</a>
-        <a href="#sec-assets">⑤ 淘宝/图片/资料待补槽位</a>
+        <a href="#sec-req">① 核心板刚需资源</a>
+        <a href="#sec-plans" style="color:var(--success);font-weight:800;border-color:var(--success);background:var(--success-dim);">② 三大方案与淘宝实价 (置顶)</a>
+        <a href="#sec-matrix" style="color:var(--primary);font-weight:700;">③ 尺寸比例尺 &amp; 20项对比表</a>
+        <a href="#sec-mipi">④ 现有相机死结 &amp; 万用表实测MIPI</a>
+        <a href="#sec-assets">⑤ 淘宝链接·价格汇总·资料柜</a>
       </nav>
     </div>
     <div class="sum-actions">
       <button class="btn-link secondary" onclick="copyCurrentUrl(this)">🔗 复制本页链接</button>
       <button class="btn-link secondary" id="themeBtn">🌗 切换浅色/深色</button>
-      <a class="btn-link secondary" href="compare.html">📊 6款主控+15款模组详表</a>
+      <a class="btn-link secondary" href="compare.html">📊 多款主控+15款模组详表</a>
       <a class="btn-link" href="index.html">📘 驱动/ISP30/标定教程 ↗</a>
     </div>
   </header>
 
   <main class="sum-wrap">
     <!-- ===================================================================
-         第一部分（首行核心模块）：本项目对 RK 核心板 / 主控的硬性资源需求
+         第一部分（首屏精炼概览）：本项目对 RK 核心板 / 主控的硬性资源需求
          =================================================================== -->
     <section class="hero-card section-anchor" id="sec-req">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <span class="badge badge-ok">第一部分 · 项目顶层算力与接口资源约束（旋转激光雷达 + SC233HGS 全局快门鱼眼 + FAST-LIVO2 实时紧耦合建图）</span>
-        <span style="font-size:12.5px;color:var(--text-muted);">传感器已定型：思特威 <code class="inline">SC233HGS</code>（1/2.6" BSI 全局快门 · 1920×1200 居中裁 1200×1200）</span>
+        <span class="badge badge-ok">第一部分 · 项目顶层资源约束（无需接飞控 CAN · 专注旋转激光雷达 + SC233HGS 全局快门鱼眼 + FAST-LIVO2 建图）</span>
+        <span style="font-size:12px;color:var(--text-muted);">原《视元 RK3576 EGO 主板》仅 <strong>2GB 内存 + ISP39</strong> 无法运行稠密建图，故升级至超小 <code class="inline">RK3588S</code></span>
       </div>
-      <h1>一、我们的项目到底要用到 <code class="inline">RK3588S / RK3588</code> 核心板的哪些底层资源？</h1>
-      <p style="margin:0;font-size:14px;color:var(--text-muted);">
-        本项目<strong>无需接飞控（省去 CAN 总线与多路飞控串口负担）</strong>，专注把「高频旋转激光雷达点云去畸变 + 1200×1200 全局快门真彩视觉赋色 + <code class="inline">FAST-LIVO2</code> 三维体素地图实时解算」浓缩进超小体积，主控底座<strong>真正必需的 6 项硬核资源</strong>极度纯粹：
-      </p>
+      <h1>一、项目需要用到 <code class="inline">RK3588S / RK3588</code> 核心板的 6 项底层刚需资源</h1>
 
       <div class="req-grid">
         <div class="req-item" style="border-top:3px solid var(--primary);">
-          <h4><span>1. CPU 算力与大内存底座</span><span class="badge">核心刚需</span></h4>
-          <p>
-            必须具备 <strong>4×Cortex-A76 (2.4GHz) + 4×Cortex-A55</strong> 旗舰八核与 <strong>8GB / 16GB 64-bit 内存</strong>（<code class="inline">RK3588S / RK3588</code>），保障高频点云 KD-Tree/ikd-Tree 增量更新与视觉光度误差迭代不掉帧、不爆内存。
-          </p>
+          <h4><span>1. 八核旗舰 CPU + 大内存</span><span class="badge">核心算力</span></h4>
+          <p><strong>4×A76(2.4G) + 4×A55</strong> 与 <strong>8GB / 16GB 内存</strong>，保障高频激光点云去畸变与 <code class="inline">FAST-LIVO2</code> 三维体素地图实时迭代不卡顿。</p>
         </div>
 
         <div class="req-item" style="border-top:3px solid var(--success);">
-          <h4><span>2. MIPI CSI-2 与硬件 ISP30 / RGA</span><span class="badge badge-ok">0% CPU 占图像</span></h4>
-          <p>
-            至少 <strong>1 路 4-Lane（或兼容 2-Lane）MIPI CSI-2</strong> 接收 <code class="inline">SC233HGS</code> 的 <code class="inline">10-bit RAW</code> 拜耳流；内置瑞芯微 <strong><code class="inline">ISP30</code> 硬件核</strong>（直接加载本站预置 <a href="rk_official_ref/sc233hgs_default_default.json" target="_blank" style="color:var(--primary);">sc233hgs_default_default.json</a> 还原真彩）+ <strong>双核 <code class="inline">RGA</code></strong>（0.8ms 硬转 <code class="inline">BGR8</code>）。
-          </p>
+          <h4><span>2. MIPI CSI-2 + 硬件 ISP30 / RGA</span><span class="badge badge-ok">0% CPU 占图像</span></h4>
+          <p><strong>4-Lane（兼容 2-Lane）CSI-2</strong> 接收 <code class="inline">SC233HGS</code> 原始流；内置 <strong><code class="inline">ISP30</code></strong>（加载预置 <a href="rk_official_ref/sc233hgs_default_default.json" target="_blank" style="color:var(--primary);">JSON</a> 硬解真彩）+ 双核 <strong><code class="inline">RGA</code></strong>。</p>
         </div>
 
         <div class="req-item" style="border-top:3px solid var(--warn);">
-          <h4><span>3. 千兆有线网口 (1000Mbps GbE)</span><span class="badge badge-warn">接激光雷达</span></h4>
-          <p>
-            高线数旋转激光雷达持续突发大量 UDP 点云包并需跑 <code class="inline">PTP (IEEE 1588)</code> 亚微秒对时，必须提供稳定的<strong>千兆以太网通道</strong>（原生 RGMII PHY 网口最优，超薄极端场景最低需 <code class="inline">USB 3.1 5Gbps</code> 转千兆）。
-          </p>
+          <h4><span>3. 千兆有线以太网 (1000Mbps)</span><span class="badge badge-warn">接激光雷达</span></h4>
+          <p>稳定接收高线数旋转激光雷达突发 UDP 点云包并跑 <code class="inline">PTP</code> 授时（原生 RGMII 千兆网口最优，超薄妥协场景最低需 <code class="inline">USB 3.1</code> 转千兆）。</p>
         </div>
 
         <div class="req-item" style="border-top:3px solid var(--danger);">
-          <h4><span>4. 微秒级硬同步 PWM + 中断 GPIO</span><span class="badge badge-warn">严守 1.8V 电平</span></h4>
-          <p>
-            需引出 <strong>1 路硬件 PWM / 同步脉冲脚</strong> 接入相机 <code class="inline">TRG/FSYNC</code>（触发全像素同一微秒曝光，3.3V 需经 <code class="inline">10kΩ+15kΩ</code> 分压至 <code class="inline">≤1.98V</code>）+ <strong>1 路双边沿中断 GPIO</strong> 捕获相机 <code class="inline">STRB</code> 真实曝光中点时间戳。
-          </p>
+          <h4><span>4. 硬同步 PWM + 双边沿中断 GPIO</span><span class="badge badge-warn">严守 1.8V 电平</span></h4>
+          <p>1 路硬件 PWM 触发相机 <code class="inline">TRG</code>（3.3V 需串 <code class="inline">10kΩ+15kΩ</code> 分压至 <code class="inline">≤1.98V</code>）+ 1 路中断 GPIO 捕获相机 <code class="inline">STRB</code> 曝光中点时间戳。</p>
         </div>
 
         <div class="req-item" style="border-top:3px solid var(--accent);">
-          <h4><span>5. 相机控制与无线调试接口</span><span class="badge">免飞控极简IO</span></h4>
-          <p>
-            仅需引出 <strong>1.8V 专用相机 I2C + 复位 GPIO</strong>，以及基础调试/导数据接口：<strong>1 路独立 1.5Mbps Debug 串口</strong>、<strong>Wi-Fi</strong>（无线 SSH / RViz2 实时看点云）与 <strong>USB 3.0 / Type-C OTG</strong>（刷机及接旋转编码器/外置模块，<strong>无需飞控 CAN 总线！</strong>）。
-          </p>
+          <h4><span>5. 相机控制与无线调试口 (免飞控)</span><span class="badge">极简 IO</span></h4>
+          <p>仅需 <strong>1.8V 相机 I2C + 复位 GPIO</strong>，外加 1 路 1.5Mbps Debug 串口、<strong>Wi-Fi</strong>（无线 SSH 看 RViz）与 <strong>USB 3.0 / Type-C OTG</strong>（无需飞控 CAN！）。</p>
         </div>
 
         <div class="req-item" style="border-top:3px solid var(--primary);">
-          <h4><span>6. 抗微振板载存储与极限小体积</span><span class="badge">结构硬约束</span></h4>
-          <p>
-            旋转激光雷达运行时伴随持续高频机械微振，严禁只靠弹簧 TF 卡跑系统，必须具备 <strong>64GB+ 板载 eMMC</strong>（录百 GB 原始包可选配 <code class="inline">mSATA/NVMe</code>）；且<strong>长宽高与整机克重必须尽可能压缩到最小</strong>！
-          </p>
+          <h4><span>6. 抗微振板载 eMMC 与极限小尺寸</span><span class="badge">结构硬约束</span></h4>
+          <p>旋转雷达持续高频机械微振下须配 <strong>32GB~128GB 板载 eMMC</strong>（严禁单靠弹簧 TF 卡）；且<strong>三维体积与重量尽可能压到最小</strong>！</p>
         </div>
-      </div>
-
-      <div class="alert alert-info" style="margin:14px 0 0;font-size:13px;">
-        <strong>💡 顺带解答：为什么不能直接拿手头那块《视元 RK3576 EGO 四目主板》跑本项目？</strong>
-        对照您发来的 <a href="docs/datasheets/ShiYuan_RK3576_EGO_QuadCam_Brief.pdf" target="_blank" style="color:var(--primary);font-weight:700;">《视元智能 RK3576 EGO 四目模组手册》第 2 页规格表 ↗</a>：① 它配的内存仅有 <strong><code class="inline">2GB LPDDR4X</code> + <code class="inline">16GB eMMC</code></strong>（跑 Ubuntu + ROS2 + <code class="inline">FAST-LIVO2</code> 稠密地图几秒内就会内存溢出死机）；② <code class="inline">RK3576 (4×A72)</code> CPU 单核与多核性能比 <code class="inline">RK3588S (4×A76)</code> 弱约 30%~35%；③ <code class="inline">RK3576</code> 内置的是 <code class="inline">ISP39</code>，与 <code class="inline">RK3588</code> 成熟的 <code class="inline">ISP30</code> 调优生态完全不互通。因此算力底座必须升级为超小型 <strong><code class="inline">RK3588S / RK3588</code></strong>！
       </div>
     </section>
 
     <!-- ===================================================================
-         第二部分：结合视元手册解释为何手头摄像头无法直连 + 什么是 MIPI & 为何不通用
+         第二部分（前移紧接首屏！）：三大终极硬件方案详解、淘宝实测价格与各自优劣势
+         =================================================================== -->
+    <section class="card section-anchor" id="sec-plans" style="border-top:4px solid var(--success);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div>
+          <span class="badge badge-ok" style="margin-bottom:5px;">第二部分 · 核心选型拍板（已嵌入最新淘宝实测价格截图与直达链接 · 打开页面一眼可见）</span>
+          <h2 style="margin:3px 0 0;font-size:22px;">二、项目三大终极硬件方案深度对比、淘宝实测价与各自优劣势</h2>
+        </div>
+        <a class="btn-link secondary" href="#sec-mipi">👇 为什么手头现有摄像头不能直插？（跳转看万用表实测与MIPI图解）</a>
+      </div>
+
+      <div class="plan-grid">
+        <!-- 方案一：瑞莎 ROCK 5C -->
+        <div class="plan-card p1">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+              <span class="badge badge-ok">🅰️ 方案一 · 零画板最省心落地首选</span>
+              <strong style="color:var(--success);font-size:13px;">体积 101.1 cm³ · 价格最低!</strong>
+            </div>
+            <h3 style="margin:0 0 4px;font-size:17.5px;color:var(--success);">瑞莎 <code class="inline">ROCK 5C</code>（或鲁班猫 4-V1）<br/>+ 官方转接线 + 成品摄像头模组</h3>
+            <div style="font-size:13.2px;font-weight:700;color:var(--text-muted);">
+              📏 尺寸：<code class="inline">86 × 56 × 21 mm</code>（身份证大小 · ~48g）
+            </div>
+
+            <!-- 淘宝实测价格与截图内嵌框 -->
+            <div class="tb-snap">
+              <a class="img-wrap" href="docs/images/taobao_rock5c_949.jpg" target="_blank" title="点击查看淘宝实测价格完整截图">
+                <img src="docs/images/taobao_rock5c_949.jpg" alt="瑞莎 ROCK 5C 淘宝实测价 ¥949" />
+              </a>
+              <div>
+                <div style="font-size:11.5px;color:var(--text-muted);">淘宝【芯板坊】单板+电源实测价：</div>
+                <div class="tb-price-big">¥ 949 <span style="font-size:11.5px;font-weight:500;color:var(--text-muted);">（含相机整套 ~¥1,231起）</span></div>
+                <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
+                  <a class="btn-link tb" href="https://item.taobao.com/item.htm?abbucket=10&amp;id=787667844529&amp;mi_id=0000HUDds-0hhrhneoXLOsT1NyS4INzNuR-PNdtGfjSuCEM&amp;ns=1&amp;priceTId=214781f817961942970972454e225c&amp;skuId=6080590274149&amp;spm=a21n57.1.item.1" target="_blank">🛒 淘宝直达 ROCK 5C ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <p style="font-size:12.9px;color:var(--text-muted);margin:0 0 8px;">
+              <strong>🛠️ 构成与接法：</strong> 买 <strong>瑞莎 <code class="inline">ROCK 5C</code>（⚠️下单认准满血 <code class="inline">RK3588S2</code> 款，勿拍屏蔽核的 RK3582）+ 瑞莎官方 <code class="inline">AC020</code> 排线（31P转22P，~¥20）+ 德创信 <code class="inline">DECXIN-3535V1</code>（22Pin 成品 SC233HGS）</strong>，全程<strong>一块 PCB 都不用画</strong>！（若需焊死 eMMC + <code class="inline">mSATA SSD</code> 录百 GB 数据包则选同尺寸<strong>野火鲁班猫 4-V1</strong> + 20×18mm 小转接片）。
+            </p>
+
+            <div class="pros-cons">
+              <div class="pc-box pro">
+                <strong>✅ 核心优势（Pros）：</strong>
+                <ul>
+                  <li><strong>全网唯一 100% 零画板、零制板周期</strong>：淘宝买齐直接插线就能进系统抓图跑 <code class="inline">FAST-LIVO2</code>，硬件零翻车风险。</li>
+                  <li><strong>原生立式千兆 RJ45 + 板载 Wi-Fi 6 / BT5.4</strong>：激光雷达网线直插零丢包，笔记本无线 SSH 看 RViz 极度顺手。</li>
+                  <li><strong>三套方案里总价最低</strong>：主板含电源 <code class="inline">¥949</code>，加官方排线与德创信相机模组全系统约 <code class="inline">¥1,231 ~ ¥1,366</code> 即齐活。</li>
+                </ul>
+              </div>
+              <div class="pc-box con">
+                <strong>⚠️ 客观劣势（Cons）：</strong>
+                <ul>
+                  <li><strong>物理尺寸受限于 14mm 立式网口座与双层 USB 座</strong>：<code class="inline">86×56×21 mm</code>（101.1 cm³），后期无法继续削薄减体。</li>
+                  <li><strong>细节留意</strong>：无 M.2 固态槽；eMMC 为板底扣式模块（另选带 eMMC 套餐或单拍扣紧防振）；默认空贴 RTC 芯片。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 方案二：瑞莎 Radxa CM5 核心板 + 自绘微底板 -->
+        <div class="plan-card p2">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+              <span class="badge">🅱️ 方案二 · 极致小型化终极形态</span>
+              <strong style="color:var(--primary);font-size:13px;">体积 21.1 cm³ (暴省 79%!)</strong>
+            </div>
+            <h3 style="margin:0 0 4px;font-size:17.5px;color:var(--primary);">瑞莎 <code class="inline">Radxa CM5</code>（或 <code class="inline">LM7</code>）核心板<br/>+ 自己画 1:1 零外扩专用微底板</h3>
+            <div style="font-size:13.2px;font-weight:700;color:var(--text-muted);">
+              📏 尺寸：<code class="inline">55 × 42 × 10 mm</code> 或 <code class="inline">46 × 51 × 9 mm</code>（仅 ~28g！）
+            </div>
+
+            <!-- 淘宝实测价格与截图内嵌框 -->
+            <div class="tb-snap">
+              <a class="img-wrap" href="docs/images/taobao_radxa_cm5_1034.jpg" target="_blank" title="点击查看淘宝实测价格完整截图">
+                <img src="docs/images/taobao_radxa_cm5_1034.jpg" alt="瑞莎 Radxa CM5 核心板淘宝实测价 ¥1034" />
+              </a>
+              <div>
+                <div style="font-size:11.5px;color:var(--text-muted);">淘宝【瑞莎企业店】CM5 核心板实测价：</div>
+                <div class="tb-price-big">¥ 1,034 <span style="font-size:11.5px;font-weight:500;color:var(--text-muted);">起 (4G+32G；可选8G/16G)</span></div>
+                <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
+                  <a class="btn-link tb" href="https://item.taobao.com/item.htm?abbucket=10&amp;id=1082250962821&amp;mi_id=0000iGytM8vCo3NV-XtfcO0jnThDtYZhWCxf2Jr85XX9e4E&amp;ns=1&amp;priceTId=214781f817961942622058789e225c&amp;skuId=6300768106263&amp;spm=a21n57.1.item.2" target="_blank">🛒 淘宝直达 Radxa CM5 ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <p style="font-size:12.9px;color:var(--text-muted);margin:0 0 8px;">
+              <strong>🛠️ 构成与接法：</strong> 买自带焊死 eMMC 与千兆 PHY 的 <strong><code class="inline">Radxa CM5 (55×40mm)</code></strong> 核心板（严禁混插微雪树莓派底板！）；用嘉立创免费 6 层板画一块 1:1 等大微底板，由于<strong>无需接飞控 CAN</strong>，底板背面极简只放 4 样：<strong>① 22Pin 相机座 + <code class="inline">10k/15k</code> 硬同步分压、② <code class="inline">1.8mm</code> 超薄千兆网变 + <code class="inline">GH1.25</code> 网口、③ 与雷达共电源的 <code class="inline">12V/24V→4.0V</code> 降压、④ 6Pin 刷机调试座</strong>！
+            </p>
+
+            <div class="pros-cons">
+              <div class="pc-box pro">
+                <strong>✅ 核心优势（Pros）：</strong>
+                <ul>
+                  <li><strong>体积与重量的物理极限</strong>：占地缩小 <strong>52%</strong>、厚度压至 <strong>9~10mm</strong>、三维体积缩小 <strong>79%</strong>，裸重仅 ~28g！</li>
+                  <li><strong>高度一体化 + 原生真千兆</strong>：核心板内置 <code class="inline">RTL8211FS</code> 千兆 PHY，连相机转接板、分压电阻、雷达共电降压一板全包，全锁扣航插整洁抗振。</li>
+                  <li><strong>比方案三省下一千多元</strong>：嘉立创 6 层小板免费打样（¥0），核心板 <code class="inline">¥1,034</code> 起 + 底板阻容接插件 <code class="inline">~¥85</code>，仅比方案一贵百余元！</li>
+                </ul>
+              </div>
+              <div class="pc-box con">
+                <strong>⚠️ 客观劣势（Cons）：</strong>
+                <ul>
+                  <li><strong>需 5~7 天画板与嘉立创打样焊接周期</strong>（建议同步买一块百元官方 IO 底板先调软件，微底板到了拔下核心板直接扣上）。</li>
+                  <li><strong>电源电压铁律</strong>：<code class="inline">Radxa CM5</code> 的主供电引脚必须喂 <strong><code class="inline">4.0V</code></strong>（照抄官方 IO 板 <code class="inline">MP8759</code> 电路即可），切勿直灌 5V。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 方案三：Khadas Edge2 -->
+        <div class="plan-card p3">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+              <span class="badge badge-warn">🅲 方案三 · 免画主控底板的超薄现货</span>
+              <strong style="color:var(--warn);font-size:13px;">体积 26.9 cm³ · 售价昂贵</strong>
+            </div>
+            <h3 style="margin:0 0 4px;font-size:17.5px;color:var(--warn);"><code class="inline">Khadas Edge2</code> 超薄刀片成品单板<br/>+ 相机微转接片 + USB3转千兆网</h3>
+            <div style="font-size:13.2px;font-weight:700;color:var(--text-muted);">
+              📏 尺寸：<code class="inline">82.0 × 57.5 × 5.7 mm</code>（厚度仅 5.7mm · ~27g）
+            </div>
+
+            <!-- 淘宝实测价格与截图内嵌框 -->
+            <div class="tb-snap">
+              <a class="img-wrap" href="docs/images/taobao_khadas_edge2_2445.jpg" target="_blank" title="点击查看淘宝实测价格完整截图">
+                <img src="docs/images/taobao_khadas_edge2_2445.jpg" alt="Khadas Edge2 淘宝实测价 ¥2445" />
+              </a>
+              <div>
+                <div style="font-size:11.5px;color:var(--text-muted);">淘宝【Khadas品牌店】8+32G 实测价：</div>
+                <div class="tb-price-big">¥ 2,445 <span style="font-size:11.5px;font-weight:500;color:var(--text-muted);">（优惠前 ¥2,629 · 16G更高）</span></div>
+                <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
+                  <a class="btn-link tb" href="https://item.taobao.com/item.htm?abbucket=10&amp;id=865173990343&amp;mi_id=00000WwsC-wZjV_LUAeUursqWcjY89Xr7rTQuKXAKUtAeTQ&amp;ns=1&amp;skuId=5856927614517&amp;spm=a21n57.1.hoverItem.1" target="_blank">🛒 淘宝直达 Khadas Edge2 ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <p style="font-size:12.9px;color:var(--text-muted);margin:0 0 8px;">
+              <strong>🛠️ 构成与接法：</strong> 市售唯一出厂砍掉立式 RJ45 与双层 USB 座的 5.7mm 超薄成品板；激光雷达通过板边 <code class="inline">USB 3.1 Gen1</code> 口外挂微型 <code class="inline">RTL8153B</code> 千兆模块连入；成品相机通过板载 <code class="inline">30Pin 0.5mm FPC</code> 经小转接片接入。
+            </p>
+
+            <div class="pros-cons">
+              <div class="pc-box pro">
+                <strong>✅ 核心优势（Pros）：</strong>
+                <ul>
+                  <li><strong>不用画 6 层核心板底板，买来即享 5.7mm 刀片厚度</strong>：裸板体积仅 <code class="inline">26.9 cm³</code>（比方案一省 73%），适合限厚 <code class="inline">&lt;10mm</code> 的极扁夹层。</li>
+                  <li><strong>高密用料豪华</strong>：焊死 32/64G eMMC、顶级 <code class="inline">AP6275P (PCIe Wi-Fi 6E + BT5.3)</code>、3×4-Lane CSI、RTC 座与 4Pin 风扇座齐全。</li>
+                </ul>
+              </div>
+              <div class="pc-box con">
+                <strong>⚠️ 客观劣势（Cons）：</strong>
+                <ul>
+                  <li><strong>淘宝实测价格极高（性价比硬伤）</strong>：仅 <code class="inline">Basic 8+32GB</code> 裸板券后就高达 <strong><code class="inline">¥2,445</code></strong>（<code class="inline">Pro 16+64GB</code> 更贵），整套配齐近 <strong>¥2,800+</strong>，足够买两套半方案一或方案二！</li>
+                  <li><strong>无原生千兆网口 + 仍需做相机小转接片</strong>：接激光雷达必须外拖一个 USB3 转千兆模块（占用额外空间）；<code class="inline">30P FPC</code> 接 22P 相机同样无现成排线。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         第三部分（紧跟方案卡下方！）：1:1 物理尺寸比例图 + 20 项资源与淘宝总价对比表
+         =================================================================== -->
+    <section class="card section-anchor" id="sec-matrix" style="border-top:4px solid var(--primary);">
+      <span class="badge" style="margin-bottom:6px;">第三部分 · 1:1 真实比例尺直观对比 + 20 项底层资源与淘宝实测总预算横评</span>
+      <h2 style="margin:4px 0 14px;font-size:22px;">三、三大方案三维尺寸比例尺与 20 项资源/淘宝总价对比表</h2>
+
+      <!-- 1:1 比例俯视面积与侧面厚度可视化 SVG -->
+      <div style="padding:16px 18px;border-radius:12px;border:1px solid var(--border);background:var(--code-bg);margin-bottom:18px;">
+        <div style="font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:10px;">
+          📐 真实毫米等比例直观对比（左：俯视占地面积 <code class="inline">L × W</code>；右：侧面最大装机高度 <code class="inline">H</code>、体积与淘宝主控实测价）：
+        </div>
+        <svg viewBox="0 0 1120 215" style="width:100%;height:auto;">
+          <!-- 方案一 俯视 86x56 -->
+          <rect x="24" y="28" width="206" height="134" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2.2"/>
+          <text x="127" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#34d399">🅰️ 方案一：ROCK 5C</text>
+          <text x="127" y="94" text-anchor="middle" font-size="12.5" fill="#e5edf8">86 × 56 mm (4,816 mm²)</text>
+          <text x="127" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#fbbf24">淘宝实测：¥949 (单板+电源)</text>
+          <text x="127" y="184" text-anchor="middle" font-size="12" fill="#34d399">0 画板直插 · 预算最低</text>
+
+          <!-- 方案二 俯视 55x42 / 46x51 -->
+          <rect x="276" y="34" width="115" height="120" rx="8" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="333" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#38bdf8">🅱️ 方案二：CM5微底板</text>
+          <text x="333" y="92" text-anchor="middle" font-size="11.8" fill="#e5edf8">55×42 / 46×51 mm</text>
+          <text x="333" y="113" text-anchor="middle" font-size="11.8" font-weight="700" fill="#fbbf24">淘宝实测：¥1,034起</text>
+          <text x="333" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#38bdf8">🔥 面积省52% · 体积省79%!</text>
+
+          <!-- 方案三 俯视 82x57.5 -->
+          <rect x="438" y="26" width="197" height="138" rx="8" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-width="2.2"/>
+          <text x="536" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">🅲 方案三：Khadas Edge2</text>
+          <text x="536" y="94" text-anchor="middle" font-size="12.5" fill="#e5edf8">82 × 57.5 mm (4,715 mm²)</text>
+          <text x="536" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#f87171">淘宝实测：¥2,445 (8+32G裸板!)</text>
+          <text x="536" y="184" text-anchor="middle" font-size="12" fill="#fbbf24">5.7mm极薄 · 需外挂USB网卡</text>
+
+          <!-- 分割线 -->
+          <line x1="668" y1="18" x2="668" y2="195" stroke="#263554" stroke-width="1.5" stroke-dasharray="5,5"/>
+
+          <!-- 右侧：侧面厚度与三维体积条对比 -->
+          <text x="892" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#e5edf8">侧面装机高度 (H) &amp; 三维空间体积 (L×W×H)</text>
+
+          <text x="692" y="68" font-size="12" fill="#34d399" font-weight="700">🅰️ 方案一 (高 21mm)</text>
+          <rect x="828" y="48" width="256" height="30" rx="5" fill="rgba(52,211,153,0.22)" stroke="#34d399"/>
+          <text x="956" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#e5edf8">101.1 cm³ · 整套含相机 ~¥1,231起</text>
+
+          <text x="692" y="118" font-size="12" fill="#38bdf8" font-weight="700">🅱️ 方案二 (高 9~10mm)</text>
+          <rect x="828" y="103" width="55" height="16" rx="4" fill="rgba(56,189,248,0.4)" stroke="#38bdf8" stroke-width="2"/>
+          <text x="894" y="116" font-size="12.2" font-weight="700" fill="#38bdf8">21.1~23.1 cm³ · 整套含相机 ~¥1,381起!</text>
+
+          <text x="692" y="164" font-size="12" fill="#fbbf24" font-weight="700">🅲 方案三 (高 5.7mm)</text>
+          <rect x="828" y="152" width="68" height="11" rx="3" fill="rgba(251,191,36,0.4)" stroke="#fbbf24" stroke-width="2"/>
+          <text x="907" y="162" font-size="12.2" font-weight="700" fill="#f87171">26.9 cm³ · 整套含相机 ~¥2,767起 (偏贵)</text>
+        </svg>
+      </div>
+
+      <!-- 分类过滤按钮 -->
+      <div class="filter-bar">
+        <button class="pill-btn active" onclick="filterMatrix('all', this)">显示全部 20 项对比维度</button>
+        <button class="pill-btn" onclick="filterMatrix('size', this)">📏 物理尺寸/体积/制板量 (4项)</button>
+        <button class="pill-btn" onclick="filterMatrix('soc', this)">🧠 算力/内存/存储/ISP (5项)</button>
+        <button class="pill-btn" onclick="filterMatrix('camnet', this)">📷 摄像头接法/千兆网口/Wi-Fi (5项)</button>
+        <button class="pill-btn" onclick="filterMatrix('sync', this)">💰 淘宝实测价/硬同步/供电 (6项)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="threePlanTable">
+          <thead>
+            <tr>
+              <th style="width:16%;">资源 / 尺寸 / 价格项</th>
+              <th style="width:28%;border-top:3px solid var(--success);">🅰️ 方案一：成品开发板 + 转接线 + 成品模组<br/><span style="font-weight:400;font-size:12px;color:var(--text-muted);">代表：瑞莎 ROCK 5C (+AC020) / 备选鲁班猫 4-V1</span></th>
+              <th style="width:28%;border-top:3px solid var(--primary);">🅱️ 方案二：核心板 + 自绘 1:1 零外扩微底板<br/><span style="font-weight:400;font-size:12px;color:var(--text-muted);">代表：瑞莎 Radxa CM5 (55×40) / ArmSoM-LM7 (45×50)</span></th>
+              <th style="width:28%;border-top:3px solid var(--warn);">🅲 方案三：超薄成品刀片单板 + 微转接<br/><span style="font-weight:400;font-size:12px;color:var(--text-muted);">代表：Khadas Edge2 (Basic 8+32G / Pro 16+64G)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="size" style="background:rgba(56,189,248,0.06);">
+              <td><strong>1. 📏 长 × 宽 × 高</strong></td>
+              <td><strong>ROCK 5C：<code class="inline">86.0 × 56.0 × 21.0 mm</code></strong><br/>鲁班猫 4-V1：<code class="inline">85.0 × 56.0 × 20.0 mm</code></td>
+              <td><strong style="color:var(--primary);font-size:15px;">CM5版：<code class="inline">55.0 × 42.0 × 10.0 mm</code></strong><br/>LM7版：<code class="inline">46.0 × 51.0 × 9.0 mm</code></td>
+              <td><strong style="color:var(--warn);font-size:15px;"><code class="inline">82.0 × 57.5 × 5.7 mm</code></strong><br/><span style="font-size:12px;color:var(--text-muted);">(外拖 USB3 转千兆模块体积另计)</span></td>
+            </tr>
+            <tr data-cat="size">
+              <td><strong>2. 📐 占地面积 &amp; 体积</strong></td>
+              <td>面积 <code class="inline">4,816 mm²</code> · 体积 <strong><code class="inline">101.1 cm³</code></strong> (1.00×)</td>
+              <td>面积 <strong style="color:var(--primary);"><code class="inline">2,310~2,346 mm²</code> (省52%)</strong> · 体积 <strong style="color:var(--primary);"><code class="inline">21.1~23.1 cm³</code> (省79%!)</strong></td>
+              <td>面积 <code class="inline">4,715 mm²</code> · 体积 <strong style="color:var(--warn);"><code class="inline">26.9 cm³</code> (省73%)</strong></td>
+            </tr>
+            <tr data-cat="size">
+              <td><strong>3. ⚖️ 主控裸板重量</strong></td>
+              <td>约 <strong>48g ~ 50g</strong></td>
+              <td>仅约 <strong style="color:var(--primary);">28g</strong>（含微底板）</td>
+              <td>裸板约 <strong>27g</strong>（加 USB 千兆模块约 42g）</td>
+            </tr>
+            <tr data-cat="size">
+              <td><strong>4. 🛠️ 硬件画板工作量</strong></td>
+              <td><strong style="color:var(--success);">ROCK 5C 买 22P 成品模组 = 0 画板！</strong><br/>（鲁班猫或复用异形相机仅画一块 2 层纯连线小片）</td>
+              <td>需画 <strong>1 块嘉立创 6 层微底板</strong>（约 5~7 天免费打样+贴片，免飞控后电路极简）</td>
+              <td>免画主控底板，但<strong>接 22Pin 成品相机仍需画 1 块 2 层 <code class="inline">30P FPC</code> 转接片</strong></td>
+            </tr>
+
+            <tr data-cat="soc">
+              <td><strong>5. 🧠 SoC 处理器与 NPU</strong></td>
+              <td><code class="inline">RK3588S2</code> (8nm · ⚠️下单勿选RK3582)<br/>4×A76(2.4G) + 4×A55(1.8G) · <strong>6 TOPS NPU</strong></td>
+              <td><code class="inline">RK3588S2</code> (CM5) / <code class="inline">满血 RK3588</code> (LM7)<br/>4×A76(2.4G) + 4×A55(1.8G) · <strong>6 TOPS NPU</strong></td>
+              <td><code class="inline">RK3588S2</code> (8nm)<br/>4×A76(2.25/2.4G) + 4×A55(1.8G) · <strong>6 TOPS NPU</strong></td>
+            </tr>
+            <tr data-cat="soc">
+              <td><strong>6. 🎨 硬件 ISP30 与 RGA</strong></td>
+              <td>✅ 48MP <code class="inline">ISP30</code> + 双核 RGA（直接用预置 JSON）</td>
+              <td>✅ 48MP <code class="inline">ISP30</code> + 双核 RGA（直接用预置 JSON）</td>
+              <td>✅ 48MP <code class="inline">ISP30</code> + 双核 RGA（直接用预置 JSON）</td>
+            </tr>
+            <tr data-cat="soc">
+              <td><strong>7. 💾 淘宝可选内存规格</strong></td>
+              <td>64-bit LPDDR4X：可选 <strong>8GB / 16GB / 32GB</strong></td>
+              <td>瑞莎企业店实拍可选：<strong>4G+32G / 8G+64G / 16G+128G</strong></td>
+              <td>Khadas品牌店可选：<strong>Basic 8G+32G / Pro 16G+64G</strong></td>
+            </tr>
+            <tr data-cat="soc">
+              <td><strong>8. 💽 系统存储 (eMMC)</strong></td>
+              <td>• ROCK 5C：板底<strong>扣式 eMMC 座</strong>（套餐可选128G eMMC）<br/>• 鲁班猫 4-V1：主板 BGA 焊死 64/128GB eMMC</td>
+              <td>✅ <strong>核心板 BGA 焊死 32 / 64 / 128GB eMMC</strong><br/>（抗微振零脱落，底板免画 TF 槽）</td>
+              <td>✅ <strong>主板 BGA 焊死 32 / 64GB eMMC</strong><br/>+ 板载 SPI Flash（支持 OOWOW 在线装系统）</td>
+            </tr>
+            <tr data-cat="soc">
+              <td><strong>9. 🚀 固态硬盘扩展</strong></td>
+              <td>• ROCK 5C：❌ 无直接固态槽（靠 eMMC 或 USB3 盘）<br/>• 鲁班猫 4-V1：✅ 背面 Mini-PCIe 插 <code class="inline">mSATA SSD</code></td>
+              <td>• CM5：含 2×PCIe 2.1 x1，可按需引出<br/>• LM7：含 <strong style="color:var(--primary);">PCIe 3.0 x4</strong>，背面可选画 2230 NVMe</td>
+              <td>❌ 无 NVMe 插槽（PCIe 已供板载 Wi-Fi 6E，外录靠 USB 3.1）</td>
+            </tr>
+
+            <tr data-cat="camnet">
+              <td><strong>10. 📷 主板原生 CSI 资源</strong></td>
+              <td>• ROCK 5C：1×4-Lane (<code class="inline">31Pin 0.3mm</code> FPC, 原生 1.8V)<br/>• 鲁班猫：3×松下 30P 锁扣 BTB (<code class="inline">CAM0</code> 为 4-Lane)</td>
+              <td>• CM5：<strong>2×4-Lane + 2×2-Lane CSI</strong><br/>• LM7：高达 6 路 CSI</td>
+              <td><strong>3 路独立 4-Lane MIPI CSI</strong><br/>（3 × <code class="inline">30Pin 0.5mm</code> FPC 座，原生 1.8V IO）</td>
+            </tr>
+            <tr data-cat="camnet" style="background:rgba(52,211,153,0.07);">
+              <td><strong>11. 🔗 买成品模组怎么接<br/>（未知原相机线序）</strong></td>
+              <td><strong style="color:var(--success);">⭐ 买德创信 22Pin 模组 + 瑞莎官方 <code class="inline">AC020</code> 排线(¥20) 直插 ROCK 5C！全网唯一 0 画板！</strong></td>
+              <td>底板背面直接画一颗标准 <code class="inline">22Pin 0.5mm</code> 翻盖母座，成品相机一根标准排线直插底板</td>
+              <td>打样一块指甲盖 <code class="inline">30Pin Khadas FPC → 22Pin</code> 2层纯连线小转接板对接成品相机</td>
+            </tr>
+            <tr data-cat="camnet">
+              <td><strong>12. 🔄 若获知现有视元<br/>相机线序怎么接</strong></td>
+              <td>打样一块 <code class="inline">31P FPC / 30P BTB → 视元 20Pin 座</code> 小转接片即可接入</td>
+              <td><strong style="color:var(--primary);">⭐ 最优雅！直接在自绘微底板上焊视元同款 20Pin 母座，省掉中间转接片！</strong></td>
+              <td>打样一块 <code class="inline">30Pin Khadas FPC → 视元 20Pin 座</code> 小转接片接入</td>
+            </tr>
+            <tr data-cat="camnet">
+              <td><strong>13. 🌐 千兆网口 (接雷达)</strong></td>
+              <td>✅ <strong>原生立式千兆 RJ45</strong>（<code class="inline">RTL8211F</code> 直插雷达网线）</td>
+              <td>✅ <strong>原生 RGMII 真千兆</strong>（<code class="inline">1.8mm</code> 超薄网变 + <code class="inline">GH1.25</code> 锁扣座；CM5 核心板自带 PHY！）</td>
+              <td>⚠️ <strong>无板载有线网口</strong>，必须用 <code class="inline">USB 3.1</code> 口外挂微型 <code class="inline">RTL8153B</code> 千兆网卡模块</td>
+            </tr>
+            <tr data-cat="camnet">
+              <td><strong>14. 📡 无线 Wi-Fi / 蓝牙</strong></td>
+              <td>• ROCK 5C：✅ <strong>板载 Wi-Fi 6 + BT 5.4</strong><br/>• 鲁班猫 4-V1：需插 Mini-PCIe 或 USB 无线网卡</td>
+              <td>底板可贴 <code class="inline">AP6275S</code> Wi-Fi 6，或调试时插免驱微型 USB 网卡（作业时可拔掉减重）</td>
+              <td>✅ <strong>板载旗舰 <code class="inline">AP6275P</code> (PCIe Wi-Fi 6E 2×2 + BT 5.3)</strong></td>
+            </tr>
+
+            <tr data-cat="sync">
+              <td><strong>15. ⚡ 硬同步 TRG / STRB</strong></td>
+              <td>40Pin 排针引出硬件 PWM + 中断 GPIO（线束串 <code class="inline">10kΩ+15kΩ</code> 电阻分压至 1.8V 进相机 4Pin 座）</td>
+              <td><strong style="color:var(--primary);">微底板上直接贴好 0402 分压电阻与防静电管</strong>，引出 <code class="inline">4Pin 1.25mm</code> 座直连相机顶部同步口</td>
+              <td>从板载 <code class="inline">30Pin FPC IO 座</code> 引出硬件 PWM 与中断 GPIO（合并做在相机微转接片上）</td>
+            </tr>
+            <tr data-cat="sync">
+              <td><strong>16. 🖥️ 调试串口与扩展 IO<br/>（无需飞控 CAN）</strong></td>
+              <td>40Pin 引出多路 UART / I2C / SPI / GPIO（鲁班猫另带独立 3Pin Debug 串口座）</td>
+              <td>仅需引出 1 路 Debug UART + 少量备用 IO（<strong>免贴 CAN 芯片，底板面积极省！</strong>）</td>
+              <td><code class="inline">30Pin FPC IO</code> 引出 2×UART + 2×I2C + SPI + PWM + 7Pin 触点</td>
+            </tr>
+            <tr data-cat="sync">
+              <td><strong>17. 🔋 供电方式与功耗</strong></td>
+              <td>Type-C 或 40Pin <strong>5V@3A~4A</strong>（套餐自带电源适配器）· 功耗 ~6W</td>
+              <td><strong style="color:var(--primary);">底板集成 MP8759 宽压降压（12V~24V 雷达共电源直入转 4.0V！）</strong> · 功耗 ~5.5W</td>
+              <td>Type-C PD <strong>5V~20V 宽压输入</strong> · 功耗 ~6W</td>
+            </tr>
+            <tr data-cat="sync" style="background:rgba(251,191,36,0.10);">
+              <td><strong>18. 🛒 淘宝主控实测单价</strong></td>
+              <td><strong style="color:var(--success);font-size:15px;">¥ 949</strong>（芯板坊·单板+电源套餐）<br/><a href="https://item.taobao.com/item.htm?abbucket=10&amp;id=787667844529&amp;mi_id=0000HUDds-0hhrhneoXLOsT1NyS4INzNuR-PNdtGfjSuCEM&amp;ns=1&amp;priceTId=214781f817961942970972454e225c&amp;skuId=6080590274149&amp;spm=a21n57.1.item.1" target="_blank" style="font-size:12px;color:var(--primary);">点击打开淘宝链接 ↗</a></td>
+              <td><strong style="color:var(--primary);font-size:15px;">¥ 1,034 起</strong>（瑞莎企业店·4G+32G，可选8G/16G）<br/><a href="https://item.taobao.com/item.htm?abbucket=10&amp;id=1082250962821&amp;mi_id=0000iGytM8vCo3NV-XtfcO0jnThDtYZhWCxf2Jr85XX9e4E&amp;ns=1&amp;priceTId=214781f817961942622058789e225c&amp;skuId=6300768106263&amp;spm=a21n57.1.item.2" target="_blank" style="font-size:12px;color:var(--primary);">点击打开淘宝链接 ↗</a></td>
+              <td><strong style="color:var(--danger);font-size:15px;">¥ 2,445</strong>（Khadas品牌店·8+32G裸板，原价¥2629）<br/><a href="https://item.taobao.com/item.htm?abbucket=10&amp;id=865173990343&amp;mi_id=00000WwsC-wZjV_LUAeUursqWcjY89Xr7rTQuKXAKUtAeTQ&amp;ns=1&amp;skuId=5856927614517&amp;spm=a21n57.1.hoverItem.1" target="_blank" style="font-size:12px;color:var(--primary);">点击打开淘宝链接 ↗</a></td>
+            </tr>
+            <tr data-cat="sync" style="background:rgba(52,211,153,0.08);">
+              <td><strong>19. 💰 含成品相机全套落地价</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(加德创信相机 ¥262~302)</span></td>
+              <td><strong style="color:var(--success);font-size:14.5px;">约 ¥1,231 ~ ¥1,366</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">（¥949 + AC020线¥20 + 相机¥262 + 可选eMMC）</span></td>
+              <td><strong style="color:var(--primary);font-size:14.5px;">约 ¥1,381 起</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">（¥1034 + 嘉立创6层打样¥0 + 器件¥85 + 相机¥262）</span></td>
+              <td><strong style="color:var(--danger);font-size:14.5px;">约 ¥2,767 起</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">（¥2445 + USB3千兆¥45 + 转接片¥15 + 相机¥262）</span></td>
+            </tr>
+            <tr data-cat="sync">
+              <td><strong>20. 🎯 最终一锤定音建议</strong></td>
+              <td><strong>想最快跑通算法、0 画板且控制预算在 ¥1,300 左右</strong> ➔ 直接拍 <strong>方案一 (ROCK 5C)</strong>！</td>
+              <td><strong>想做进火柴盒极限空间 (~5×4×1cm)，且预算仅比方案一多百元</strong> ➔ 必选 <strong>方案二 (Radxa CM5 自绘底板)</strong>！</td>
+              <td>由于淘宝实测裸板已涨至 <strong>¥2,445+</strong> 且无原生网口，仅在<strong>预算宽裕且坚决不画底板的 &lt;10mm 夹层</strong>下考虑。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         第四部分：结合视元手册与万用表实测解释为何手头摄像头无法直连 + 什么是 MIPI
          =================================================================== -->
     <section class="card section-anchor" id="sec-mipi" style="border-top:4px solid var(--danger);">
-      <span class="badge badge-warn" style="margin-bottom:6px;">第二部分 · 结合您提供的《视元智能 EGO 四目模组手册》与底层硬件图解</span>
-      <h2 style="margin:4px 0 12px;font-size:22px;">二、为什么手头现有的 <code class="inline">SC233HGS</code> 摄像头无法直连？什么是 <code class="inline">MIPI</code>？为什么 <code class="inline">MIPI</code> 不是通用接口？</h2>
+      <span class="badge badge-warn" style="margin-bottom:6px;">第四部分 · 结合《视元 EGO 四目手册》+ 实验室万用表亲测排雷 + 教程底层图解</span>
+      <h2 style="margin:4px 0 12px;font-size:22px;">四、为什么手头现有的摄像头无法直连？什么是 <code class="inline">MIPI</code>？为什么 <code class="inline">MIPI</code> 不是通用接口？</h2>
 
-      <!-- 2.1 结合视元手册实图剖析 -->
-      <div class="ego-grid" style="margin-bottom:22px;">
+      <!-- 4.1 结合视元手册实图剖析 -->
+      <div class="ego-grid" style="margin-bottom:20px;">
         <div>
           <div class="ego-photos">
             <a class="ego-photo-box" href="docs/images/shiyuan_ego_harness.jpg" target="_blank">
               <img src="docs/images/shiyuan_ego_harness.jpg" alt="视元 EGO 四目模组一拖多定制同轴线束" />
               <div class="ego-photo-cap">
-                <strong>📄 手册第 1 页实拍图：</strong> 左/右各将 <strong>2 颗圆头相机 + 按键/传感器副板</strong> 混编进同一根黑色网管极细同轴线，压死在同一个多针插头上（点击放大）。
+                <strong>📄 手册第 1 页实拍图：</strong> 左/右各将 <strong>2 颗圆头相机 + 按键/传感器副板</strong> 混编进同一根黑色网管极细同轴线（点击放大）。
               </div>
             </a>
             <a class="ego-photo-box" href="docs/images/shiyuan_ego_btb_ports.jpg" target="_blank">
               <img src="docs/images/shiyuan_ego_btb_ports.jpg" alt="视元 EGO 主板两侧定制 BTB 接口" />
               <div class="ego-photo-cap">
-                <strong>📄 手册第 3 页接口图：</strong> 主板左右两侧仅为笼统标注的 <strong>「BTB接口（外接各类模块）」</strong>，整份手册未公开任何一脚的信号定义（点击放大）。
+                <strong>📄 手册第 3 页接口图：</strong> 主板两侧仅笼统标为 <strong>「BTB接口（外接各类模块）」</strong>，整份手册未公开任何一脚的信号定义（点击放大）。
               </div>
             </a>
           </div>
           <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn-link secondary" href="docs/datasheets/ShiYuan_RK3576_EGO_QuadCam_Brief.pdf" target="_blank">📄 打开您提供的《视元 EGO 四目模组手册》原件 PDF ↗</a>
-            <a class="btn-link secondary" href="docs/datasheets/HGZON_HZ_RK3576_EGO_QuadCam_Spec.pdf" target="_blank">📄 对照同源单口版《合众恒跃 20P 同轴规格书》PDF ↗</a>
+            <a class="btn-link secondary" href="docs/datasheets/ShiYuan_RK3576_EGO_QuadCam_Brief.pdf" target="_blank">📄 打开《视元 EGO 四目模组手册》原件 PDF ↗</a>
+            <a class="btn-link secondary" href="docs/datasheets/HGZON_HZ_RK3576_EGO_QuadCam_Spec.pdf" target="_blank">📄 对照同名款《合众恒跃 20P 规格书》PDF ↗</a>
           </div>
         </div>
 
         <ul class="reason-list">
           <li class="reason-item">
-            <strong>❌ 死结 1：物理插头完全不同（「一拖多合并同轴 BTB」vs「单口扁平 FPC 排线座」）</strong><br/>
-            如左图手册第 1、3 页所示，视元这套相机不是“一颗相机一根独立标准排线”，而是把 <strong>2 颗 <code class="inline">SC233HGS</code> 圆头 + 麦克风/按键小板</strong> 合股成一束极细同轴圆线，压在了一颗 ~40~50Pin 的超窄间距板对板（BTB）公头上；而瑞莎 <code class="inline">ROCK 5C</code>（31P FPC）、瑞莎 <code class="inline">AC020</code> 转接线（22P FPC）、鲁班猫（30P 松下座）全是<strong>单路独立座且形态尺寸截然不同</strong>，物理上根本插不进去！
+            <strong>❌ 死结 1：物理插头完全不同（定制同轴 BTB / 20Pin I-PEX vs 单板扁平 FPC 座）</strong><br/>
+            视元总成把多颗相机与副板汇入定制 BTB，即便拆出单颗相机头也是 <code class="inline">0.4mm/0.5mm 20Pin I-PEX</code> 极细圆线插头；而瑞莎 <code class="inline">ROCK 5C</code>（31P FPC）、<code class="inline">AC020</code> 转接线（22P FPC）、鲁班猫（30P 松下座）形态尺寸截然不同，物理上根本插不进去！
           </li>
           <li class="reason-item">
-            <strong>❌ 死结 2：手册 0 线序公开，未知线序强行转接 = 0.1 秒烧毁传感器或主控！</strong><br/>
-            视元 4 页手册只写了宏观参数（<code class="inline">1920×1200×4@30fps</code>、<code class="inline">206°×117°</code>），完全没给引脚表。那排密密麻麻的针脚里同时混跑着 <strong><code class="inline">3.3V</code>（或 <code class="inline">2.8V/1.8V/1.2V</code>）电源</strong>、<strong><code class="inline">1.8V</code> 控制与硬同步线</strong>、以及耐压仅 <code class="inline">~1.2V</code> 的 <strong><code class="inline">MIPI</code> 高速差分线</strong>。不知道线序时，买任何现成转接线瞎插，一旦把 <code class="inline">3.3V</code> 怼进 <code class="inline">MIPI</code> 脚或对地短路，通电瞬间芯片报废！
-          </li>
-          <li class="reason-item">
-            <strong>❌ 死结 3：圆头内部电路黑盒（供电体制、晶振与 2-Lane/4-Lane 未知）</strong><br/>
-            四目同轴方案为了减细圆头体积，往往跑 <strong>2-Lane MIPI</strong>，且不确定圆头内是否自带 <code class="inline">3.3V→2.8V/1.8V/1.2V</code> 稳压芯片和 <code class="inline">24MHz</code> 晶振（有的由主板经同轴线直接喂三路电和 <code class="inline">MCLK</code>）。
+            <strong>❌ 死结 2：手册 0 线序公开，连同名同款 20Pin 表的电源/地线位置都是反的！</strong><br/>
+            视元 4 页手册完全未给引脚定义表。更惊险的是下方我们用万用表实测证实：<strong>哪怕与网上公开的同名方案长着一模一样的 20Pin 插头，内部电源脚与地线脚也完全不同</strong>，盲插上电 0.1 秒必短路烧毁！
           </li>
           <li class="reason-item ok">
-            <strong>💡 核心透彻结论：为什么「不管知不知道这颗视元相机的线序，最终都收敛为下面那三种方案」？</strong><br/>
-            • <strong>在不知道线序的当下（最明智决策）</strong>：不拆黑盒线束，直接花 <code class="inline">~¥260</code> 买线序 100% 公开的标准 <code class="inline">22Pin</code> 成品模组（如德创信 <code class="inline">DECXIN-3535V1</code>），即可无缝落入下方<strong>三大方案</strong>（其中方案一瑞莎 <code class="inline">ROCK 5C + AC020</code> 连转接小板都不用画！）。<br/>
-            • <strong>哪怕将来拿到了视元相机线序</strong>：因为市面上没有任何现成开发板长着视元的定制同轴母座，你依然只能在<strong>方案一（成品板+定制小转接片）</strong>、<strong>方案二（自绘核心板微底板直焊同轴座）</strong>、<strong>方案三（Khadas Edge2+定制转接片）</strong>这三个完全相同的方向里选！
+            <strong>💡 核心结论：为什么无论知不知道现有相机线序，最终都收敛为上方那三大方案？</strong><br/>
+            • <strong>不知道线序时（当前最优解）</strong>：花 <code class="inline">¥262</code> 买线序 100% 公开的<strong>德创信 <code class="inline">DECXIN-3535V1</code>（标准 22Pin）</strong>搭配上方三大方案（选方案一连小转接片都免画）。<br/>
+            • <strong>就算将来拿到线序</strong>：世上没有任何开发板自带视元专用座，依然只能落入<strong>方案一（加定制小转接片）</strong>、<strong>方案二（直接画进自绘核心板微底板）</strong>或<strong>方案三（加定制转接片）</strong>！
           </li>
         </ul>
       </div>
 
-      <!-- 2.1B 新增：我们用万用表“针测针”实测抓出的同款 20Pin 线序陷阱实录 -->
+      <!-- 4.2 实验室万用表“针测针”实测抓出同款 20Pin 线序大坑 -->
       <div style="padding:18px 20px;border-radius:12px;border:1.5px solid var(--danger);background:linear-gradient(135deg, rgba(248,113,113,0.08) 0%, var(--bg-elev) 100%);margin-bottom:20px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
           <h3 style="margin:0;color:var(--danger);font-size:18px;">🔬 实验室真机排雷实录：我们用万用表“针测针”抓出的同款 20Pin 插头线序大坑！</h3>
@@ -449,19 +817,18 @@
           <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
             <div style="font-size:13.3px;line-height:1.68;">
               <p style="margin:0 0 8px;">
-                <strong>1️⃣ 当时的尝试初衷：</strong> 我们从线束里单拆出一颗带 <code class="inline">20Pin I-PEX</code> 插头的 <code class="inline">SC233HGS</code> 圆头相机。因为网上刚好有一份同名同源方案（合众恒跃 <code class="inline">HZ-RK3576 EGO</code>）公开了 <code class="inline">20Pin I-PEX</code> 引脚表，我们用万用表验证<strong>“能不能直接照抄这张表做转接线”</strong>。
+                <strong>1️⃣ 当时的尝试初衷：</strong> 拆出单颗带 <code class="inline">20Pin I-PEX</code> 插头的 <code class="inline">SC233HGS</code> 相机后，因网上同名方案（合众恒跃 <code class="inline">HZ-RK3576 EGO</code>）恰好公开了 <code class="inline">20Pin</code> 引脚表，我们用万用表验证<strong>“能否直接照抄这张表做转接线”</strong>。
               </p>
               <p style="margin:0 0 8px;">
-                <strong>2️⃣ 第一个意外发现（金属外壳悬空）：</strong> 表笔先测插头银色金属框与全部 20 根针均不导通——放大观察发现 20 根绿皮铁氟龙绝缘单芯线直接各自焊入针脚，<strong>银色金属壳只是纯机械卡扣（悬空未接地）</strong>，地线完全靠内部专针传输。
+                <strong>2️⃣ 第一个发现（金属外壳悬空）：</strong> 测插头银色金属框与全部 20 根针均不导通——放大确认 20 根绿皮铁氟龙绝缘单芯线直接各自焊入针脚，<strong>金属壳只是纯机械卡扣（悬空未接地）</strong>，地线全走内部专针。
               </p>
               <p style="margin:0;">
-                <strong>3️⃣ 救了板子一命的“针测针”发现（电源脚变地线！）：</strong> 保持另一头插在相机板上（利用相机板内铜箔地平面），黑表笔定在 <code class="inline">Pin 3 (GND)</code> 逐针点测：<br/>
-                • 前半段 <code class="inline">Pin 3、6、9</code> 确实彼此蜂鸣互通（包夹 <code class="inline">(1,2)、(4,5)、(7,8)</code> 三对 MIPI 差分线）；<br/>
+                <strong>3️⃣ 救了板子一命的“针测针”发现（电源脚变地线！）：</strong> 保持另一头插在相机板上，黑表笔定在 <code class="inline">Pin 3 (GND)</code> 逐针点测：<br/>
+                • 前半段 <code class="inline">Pin 3、6、9</code> 确实蜂鸣互通（包夹 <code class="inline">(1,2)、(4,5)、(7,8)</code> 三对 MIPI 差分线）；<br/>
                 • 🚨 <strong>惊天反转：它和网传表标为 GND 的 <code class="inline">Pin 11</code> 完全不通，反而和网传表标为 <code class="inline">+3.3V_CAM</code> 电源正极的 <code class="inline">Pin 18</code> 直接 <code class="inline">&lt;1Ω</code> 蜂鸣短接导通！</strong>
               </p>
             </div>
 
-            <!-- 逐针冲突直观对比 SVG -->
             <svg viewBox="0 0 660 88" style="width:100%;height:auto;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:6px;">
               <text x="12" y="24" font-size="11.5" font-weight="700" fill="#93a4c3">合众恒跃表：</text>
               <rect x="92" y="10" width="185" height="22" rx="4" fill="#162238" stroke="#38bdf8"/>
@@ -481,27 +848,25 @@
             </svg>
 
             <div style="font-size:12.6px;color:var(--warn);font-weight:600;">
-              💥 后怕总结：要是没用万用表测这一步、直接按同款 20Pin 表往 Pin 18~20 灌 3.3V，上电瞬间 3.3V 电源就会对 Pin 18 (GND) 死短路冒烟！这就是“MIPI 绝非通用标准接口，连一模一样的 20Pin 座各家线序也完全不同”的最硬铁证！
+              💥 后怕总结：要是没用万用表测这一步、直接按同款 20Pin 表往 Pin 18~20 灌 3.3V，上电瞬间 3.3V 电源就会对 Pin 18 (GND) 死短路冒烟！这就是“MIPI 绝非通用标准接口”最真实的工程写照。
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 2.2 结合之前教程的核心图解：什么是 MIPI？为什么 MIPI 不像 USB 那样通用？ -->
+      <!-- 4.3 结合之前教程的核心图解：什么是 MIPI？为什么 MIPI 不像 USB 那样通用？ -->
       <div style="padding:18px 20px;border-radius:12px;border:1px solid var(--border);background:var(--bg-elev);margin-bottom:18px;">
-        <h3 style="margin:0 0 8px;color:var(--primary);">🔍 硬核图解 ①：到底什么是 <code class="inline">MIPI CSI-2</code>？（结合教程 7 站全链路数据流图）</h3>
-        <p style="margin:0 0 12px;font-size:13.5px;color:var(--text-muted);">
-          <strong>一句话定义：</strong> <code class="inline">MIPI</code>（Mobile Industry Processor Interface，移动产业处理器接口）原本是为了把<strong>手机内部几厘米远的摄像头硅片与手机 SoC 芯片</strong>直接连起来而发明的<strong>「板内芯片级高速点对点通信协议」</strong>。和自带处理器能直接吐出 JPG/YUV 图像的 USB 摄像头不同，MIPI 传感器只是一片“纯粹的感光硅片”，它要靠主控芯片内部的硬件流水线才能变成画面（点击下方任意一站查看底层动作）：
+        <h3 style="margin:0 0 8px;color:var(--primary);">🔍 硬核图解 ①：到底什么是 <code class="inline">MIPI CSI-2</code>？（结合教程 7 站全链路数据流图，点击节点查看详情）</h3>
+        <p style="margin:0 0 12px;font-size:13.4px;color:var(--text-muted);">
+          <code class="inline">MIPI</code>（移动产业处理器接口）原本是为了把<strong>手机内部几厘米远的摄像头硅片与 SoC 处理器</strong>连起来而设计的<strong>「板内芯片级点对点协议」</strong>。MIPI 传感器只是纯粹的感光硅片，需要经由主控芯片内部硬件流水线才能变成彩色图像：
         </p>
 
-        <!-- SVG 7站全链路架构图 -->
         <svg viewBox="0 0 1160 150" style="width:100%;height:auto;background:var(--code-bg);border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:12px;">
           <defs>
             <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
             </marker>
           </defs>
-          <!-- 节点 1 -->
           <g onclick="showPipeStep(0)" style="cursor:pointer;">
             <rect x="10" y="22" width="142" height="106" rx="10" fill="#162238" stroke="#38bdf8" stroke-width="2"/>
             <text x="81" y="47" text-anchor="middle" font-size="12.5" font-weight="700" fill="#38bdf8">① 鱼眼 + SC233HGS</text>
@@ -511,7 +876,6 @@
           </g>
           <line x1="154" y1="75" x2="174" y2="75" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
 
-          <!-- 节点 2 -->
           <g onclick="showPipeStep(1)" style="cursor:pointer;">
             <rect x="178" y="22" width="148" height="106" rx="10" fill="#1f1a2e" stroke="#f87171" stroke-width="2"/>
             <text x="252" y="47" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f87171">② 物理排线/同轴座</text>
@@ -521,7 +885,6 @@
           </g>
           <line x1="328" y1="75" x2="348" y2="75" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
 
-          <!-- 节点 3 -->
           <g onclick="showPipeStep(2)" style="cursor:pointer;">
             <rect x="352" y="22" width="142" height="106" rx="10" fill="#162238" stroke="#fbbf24" stroke-width="2"/>
             <text x="423" y="47" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fbbf24">③ 1.8V I2C 控制面</text>
@@ -531,7 +894,6 @@
           </g>
           <line x1="496" y1="75" x2="516" y2="75" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
 
-          <!-- 节点 4 -->
           <g onclick="showPipeStep(3)" style="cursor:pointer;">
             <rect x="520" y="22" width="152" height="106" rx="10" fill="#10293d" stroke="#38bdf8" stroke-width="2.5"/>
             <text x="596" y="47" text-anchor="middle" font-size="12.5" font-weight="700" fill="#38bdf8">④ MIPI D-PHY/CSI-2</text>
@@ -541,7 +903,6 @@
           </g>
           <line x1="674" y1="75" x2="694" y2="75" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
 
-          <!-- 节点 5 -->
           <g onclick="showPipeStep(4)" style="cursor:pointer;">
             <rect x="698" y="22" width="142" height="106" rx="10" fill="#162238" stroke="#34d399" stroke-width="2"/>
             <text x="769" y="47" text-anchor="middle" font-size="12.5" font-weight="700" fill="#34d399">⑤ VICAP + ISP30</text>
@@ -551,7 +912,6 @@
           </g>
           <line x1="842" y1="75" x2="862" y2="75" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
 
-          <!-- 节点 6 -->
           <g onclick="showPipeStep(5)" style="cursor:pointer;">
             <rect x="866" y="22" width="132" height="106" rx="10" fill="#162238" stroke="#818cf8" stroke-width="2"/>
             <text x="932" y="47" text-anchor="middle" font-size="12.5" font-weight="700" fill="#818cf8">⑥ rkaiq + JSON</text>
@@ -561,7 +921,6 @@
           </g>
           <line x1="1000" y1="75" x2="1020" y2="75" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
 
-          <!-- 节点 7 -->
           <g onclick="showPipeStep(6)" style="cursor:pointer;">
             <rect x="1024" y="22" width="126" height="106" rx="10" fill="#162238" stroke="#34d399" stroke-width="2"/>
             <text x="1087" y="47" text-anchor="middle" font-size="12.5" font-weight="700" fill="#34d399">⑦ RGA + ROS2</text>
@@ -574,12 +933,12 @@
         <div id="pipeExplainBox" class="alert" style="margin:0;font-size:13.2px;"></div>
       </div>
 
-      <!-- 2.3 结合教程“4捆核心信号线解剖图”解释为什么 MIPI 不是通用接口 -->
+      <!-- 4.4 4捆生命线解剖图 + USB vs MIPI 表 -->
       <div class="bundle-grid">
         <div style="padding:18px;border-radius:12px;border:1px solid var(--border);background:var(--bg-elev);">
           <h3 style="margin:0 0 8px;color:var(--warn);">🧬 硬核图解 ②：解剖一颗 MIPI 摄像头内部的「4 捆生命线」（点击按钮高亮）</h3>
           <p style="margin:0 0 10px;font-size:13px;color:var(--text-muted);">
-            很多人以为“都是 MIPI 摄像头，买根转接线就能亮”，是因为不知道<strong>纯 MIPI 信号线是个“既没电、又没嘴、只管单向运像素的哑巴高速路”</strong>！任何一颗 <code class="inline">SC233HGS</code> 模组排线里都必须捆绑下面 <strong>4 组截然不同的电信号</strong>：
+            <strong>纯 MIPI 差分线是个“既没电、又没嘴、只管单向运像素的哑巴高速路”</strong>！任何一颗 <code class="inline">SC233HGS</code> 排线里都必须捆绑下面 4 组完全不同的电信号：
           </p>
           <div class="filter-bar" style="margin-bottom:10px;">
             <button class="pill-btn active" onclick="hlBundle('all', this)">显示全部 4 捆线</button>
@@ -589,12 +948,10 @@
             <button class="pill-btn" onclick="hlBundle('sync', this)">🟢 ④ 硬同步 TRG/STRB</button>
           </div>
 
-          <!-- 教程经典 4 捆信号解剖 SVG 图 -->
           <svg viewBox="0 0 620 250" style="width:100%;height:auto;background:var(--code-bg);border:1px solid var(--border);border-radius:10px;padding:6px;">
-            <!-- 左侧相机模组 -->
             <rect x="14" y="20" width="215" height="210" rx="12" fill="#131c2e" stroke="#475569" stroke-width="2"/>
             <text x="121" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#e5edf8">SC233HGS 摄像头模组 PCB</text>
-            <rect x="32" y="56" width="178" height="44" rx="7" fill="#1e293b" stroke="#f87171" id="svgBoxPwr"/>
+            <rect x="32" y="56" width="178" height="44" rx="7" fill="#1e293b" stroke="#f87171"/>
             <text x="121" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#f87171">板载 LDO 稳压 &amp; 24MHz 晶振</text>
             <text x="121" y="92" text-anchor="middle" font-size="10" fill="#cbd5e1">(部分同轴小圆头无LDO/无晶振!)</text>
 
@@ -605,7 +962,6 @@
             <text x="121" y="192" text-anchor="middle" font-size="10.5" fill="#34d399">FSYNC (Pin D3, ≤1.8V!) · STROBE</text>
             <text x="121" y="208" text-anchor="middle" font-size="10" fill="#38bdf8">MIPI MCP/N + MD0..MD3 (4-Lane)</text>
 
-            <!-- 右侧 RK3588S 主控 -->
             <rect x="425" y="20" width="181" height="210" rx="12" fill="#131c2e" stroke="#38bdf8" stroke-width="2"/>
             <text x="515" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#38bdf8">RK3588S 核心板/开发板</text>
             <text x="515" y="75" text-anchor="middle" font-size="11" fill="#f87171">VCC_3V3_CAM 电源轨</text>
@@ -613,7 +969,6 @@
             <text x="515" y="164" text-anchor="middle" font-size="11" fill="#38bdf8">CSI2_DPHY / DCPHY (RX)</text>
             <text x="515" y="206" text-anchor="middle" font-size="11" fill="#34d399">PWM触发(分压) + 中断GPIO</text>
 
-            <!-- 4捆连线 -->
             <g id="wirePwr" opacity="1">
               <line x1="229" y1="74" x2="425" y2="74" stroke="#f87171" stroke-width="4"/>
               <text x="327" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#f87171">① 供电 3.3V + 多根屏蔽 GND</text>
@@ -632,7 +987,7 @@
             </g>
           </svg>
           <div id="bundleExplainBox" style="margin-top:10px;font-size:12.8px;color:var(--text-muted);line-height:1.6;">
-            💡 <strong>真相一目了然：</strong> MIPI 国际联盟<strong>只规定了第 ③ 捆蓝色高速线的电波格式</strong>，而第 ① 捆供电是 3.3V 还是三路电、第 ② 捆有没有晶振、第 ④ 捆有没有引出硬同步、以及这四捆线在排线座上从第 1 脚到最后一脚怎么排，<strong>100% 由各家模组厂自己说了算！</strong>
+            💡 <strong>真相一目了然：</strong> MIPI 国际联盟<strong>只规定了第 ③ 捆蓝色高速线的电波格式</strong>，而第 ① 捆供电是 3.3V 还是三路电、第 ② 捆有没有晶振、第 ④ 捆有没有引出硬同步、以及这四捆线在插座上怎么排布，<strong>100% 由各家模组厂自己说了算！</strong>
           </div>
         </div>
 
@@ -652,12 +1007,12 @@
                   <tr>
                     <td><strong>物理插座</strong></td>
                     <td>全球统一 Type-A / Type-C（4针/24针死规矩）</td>
-                    <td><strong>百花齐放无统一标准！</strong><br/>15P/22P/24P/30P/31P FPC、松下BTB、20P同轴、视元合股BTB…</td>
+                    <td><strong>百花齐放无统一标准！</strong><br/>15P/22P/24P/30P/31P FPC、松下BTB、20P同轴…</td>
                   </tr>
                   <tr>
                     <td><strong>引脚顺序 (线序)</strong></td>
                     <td>第1脚永远5V、第4脚永远GND，插不反烧不坏</td>
-                    <td><strong>各厂各排各的！</strong><br/>A厂1脚是3.3V，B厂1脚是GND/MIPI，瞎插直接短路烧片</td>
+                    <td><strong>各厂各排各的！</strong><br/>如实测同为 20Pin 座，合众 18 脚是 3.3V，视元 18 脚却是 GND！</td>
                   </tr>
                   <tr>
                     <td><strong>电平与供电</strong></td>
@@ -670,8 +1025,8 @@
                     <td><strong>零自动枚举！</strong><br/>必须在 Linux 设备树 <code class="inline">.dts</code> 精确写死 I2C号、复位GPIO与Lane数</td>
                   </tr>
                   <tr>
-                    <td><strong>那为什么 SLAM 硬着头皮也要用 MIPI？</strong></td>
-                    <td>❌ 桥接芯片带来 <strong>20~50ms 不可控延迟抖动</strong>、体积发热大、难做微秒级曝光中点时间戳</td>
+                    <td><strong>为什么 SLAM 仍必选 MIPI？</strong></td>
+                    <td>❌ 桥接芯片带来 <strong>20~50ms 不可控延迟抖动</strong>、体积发热大、难做微秒级曝光中点戳</td>
                     <td>✅ <strong><code class="inline">&lt;1ms</code> 硅片直通硬件 ISP30 + <code class="inline">&lt;40ns</code> 硬同步抖动 + 0% CPU 占用 + 极致轻薄！</strong></td>
                   </tr>
                 </tbody>
@@ -680,353 +1035,67 @@
           </div>
 
           <div class="alert alert-success" style="margin:12px 0 0;font-size:12.8px;">
-            <strong>🎯 破局办法其实超简单：</strong> 在嵌入式界，唯独<strong>「树莓派 5 / CM4 的 <code class="inline">22Pin 0.5mm 4-Lane</code> 线序」</strong>形成了事实上的民间公版生态！只要我们买遵循该标准的成品模组（如<strong>德创信 <code class="inline">DECXIN-3535V1</code></strong>），配合瑞莎官方 <code class="inline">AC020</code> 排线插进 <code class="inline">ROCK 5C</code>，就能把原本非通用的 MIPI 变成像拼乐高一样<strong>免画板直插即亮</strong>！
+            <strong>🎯 破局办法：</strong> 嵌入式界唯独<strong>「树莓派 5 / CM4 的 <code class="inline">22Pin 0.5mm 4-Lane</code> 线序」</strong>形成了事实上的公版标准！只要采购遵循该标准的<strong>德创信 <code class="inline">DECXIN-3535V1</code></strong>，接瑞莎官方 <code class="inline">AC020</code> 排线插进 <code class="inline">ROCK 5C</code>，就能像拼乐高一样免画板直插即亮！
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         第三部分：三大终极硬件方案详解 & 各自优劣势对比
-         =================================================================== -->
-    <section class="card section-anchor" id="sec-plans" style="border-top:4px solid var(--success);">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-        <div>
-          <span class="badge badge-ok" style="margin-bottom:6px;">第三部分 · 按您的清晰思路归纳 · 无论未知或已知现有相机线序，最终均收敛为这三大路线</span>
-          <h2 style="margin:4px 0 0;font-size:22px;">三、项目三大终极硬件方案深度解析与各自优劣势</h2>
-        </div>
-        <span style="font-size:12.5px;color:var(--text-muted);">🚫 注：原 <code class="inline">Radxa CM5 + 微雪 Nano-B</code> 混插因 5V灌4V / 3.3V倒灌 / 引脚撞车已彻底排除</span>
-      </div>
-
-      <div class="plan-grid">
-        <!-- 方案一 -->
-        <div class="plan-card p1">
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
-              <span class="badge badge-ok">🅰️ 方案一 · 最省心快速落地首选</span>
-              <strong style="color:var(--success);font-size:13.5px;">体积 ~101 cm³ · 整套 ~¥600</strong>
-            </div>
-            <h3 style="margin:0 0 6px;font-size:18px;color:var(--success);">瑞莎 <code class="inline">ROCK 5C</code>（或鲁班猫 4-V1）<br/>+ 转接线 + 成品摄像头模组</h3>
-            <div style="font-size:14px;font-weight:700;margin-bottom:10px;">
-              📏 主板尺寸：<code class="inline">86 × 56 × 21 mm</code>（约一张身份证大小，重 ~48g）
-            </div>
-            <p style="font-size:13.2px;color:var(--text-muted);margin:0 0 10px;">
-              <strong>🛠️ 具体构成与接法：</strong><br/>
-              • <strong>首选免画板组合（未知原相机线序直接买新模组）</strong>：<strong>瑞莎 <code class="inline">ROCK 5C</code> + 瑞莎官方 <code class="inline">AC020</code> 软排线（31P转22P，¥20） + 德创信 <code class="inline">DECXIN-3535V1</code>（标准 22Pin 成品 SC233HGS 模组）</strong>，全程<strong>一块 PCB 都不用画</strong>！顶部独立 4Pin 硬同步座串 <code class="inline">10kΩ+15kΩ</code> 电阻接 40Pin 即可。<br/>
-              • <strong>同尺寸焊死存储/录包平替</strong>：若需主板焊死 eMMC + 背面插 <code class="inline">mSATA SSD</code> 录百 GB 原始数据包，可选 <code class="inline">85×56×20 mm</code> 的<strong>野火 <code class="inline">鲁班猫 4-V1</code></strong> + 嘉立创免费打样一块 <code class="inline">20×18mm</code> 纯连线相机转接小板（若将来拿到视元相机线序，同样只需换这块指甲盖转接小板）。
-            </p>
-
-            <div class="pros-cons">
-              <div class="pc-box pro">
-                <strong>✅ 核心优势（Pros）：</strong>
-                <ul>
-                  <li><strong>100% 零画板、零制板等待周期（选 ROCK 5C + AC020）</strong>：不接飞控无需折腾 CAN，淘宝买齐三件套当天插上就能进系统抓图跑 <code class="inline">FAST-LIVO2</code>，研发风险为零。</li>
-                  <li><strong>原生立式千兆 RJ45 网口直插激光雷达</strong>：硬件级 RGMII PHY（<code class="inline">RTL8211F</code>），点云高吞吐零丢包、免外拖转接尾巴。</li>
-                  <li><strong>调试生态最舒服</strong>：<code class="inline">ROCK 5C</code> 自带板载 <strong>Wi-Fi 6 + 蓝牙 5.4</strong> + 4 个大口 USB-A + 标准 40Pin 排针，无线 SSH 看 RViz 极顺手。</li>
-                  <li><strong>性价比全场最高</strong>：16GB 主板 + 64GB eMMC + 官方排线全套仅约 <code class="inline">¥565~¥615</code>（加上成品相机与鱼眼总计不到 ¥900）。</li>
-                </ul>
-              </div>
-              <div class="pc-box con">
-                <strong>⚠️ 客观劣势（Cons）：</strong>
-                <ul>
-                  <li><strong>物理体积触及带立式 RJ45 成品板天花板</strong>：<code class="inline">86×56×21 mm</code>（双层 USB 与 RJ45 锁死 21mm 高度），装不进内径 &lt;55mm 或限厚 &lt;12mm 的狭小舱体，且一体板后期无法拔核心板缩体。</li>
-                  <li><strong>ROCK 5C 小细节短板</strong>：无板载固态硬盘槽、eMMC 为底部扣式模块（防微振贴海绵压紧即可）、原理图第 18 页显示 RTC 芯片默认空贴。</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 方案二 -->
-        <div class="plan-card p2">
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
-              <span class="badge">🅱️ 方案二 · 体积最小终极形态</span>
-              <strong style="color:var(--primary);font-size:13.5px;">体积 21.1 cm³ (省79%!) · ~¥580</strong>
-            </div>
-            <h3 style="margin:0 0 6px;font-size:18px;color:var(--primary);">超小核心板（<code class="inline">Radxa CM5</code> / <code class="inline">LM7</code>）<br/>+ 自己画 1:1 零外扩专用微底板</h3>
-            <div style="font-size:14px;font-weight:700;margin-bottom:10px;">
-              📏 整机尺寸：<code class="inline">46 × 51 × 9 mm</code> 或 <code class="inline">55 × 42 × 10 mm</code>（仅 ~28g！）
-            </div>
-            <p style="font-size:13.2px;color:var(--text-muted);margin:0 0 10px;">
-              <strong>🛠️ 具体构成与接法（免飞控极简电路！）：</strong><br/>
-              采购火柴盒级核心板——推荐自带千兆 PHY 的可插拔 <strong>瑞莎 <code class="inline">Radxa CM5 (55×40mm)</code></strong> 或 <strong><code class="inline">ArmSoM-LM7 (45×50mm)</code></strong>；因为不需要画飞控 CAN 收发器，嘉立创免费 6 层微底板背面电路极度干净，只需放 4 样东西：<strong>① 成品 22Pin 相机座 + <code class="inline">10k/15k</code> 硬同步分压电阻、② <code class="inline">1.8mm</code> 超薄千兆网变 + <code class="inline">GH1.25</code> 锁扣网口、③ 与激光雷达共用的 <code class="inline">12V/24V</code> 降压电路、④ 6Pin 刷机调试座</strong>！
-            </p>
-
-            <div class="pros-cons">
-              <div class="pc-box pro">
-                <strong>✅ 核心优势（Pros）：</strong>
-                <ul>
-                  <li><strong>真正断崖式的小型化极限</strong>：投影面积比方案一缩小 <strong>52%</strong>，砍掉 14mm 高 RJ45 后厚度仅 <strong>9~10mm</strong>，三维空间体积暴降 <strong>79%</strong>，裸重仅 ~28g！</li>
-                  <li><strong>系统集成度最高、省去飞控电路后画板极简</strong>：外部供电降压、相机接口、硬同步分压全融进一块火柴盒底板，全锁扣 <code class="inline">GH1.25</code> 座整洁抗振。</li>
-                  <li><strong>保留原生 RGMII 真千兆网</strong>：<code class="inline">Radxa CM5</code> 核心板已内置 <code class="inline">RTL8211FS</code> 千兆 PHY，底板只贴一颗 1.8mm 薄型网变即享满血原生千兆连激光雷达。</li>
-                  <li><strong>物料总成本反而极低</strong>：嘉立创 6 层小板免费打样，核心板 + 少量阻容接插件整套仅 <code class="inline">¥520~¥680</code>。</li>
-                </ul>
-              </div>
-              <div class="pc-box con">
-                <strong>⚠️ 客观劣势（Cons）：</strong>
-                <ul>
-                  <li><strong>需要 5~7 天 PCB 设计与打样贴片周期</strong>：不能像买成品板那样明天到手立刻插电（工程妙招：可同步买一块百元官方 IO 底板先调通全部驱动软件，等微底板回来拔下核心板直接搬家）。</li>
-                  <li><strong>需具备基础高速电路核对细心度</strong>：需控制 MIPI 5 对差分线 <code class="inline">100Ω</code> 阻抗等长，并严格区分核心板主供电电压（<code class="inline">Radxa CM5</code> 必须喂 <strong><code class="inline">4.0V</code></strong>，<code class="inline">LM7</code> 喂 <strong><code class="inline">5.0V</code></strong>）。</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 方案三 -->
-        <div class="plan-card p3">
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
-              <span class="badge badge-warn">🅲 方案三 · 免画主控底板的超薄现货</span>
-              <strong style="color:var(--warn);font-size:13.5px;">体积 26.9 cm³ (省73%) · ¥1.2k~1.8k</strong>
-            </div>
-            <h3 style="margin:0 0 6px;font-size:18px;color:var(--warn);"><code class="inline">Khadas Edge2</code> 超薄刀片成品单板<br/>+ 相机微转接片 + USB3转千兆网</h3>
-            <div style="font-size:14px;font-weight:700;margin-bottom:10px;">
-              📏 主板尺寸：<code class="inline">82.0 × 57.5 × 5.7 mm</code>（厚度仅 5.7mm，重 ~27g）
-            </div>
-            <p style="font-size:13.2px;color:var(--text-muted);margin:0 0 10px;">
-              <strong>🛠️ 具体构成与接法：</strong><br/>
-              采用市面上<strong>唯一</strong>出厂即砍掉立式 RJ45 与双层 USB 座的高密 HDI 超薄成品单板 <strong><code class="inline">Khadas Edge2</code></strong>；激光雷达通过板边原生 <code class="inline">USB 3.1 Gen1 (5Gbps)</code> 接口外接一块微型 <code class="inline">RTL8153B</code> 千兆网口模块连入；成品 <code class="inline">SC233HGS</code> 摄像头通过板载 <code class="inline">30Pin 0.5mm FPC</code>（原生 1.8V 4-Lane CSI）经定制转接排线或指甲盖转接片接入。
-            </p>
-
-            <div class="pros-cons">
-              <div class="pc-box pro">
-                <strong>✅ 核心优势（Pros）：</strong>
-                <ul>
-                  <li><strong>免画 6 层核心板高速底板，到手就是 5.7mm 极薄刀片</strong>：三维体积仅 <code class="inline">26.9 cm³</code>（比方案一压缩 73%），极其契合高度被死死限制在 <code class="inline">&lt;10mm</code> 的扁平夹层空间。</li>
-                  <li><strong>旗舰级板载用料</strong>：主板 BGA 焊死 <code class="inline">32/64GB eMMC</code> 抗强振、配 <code class="inline">6400MHz</code> 高频内存、顶级 <code class="inline">AP6275P (PCIe Wi-Fi 6E + BT5.3)</code>、自带 3 路满血 4-Lane CSI、RTC 电池座与 4Pin 温控风扇座。</li>
-                </ul>
-              </div>
-              <div class="pc-box con">
-                <strong>⚠️ 客观劣势（Cons）：</strong>
-                <ul>
-                  <li><strong>无原生有线千兆网口（最大工程妥协）</strong>：接千兆激光雷达必须外拖一个 <code class="inline">USB 3.1 转千兆模块</code>，算上模块体积与插头线束后，实际装机占地优势会被吃掉一截，且多一级协议转换。</li>
-                  <li><strong>接成品 22Pin 相机依然不能“零画板直插”</strong>：其相机口（<code class="inline">30P 0.5mm FPC</code>）与 GPIO 扩展口（<code class="inline">30P FPC</code>）均为 Khadas 自有线序，淘宝无现成转 22Pin 排线，仍需打一块小转接片引出相机与硬同步。</li>
-                  <li><strong>单板价格昂贵</strong>：8G+32G 版约 <code class="inline">¥1,199</code>，16G+64G Pro 版高达 <code class="inline">¥1,499~¥1,899</code>（够买三套方案一或方案二）。</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         第四部分：三种方案 1:1 物理尺寸比例图 + 20 项全资源终极对比总表
-         =================================================================== -->
-    <section class="card section-anchor" id="sec-matrix" style="border-top:4px solid var(--primary);">
-      <span class="badge" style="margin-bottom:6px;">第四部分 · 1:1 真实比例尺直观对比 + 20 项底层资源逐项横评</span>
-      <h2 style="margin:4px 0 14px;font-size:22px;">四、三大方案三维尺寸与接口资源终极对比总表</h2>
-
-      <!-- 1:1 比例俯视面积与侧面厚度可视化 SVG -->
-      <div style="padding:16px 18px;border-radius:12px;border:1px solid var(--border);background:var(--code-bg);margin-bottom:18px;">
-        <div style="font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:10px;">
-          📐 真实毫米等比例直观对比（左：俯视占地面积 <code class="inline">L × W</code>；右：侧面最大装机高度 <code class="inline">H</code> 与三维体积对比）：
-        </div>
-        <svg viewBox="0 0 1120 215" style="width:100%;height:auto;">
-          <!-- 方案一 俯视 86x56 (放大系数 2.4 -> 206.4 x 134.4) -->
-          <rect x="24" y="28" width="206" height="134" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2.2"/>
-          <text x="127" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#34d399">🅰️ 方案一：ROCK 5C / 鲁班猫</text>
-          <text x="127" y="98" text-anchor="middle" font-size="12.5" fill="#e5edf8">86 × 56 mm (4,816 mm²)</text>
-          <text x="127" y="118" text-anchor="middle" font-size="11" fill="#93a4c3">(鲁班猫为 85×56 mm)</text>
-          <text x="127" y="184" text-anchor="middle" font-size="12" fill="#34d399">基准占地 100% · 免画底板</text>
-
-          <!-- 方案二 俯视 46x51 (放大系数 2.4 -> 110.4 x 122.4) -->
-          <rect x="282" y="34" width="110" height="122" rx="8" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="337" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="#38bdf8">🅱️ 方案二</text>
-          <text x="337" y="97" text-anchor="middle" font-size="12" fill="#e5edf8">46 × 51 mm</text>
-          <text x="337" y="116" text-anchor="middle" font-size="11" fill="#93a4c3">(2,346 mm²)</text>
-          <text x="337" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#38bdf8">🔥 面积仅 48% (省一半多!)</text>
-
-          <!-- 方案三 俯视 82x57.5 (放大系数 2.4 -> 196.8 x 138) -->
-          <rect x="444" y="26" width="197" height="138" rx="8" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-width="2.2"/>
-          <text x="542" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">🅲 方案三：Khadas Edge2</text>
-          <text x="542" y="98" text-anchor="middle" font-size="12.5" fill="#e5edf8">82 × 57.5 mm (4,715 mm²)</text>
-          <text x="542" y="118" text-anchor="middle" font-size="11" fill="#93a4c3">(外挂 USB3 千兆模块另算)</text>
-          <text x="542" y="184" text-anchor="middle" font-size="12" fill="#fbbf24">长宽接近身份证 · 胜在极薄</text>
-
-          <!-- 分割线 -->
-          <line x1="675" y1="18" x2="675" y2="195" stroke="#263554" stroke-width="1.5" stroke-dasharray="5,5"/>
-
-          <!-- 右侧：侧面厚度与三维体积条对比 -->
-          <text x="895" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#e5edf8">侧面装机高度 (H) &amp; 三维空间体积 (L×W×H)</text>
-
-          <!-- 方案一 高度 21mm -->
-          <text x="700" y="68" font-size="12" fill="#34d399" font-weight="700">🅰️ 方案一 (高 21mm)</text>
-          <rect x="835" y="48" width="250" height="30" rx="5" fill="rgba(52,211,153,0.22)" stroke="#34d399"/>
-          <text x="960" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#e5edf8">101.1 cm³ (鲁班猫 95.2 cm³)</text>
-
-          <!-- 方案二 高度 9mm -->
-          <text x="700" y="118" font-size="12" fill="#38bdf8" font-weight="700">🅱️ 方案二 (高 9mm!)</text>
-          <rect x="835" y="103" width="53" height="16" rx="4" fill="rgba(56,189,248,0.4)" stroke="#38bdf8" stroke-width="2"/>
-          <text x="900" y="116" font-size="12.5" font-weight="700" fill="#38bdf8">21.1 cm³ (体积暴省 79% · 全场最小!)</text>
-
-          <!-- 方案三 高度 5.7mm -->
-          <text x="700" y="164" font-size="12" fill="#fbbf24" font-weight="700">🅲 方案三 (高 5.7mm!)</text>
-          <rect x="835" y="152" width="67" height="11" rx="3" fill="rgba(251,191,36,0.4)" stroke="#fbbf24" stroke-width="2"/>
-          <text x="914" y="162" font-size="12.5" font-weight="700" fill="#fbbf24">26.9 cm³ (裸板体积省 73%，未计USB网卡)</text>
-        </svg>
-      </div>
-
-      <!-- 分类过滤按钮 -->
-      <div class="filter-bar">
-        <button class="pill-btn active" onclick="filterMatrix('all', this)">显示全部 20 项对比维度</button>
-        <button class="pill-btn" onclick="filterMatrix('size', this)">📏 物理尺寸/体积/重量 (4项)</button>
-        <button class="pill-btn" onclick="filterMatrix('soc', this)">🧠 算力/内存/存储/ISP (5项)</button>
-        <button class="pill-btn" onclick="filterMatrix('camnet', this)">📷 摄像头接法/千兆网口/Wi-Fi (5项)</button>
-        <button class="pill-btn" onclick="filterMatrix('sync', this)">🔌 硬同步/调试扩展/供电/成本 (6项)</button>
-      </div>
-
-      <div class="table-wrap">
-        <table id="threePlanTable">
-          <thead>
-            <tr>
-              <th style="width:16%;">资源 / 尺寸对比项</th>
-              <th style="width:28%;border-top:3px solid var(--success);">🅰️ 方案一：成品开发板 + 转接线 + 成品模组<br/><span style="font-weight:400;font-size:12px;color:var(--text-muted);">代表：瑞莎 ROCK 5C (+AC020) / 野火 鲁班猫 4-V1</span></th>
-              <th style="width:28%;border-top:3px solid var(--primary);">🅱️ 方案二：核心板 + 自绘 1:1 零外扩微底板<br/><span style="font-weight:400;font-size:12px;color:var(--text-muted);">代表：瑞莎 Radxa CM5 (55×40) / ArmSoM-LM7 (45×50)</span></th>
-              <th style="width:28%;border-top:3px solid var(--warn);">🅲 方案三：超薄成品刀片单板 + 微转接<br/><span style="font-weight:400;font-size:12px;color:var(--text-muted);">代表：Khadas Edge2 (Pro 16G+64G / Basic 8G+32G)</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr data-cat="size" style="background:rgba(56,189,248,0.06);">
-              <td><strong>1. 📏 长 × 宽 × 高</strong></td>
-              <td><strong>ROCK 5C：<code class="inline">86.0 × 56.0 × 21.0 mm</code></strong><br/>鲁班猫 4-V1：<code class="inline">85.0 × 56.0 × 20.0 mm</code></td>
-              <td><strong style="color:var(--primary);font-size:15px;">LM7版：<code class="inline">46.0 × 51.0 × 9.0 mm</code></strong><br/>CM5版：<code class="inline">55.0 × 42.0 × 10.0 mm</code></td>
-              <td><strong style="color:var(--warn);font-size:15px;"><code class="inline">82.0 × 57.5 × 5.7 mm</code></strong><br/><span style="font-size:12px;color:var(--text-muted);">(外拖 USB3 转千兆模块体积另计)</span></td>
-            </tr>
-            <tr data-cat="size">
-              <td><strong>2. 📐 占地面积 &amp; 体积</strong></td>
-              <td>面积 <code class="inline">4,816 mm²</code> · 体积 <strong><code class="inline">101.1 cm³</code></strong> (1.00×)</td>
-              <td>面积 <strong style="color:var(--primary);"><code class="inline">2,346 mm²</code> (省52%)</strong> · 体积 <strong style="color:var(--primary);"><code class="inline">21.1 cm³</code> (省79%!)</strong></td>
-              <td>面积 <code class="inline">4,715 mm²</code> · 体积 <strong style="color:var(--warn);"><code class="inline">26.9 cm³</code> (省73%)</strong></td>
-            </tr>
-            <tr data-cat="size">
-              <td><strong>3. ⚖️ 主控裸板重量</strong></td>
-              <td>约 <strong>48g ~ 50g</strong></td>
-              <td>仅约 <strong style="color:var(--primary);">28g</strong>（含微底板）</td>
-              <td>裸板约 <strong>27g</strong>（加 USB 千兆模块约 42g）</td>
-            </tr>
-            <tr data-cat="size">
-              <td><strong>4. 🛠️ 硬件画板工作量</strong></td>
-              <td><strong style="color:var(--success);">ROCK 5C 买 22P 成品模组 = 0 画板！</strong><br/>（鲁班猫或复用异形相机仅画一块 2 层纯连线小片）</td>
-              <td>需画 <strong>1 块嘉立创 6 层微底板</strong>（约 5~7 天免费打样+贴片，一劳永逸）</td>
-              <td>免画主控底板，但<strong>接 22Pin 成品相机仍需画 1 块 2 层 <code class="inline">30P FPC</code> 转接片</strong></td>
-            </tr>
-
-            <tr data-cat="soc">
-              <td><strong>5. 🧠 SoC 处理器与 NPU</strong></td>
-              <td><code class="inline">RK3588S2 / RK3588S</code> (8nm)<br/>4×A76(2.4G) + 4×A55(1.8G) · <strong>6 TOPS NPU</strong></td>
-              <td><code class="inline">满血 RK3588</code> (LM7) / <code class="inline">RK3588S2</code> (CM5)<br/>4×A76(2.4G) + 4×A55(1.8G) · <strong>6 TOPS NPU</strong></td>
-              <td><code class="inline">RK3588S2</code> (8nm)<br/>4×A76(2.25/2.4G) + 4×A55(1.8G) · <strong>6 TOPS NPU</strong></td>
-            </tr>
-            <tr data-cat="soc">
-              <td><strong>6. 🎨 硬件 ISP30 与 RGA</strong></td>
-              <td>✅ 48MP <code class="inline">ISP30</code> + 双核 RGA（直接用预置 JSON）</td>
-              <td>✅ 48MP <code class="inline">ISP30</code> + 双核 RGA（直接用预置 JSON）</td>
-              <td>✅ 48MP <code class="inline">ISP30</code> + 双核 RGA（直接用预置 JSON）</td>
-            </tr>
-            <tr data-cat="soc">
-              <td><strong>7. 💾 运行内存 (RAM)</strong></td>
-              <td>64-bit LPDDR4X：可选 4 / <strong>8 / 16 / 32GB</strong></td>
-              <td>64-bit LPDDR4X/5：可选 <strong>8 / 16 / 32GB</strong></td>
-              <td>64-bit 6400MHz LPDDR4X：<strong>8GB</strong> (Basic) / <strong>16GB</strong> (Pro)</td>
-            </tr>
-            <tr data-cat="soc">
-              <td><strong>8. 💽 系统存储 (eMMC)</strong></td>
-              <td>• ROCK 5C：板底<strong>扣式 eMMC 座</strong>（另购扣紧）<br/>• 鲁班猫 4-V1：<strong>主板 BGA 焊死 64/128GB eMMC</strong></td>
-              <td>✅ <strong>核心板 BGA 焊死 64 / 128GB eMMC</strong><br/>（抗强振零脱落，底板免画 TF 槽）</td>
-              <td>✅ <strong>主板 BGA 焊死 32 / 64GB eMMC</strong><br/>+ 板载 SPI Flash（支持 OOWOW 在线装系统）</td>
-            </tr>
-            <tr data-cat="soc">
-              <td><strong>9. 🚀 固态硬盘高速录包</strong></td>
-              <td>• ROCK 5C：❌ 无直接固态槽（靠 eMMC 或 USB3 盘）<br/>• 鲁班猫 4-V1：✅ <strong>背面 Mini-PCIe 插 <code class="inline">mSATA SSD</code>!</strong></td>
-              <td>• LM7：✅ 含 <strong style="color:var(--primary);">PCIe 3.0 x4</strong>，背面可选画 2230 NVMe<br/>• CM5：含 2×PCIe 2.1 x1，可按需引出</td>
-              <td>❌ 无 NVMe 插槽（唯二 PCIe 通道已分配给板载 Wi-Fi 6E，外录靠 USB 3.1）</td>
-            </tr>
-
-            <tr data-cat="camnet">
-              <td><strong>10. 📷 主板原生 CSI 资源</strong></td>
-              <td>• ROCK 5C：1×4-Lane (<code class="inline">31Pin 0.3mm</code> FPC, 原生 1.8V)<br/>• 鲁班猫：3×松下 30P 锁扣 BTB (<code class="inline">CAM0</code> 为 4-Lane)</td>
-              <td>• LM7：<strong>高达 6 路 CSI</strong>（2×4L DCPHY + 4×DPHY）<br/>• CM5：<strong>2×4-Lane + 2×2-Lane CSI</strong></td>
-              <td><strong>3 路独立 4-Lane MIPI CSI</strong><br/>（3 × <code class="inline">30Pin 0.5mm</code> FPC 座，原生 1.8V IO）</td>
-            </tr>
-            <tr data-cat="camnet" style="background:rgba(52,211,153,0.07);">
-              <td><strong>11. 🔗 未知原相机线序时<br/>（买成品模组怎么接）</strong></td>
-              <td><strong style="color:var(--success);">⭐ 买德创信 22Pin 模组 + 瑞莎官方 <code class="inline">AC020</code> 排线(¥20) 直插 ROCK 5C！全网唯一 0 画板！</strong></td>
-              <td>底板背面直接画一颗标准 <code class="inline">22Pin 0.5mm</code> 翻盖母座，成品相机一根标准排线直插底板</td>
-              <td>打样一块指甲盖 <code class="inline">30Pin Khadas FPC → 22Pin</code> 2层纯连线小转接板对接成品相机</td>
-            </tr>
-            <tr data-cat="camnet">
-              <td><strong>12. 🔄 若将来获知现有<br/>视元相机线序怎么接</strong></td>
-              <td>打样一块 <code class="inline">31P FPC / 30P BTB → 视元同轴母座</code> 小转接片即可接入（需驱动设 2-Lane）</td>
-              <td><strong style="color:var(--primary);">⭐ 最优雅！直接在自绘微底板上焊视元同款同轴母座，省掉任何中间转接片！</strong></td>
-              <td>打样一块 <code class="inline">30Pin Khadas FPC → 视元同轴母座</code> 小转接片接入</td>
-            </tr>
-            <tr data-cat="camnet">
-              <td><strong>13. 🌐 千兆网口 (接雷达)</strong></td>
-              <td>✅ <strong>原生立式千兆 RJ45</strong>（<code class="inline">RTL8211F</code> 直插雷达网线）</td>
-              <td>✅ <strong>原生 RGMII 真千兆</strong>（<code class="inline">1.8mm</code> 超薄网变 + <code class="inline">GH1.25</code> 锁扣航插；CM5 核心板自带 PHY！）</td>
-              <td>⚠️ <strong>无板载有线网口</strong>，必须用 <code class="inline">USB 3.1</code> 口外挂微型 <code class="inline">RTL8153B</code> 千兆网卡模块</td>
-            </tr>
-            <tr data-cat="camnet">
-              <td><strong>14. 📡 无线 Wi-Fi / 蓝牙</strong></td>
-              <td>• ROCK 5C：✅ <strong>板载 Wi-Fi 6 + BT 5.4</strong><br/>• 鲁班猫 4-V1：需插 Mini-PCIe 或 USB 无线网卡</td>
-              <td>底板可按需贴片 <code class="inline">AP6275S</code> Wi-Fi 6，或平时调试插微型免驱 USB 网卡（作业时可拔掉减重）</td>
-              <td>✅ <strong>板载旗舰 <code class="inline">AP6275P</code> (PCIe Wi-Fi 6E 2×2 + BT 5.3)</strong></td>
-            </tr>
-
-            <tr data-cat="sync">
-              <td><strong>15. ⚡ 硬同步 TRG / STRB</strong></td>
-              <td>40Pin 排针引出硬件 PWM + 中断 GPIO（线束上串 <code class="inline">10kΩ+15kΩ</code> 电阻分压至 1.8V 进相机 4Pin 座）</td>
-              <td><strong style="color:var(--primary);">微底板上直接贴好 0402 分压电阻与防静电管</strong>，引出 <code class="inline">4Pin 1.25mm</code> 座直连相机顶部同步口</td>
-              <td>从板载 <code class="inline">30Pin FPC IO 座</code> 引出硬件 PWM 与中断 GPIO（合并做在相机微转接片上）</td>
-            </tr>
-            <tr data-cat="sync">
-              <td><strong>16. 🖥️ 调试串口与扩展 IO<br/>（无需飞控 CAN）</strong></td>
-              <td>40Pin 引出多路 UART / I2C / SPI / GPIO（鲁班猫另带独立 3Pin Debug 串口座）</td>
-              <td>仅需引出 1 路 Debug UART + 少量备用 UART/I2C（<strong>免贴 CAN 芯片，底板面积极省！</strong>）</td>
-              <td><code class="inline">30Pin FPC IO</code> 引出 2×UART + 2×I2C + SPI + PWM + 7Pin 触点（完全够用）</td>
-            </tr>
-            <tr data-cat="sync">
-              <td><strong>17. 🔌 USB 接口明细</strong></td>
-              <td>• ROCK 5C：<strong>2×USB3.0 + 2×USB2.0</strong> + Type-C(供电)<br/>• 鲁班猫：1×USB3 + 2×USB2 + 全功能 Type-C OTG</td>
-              <td>核心板含 <strong>2×USB3.0 + 3×USB2.0 + Type-C OTG</strong>（底板按需引出 GH1.25 航插，零多余大口）</td>
-              <td><strong>1×USB 3.1 Gen1</strong>（会被千兆雷达网卡占掉）+ <strong>1×USB 2.0</strong> + 2×Type-C（PD供电 + DP数据）</td>
-            </tr>
-            <tr data-cat="sync">
-              <td><strong>18. 🔋 供电方式与功耗</strong></td>
-              <td>Type-C 或 40Pin <strong>5V@3A~4A</strong>（若与 12V/24V 雷达共电源需外配小型 5V 降压模块）· 功耗 ~6W</td>
-              <td><strong style="color:var(--primary);">底板集成宽压 DC-DC，支持与激光雷达共用 12V~24V 电源直入！</strong> · 功耗 ~5.5W</td>
-              <td>Type-C PD <strong>5V~20V 宽压输入</strong> · 功耗 ~6W</td>
-            </tr>
-            <tr data-cat="sync">
-              <td><strong>19. 💰 主控端全套预算<br/>（以 16GB+64GB 计）</strong></td>
-              <td><strong style="color:var(--success);">ROCK 5C 套：¥565 ~ ¥615</strong>（含扣式eMMC+AC020）<br/>鲁班猫 4-V1：¥639 ~ ¥729（自带焊死eMMC）</td>
-              <td><strong style="color:var(--primary);">¥520 ~ ¥680</strong><br/>（核心板 ¥430~560 + 嘉立创6层打样 ¥0 + 阻容接插件）</td>
-              <td><strong>¥1,499 ~ ¥1,899</strong>（8G+32G 基础版 ¥1,199，另加 ¥45 USB3 千兆模块）</td>
-            </tr>
-            <tr data-cat="sync" style="background:rgba(251,191,36,0.08);">
-              <td><strong>20. 🎯 最终适用场景拍板</strong></td>
-              <td><strong>前期快速验证 / 安装仓放得下身份证大小 / 不想画任何 PCB</strong> ➔ 闭眼选 <strong>ROCK 5C + AC020 + 德创信 22P 相机</strong>！</td>
-              <td><strong>定型装机追求极致轻小（火柴盒级 ~5×5×1cm）/ 紧凑一体探头或手持终端</strong> ➔ 直接上 <strong>CM5/LM7 自绘微底板</strong>！</td>
-              <td><strong>坚决不画 6 层主控底板、预算充足（¥1500+）且安装位是厚度 &lt;10mm 的超扁夹层</strong> ➔ 选 <strong>Khadas Edge2</strong>！</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         第五部分：淘宝链接、产品实拍图与工程资料归档槽位（模块化待补充面板）
+         第五部分：淘宝链接、实测价格汇总表、产品截图与工程资料总柜
          =================================================================== -->
     <section class="card section-anchor" id="sec-assets" style="border-top:4px solid var(--warn);">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
         <div>
-          <span class="badge badge-warn" style="margin-bottom:6px;">第五部分 · 模块化采购与资料档案柜（已预留结构化槽位，随时把您的淘宝链接/产品图/卖家资料填进来）</span>
-          <h2 style="margin:4px 0 0;font-size:22px;">五、三大方案配套淘宝链接、产品图片与官方资料汇总区</h2>
+          <span class="badge badge-warn" style="margin-bottom:6px;">第五部分 · 淘宝实测价格汇总账单 + 商品截图与原厂原理图/DTS/JSON 档案柜</span>
+          <h2 style="margin:4px 0 0;font-size:22px;">五、三大方案淘宝实测总预算汇总表 &amp; 采购链接/图片/资料库</h2>
         </div>
-        <span style="font-size:12.5px;color:var(--text-muted);">直接把您的淘宝链接、截图或资料发给我，我立即为您精确嵌入对应卡片槽位</span>
+      </div>
+
+      <!-- 淘宝实测全套BOM价格汇总表 -->
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead>
+            <tr>
+              <th>方案路线</th>
+              <th>主控 / 核心板淘宝店铺与规格</th>
+              <th>淘宝实测主控价</th>
+              <th>转接 / 底板配件费</th>
+              <th>成品相机模组 (德创信 3535V1)</th>
+              <th>整套配齐落地总预算</th>
+              <th>预算与性价比结论</th>
+            </tr>
+          </thead>
+          <tbody style="font-size:13.2px;">
+            <tr style="background:rgba(52,211,153,0.08);">
+              <td><strong>🅰️ 方案一 (ROCK 5C)</strong></td>
+              <td>【芯板坊】瑞莎 ROCK 5C (RK3588S2 单板+电源套餐)</td>
+              <td><strong style="color:#fbbf24;font-size:15px;">¥ 949</strong></td>
+              <td>官方 AC020 排线 ~¥20<br/><span style="font-size:11.5px;color:var(--text-muted);">(可选扣式eMMC ~¥95)</span></td>
+              <td>¥ 262 ~ ¥ 302<br/><span style="font-size:11.5px;color:var(--text-muted);">(含M12广角/鱼眼镜头)</span></td>
+              <td><strong style="color:var(--success);font-size:15.5px;">¥ 1,231 ~ ¥ 1,366</strong></td>
+              <td>🏆 <strong>全场最低预算 + 0 画板最快出图！</strong></td>
+            </tr>
+            <tr style="background:rgba(56,189,248,0.08);">
+              <td><strong>🅱️ 方案二 (Radxa CM5)</strong></td>
+              <td>【瑞莎企业店】Radxa CM5 核心板 (4G+32G起，可选8G/16G)</td>
+              <td><strong style="color:#fbbf24;font-size:15px;">¥ 1,034 起</strong></td>
+              <td>嘉立创 6 层打样 <strong>¥0</strong> +<br/>BTB座/薄网变/降压件 ~¥85</td>
+              <td>¥ 262 ~ ¥ 302<br/><span style="font-size:11.5px;color:var(--text-muted);">(22P直插自绘微底板)</span></td>
+              <td><strong style="color:var(--primary);font-size:15.5px;">¥ 1,381 起</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(8G/16G按核心板差价顺延)</span></td>
+              <td>🔥 <strong>仅比方案一贵百余元，体积暴降 79%！</strong></td>
+            </tr>
+            <tr>
+              <td><strong>🅲 方案三 (Khadas Edge2)</strong></td>
+              <td>【Khadas品牌店】Edge2 裸板 (Basic 8+32G；原价¥2629)</td>
+              <td><strong style="color:var(--danger);font-size:15px;">¥ 2,445</strong></td>
+              <td>USB3.1转千兆模块 ~¥45 +<br/>30P相机微转接片 ~¥15</td>
+              <td>¥ 262 ~ ¥ 302<br/><span style="font-size:11.5px;color:var(--text-muted);">(经30P转接片接入)</span></td>
+              <td><strong style="color:var(--danger);font-size:15.5px;">¥ 2,767 起</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(Pro 16+64G 突破 ¥3,200+)</span></td>
+              <td>⚠️ <strong>总价为前两套方案的 2.1~2.3 倍</strong></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="asset-grid" id="assetCardsGrid"></div>
@@ -1059,7 +1128,21 @@
     }
 
     /* =====================================================================
-     * 2. 第二部分交互：7 站 MIPI 硬件全链路点击详解
+     * 2. 20 项对比总表按维度过滤
+     * ===================================================================== */
+    function filterMatrix(cat, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll(".pill-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+      }
+      document.querySelectorAll("#threePlanTable tbody tr").forEach(function (tr) {
+        var c = tr.getAttribute("data-cat");
+        tr.style.display = (cat === "all" || c === cat) ? "" : "none";
+      });
+    }
+
+    /* =====================================================================
+     * 3. 第四部分交互：7 站 MIPI 硬件全链路点击详解
      * ===================================================================== */
     var PIPE_STEPS = [
       {
@@ -1068,7 +1151,7 @@
       },
       {
         title: "第 ② 站：物理连接器与排线/同轴线束（⚠️ 这就是各家不通用的根源！）",
-        desc: "传感器硅片不能单靠 MIPI 差分线工作！这一截排线里同时混载了【3.3V/三路电源】+【1.8V I2C/MCLK/RST】+【MIPI 高速线】+【TRG/STRB 硬同步】。视元 EGO 把两颗相机和副板合成一束同轴线压在定制 BTB 上且未公开线序，所以无法直插标准开发板；而德创信 DECXIN-3535V1 采用公开的树莓派5标准 22Pin 0.5mm 定义，接瑞莎 AC020 排线即可免画板直通！"
+        desc: "传感器硅片不能单靠 MIPI 差分线工作！这一截排线里同时混载了【3.3V/三路电源】+【1.8V I2C/MCLK/RST】+【MIPI 高速线】+【TRG/STRB 硬同步】。如上方万用表实测：哪怕同为 20Pin I-PEX 插头，合众恒跃 Pin18 是 +3.3V 电源，而视元 Pin18 却是 GND 地线！只有采用公开的树莓派5标准 22Pin 模组（德创信 DECXIN-3535V1）接瑞莎 AC020 排线才能免画板直通。"
       },
       {
         title: "第 ③ 站：1.8V I2C 慢速寄存器控制面（传感器唤醒对讲机）",
@@ -1100,14 +1183,14 @@
     showPipeStep(1);
 
     /* =====================================================================
-     * 3. 第二部分交互：4 捆核心信号线高亮切换
+     * 4. 第四部分交互：4 捆核心信号线高亮切换
      * ===================================================================== */
     var BUNDLE_TEXT = {
       all: "💡 <strong>真相一目了然：</strong> MIPI 国际联盟<strong>只规定了第 ③ 捆蓝色高速线的电波格式</strong>，而第 ① 捆供电是 3.3V 还是三路电、第 ② 捆有没有板载晶振、第 ④ 捆有没有引出硬同步、以及这四捆线在插座上怎么排布，<strong>100% 由各家模组厂自己定义！</strong>",
-      pwr: "🔴 <strong>第 ① 捆（电源轨与屏蔽地）：</strong> 传感器芯片内部其实需要 <code>AVDD 2.8V</code>（模拟）、<code>DOVDD 1.8V</code>（IO）、<code>DVDD 1.2V</code>（核）三组电压。德创信方板自带 LDO 所以外部只喂一路 <code>3.3V</code> 即可；而很多超细同轴圆头为了缩小体积不放 LDO，必须由主板喂三路电压——线序不明盲插一旦把 3.3V 灌进 1.2V 核电压脚，当场击穿！",
-      ctrl: "🟡 <strong>第 ② 捆（1.8V 慢速控制线）：</strong> 包括 <code>I2C (SDA/SCL)</code>、<code>RST/XSHUTDN (硬件复位)</code> 与 <code>MCLK (24MHz 外部主时钟)</code>。注意两点：① 电平必须在 <strong>1.8V</strong> 域（不能接 3.3V 强上拉）；② 德创信方板自带 24MHz 晶振，而无晶振同轴模组必须由 RK3588S 输出 24MHz 时钟才会呼吸。",
-      mipi: "🔵 <strong>第 ③ 捆（MIPI D-PHY 高速差分对）：</strong> 包含 1 对时钟线（<code>MCP/MCN</code>）+ 2 对或 4 对数据线（<code>MD0P/N ~ MD3P/N</code>），每对高速线两侧必须包夹 <code>GND</code> 屏蔽地并保持 <code>100Ω</code> 差分阻抗。<strong>它只能从相机往 RK3588S 单向传像素，不能反向传任何指令！</strong>",
-      sync: "🟢 <strong>第 ④ 捆（微秒级硬同步灵魂线）：</strong> <code>TRG / FSYNC</code> 接收雷达同步触发脉冲，<code>STRB</code> 输出真实曝光高电平窗口。很多消费级排线根本不引出这两根线；德创信模组专门在板顶做了独立 <code>4Pin 1.25mm</code> 同步座（切记：3.3V 触发源必须串 <code>10kΩ+15kΩ</code> 分压到 ≤1.98V 再进 TRG！）。"
+      pwr: "🔴 <strong>第 ① 捆（电源轨与屏蔽地）：</strong> 传感器芯片内部需要 <code>AVDD 2.8V</code>、<code>DOVDD 1.8V</code>、<code>DVDD 1.2V</code> 三组电压。德创信方板自带 LDO 所以外部只喂一路 <code>3.3V</code>；而同轴小圆头引脚排布各异（如实测视元 Pin18 为 GND，合众 Pin18 却为 +3.3V），线序不明盲插必短路！",
+      ctrl: "🟡 <strong>第 ② 捆（1.8V 慢速控制线）：</strong> 包括 <code>I2C (SDA/SCL)</code>、<code>RST/XSHUTDN (硬件复位)</code> 与 <code>MCLK (24MHz 外部主时钟)</code>。电平必须在 <strong>1.8V</strong> 域（不能接 3.3V 强上拉）；德创信方板自带 24MHz 晶振，插上即振。",
+      mipi: "🔵 <strong>第 ③ 捆（MIPI D-PHY 高速差分对）：</strong> 包含 1 对时钟线（<code>MCP/MCN</code>）+ 2 对或 4 对数据线（<code>MD0P/N ~ MD3P/N</code>），每对高速线两侧必须包夹 <code>GND</code> 屏蔽地（如我们万用表测出的 Pin 3、6、9 互通包夹结构）并保持 <code>100Ω</code> 差分阻抗。",
+      sync: "🟢 <strong>第 ④ 捆（微秒级硬同步灵魂线）：</strong> <code>TRG / FSYNC</code> 接收雷达同步触发脉冲，<code>STRB</code> 输出真实曝光高电平窗口。德创信模组专门在板顶做了独立 <code>4Pin 1.25mm</code> 同步座（切记：3.3V 触发源必须串 <code>10kΩ+15kΩ</code> 分压到 ≤1.98V 再进 TRG！）。"
     };
 
     function hlBundle(key, btn) {
@@ -1124,73 +1207,74 @@
     }
 
     /* =====================================================================
-     * 4. 第四部分交互：20 项对比总表按维度过滤
-     * ===================================================================== */
-    function filterMatrix(cat, btn) {
-      if (btn) {
-        btn.parentElement.querySelectorAll(".pill-btn").forEach(function (b) { b.classList.remove("active"); });
-        btn.classList.add("active");
-      }
-      document.querySelectorAll("#threePlanTable tbody tr").forEach(function (tr) {
-        var c = tr.getAttribute("data-cat");
-        tr.style.display = (cat === "all" || c === cat) ? "" : "none";
-      });
-    }
-
-    /* =====================================================================
-     * 5. 第五部分数据：结构化淘宝链接 / 产品图片 / 资料槽位（后续直接在此补充！）
+     * 5. 第五部分数据：已填入全部淘宝链接、价格截图与本地官方资料！
      * ===================================================================== */
     window.SUMMARY_ASSETS = [
       {
-        badge: "🅰️ 方案一主控与官方转接线",
-        title: "瑞莎 Radxa ROCK 5C + 64G eMMC + 官方 AC020 排线（含备选：野火鲁班猫 4-V1）",
-        spec: "86×56×21mm · RK3588S2 · 原生千兆RJ45 · Wi-Fi 6 · 配 AC020 直插 22Pin 成品相机零画板",
-        imgUrl: "",
-        imgPlaceholder: "📸 待补充：ROCK 5C 主板 + AC020 排线产品实拍图 / 淘宝截图",
+        badge: "🅰️ 方案一主控 · 淘宝实测 ¥949",
+        title: "瑞莎 Radxa ROCK 5C 开发板 (RK3588S2 · 单板+电源套餐)",
+        shop: "淘宝店铺：芯板坊（另有带 128G eMMC + 散热风扇套餐可选）",
+        price: "¥ 949（优惠前 ¥959）",
+        spec: "86×56×21mm · 原生千兆RJ45 · 板载 Wi-Fi 6 + BT5 · ⚠️拍单请选 RK3588S2 满血版 + 另配官方 AC020 排线(~¥20)",
+        imgUrl: "docs/images/taobao_rock5c_949.jpg",
+        tbUrl: "https://item.taobao.com/item.htm?abbucket=10&id=787667844529&mi_id=0000HUDds-0hhrhneoXLOsT1NyS4INzNuR-PNdtGfjSuCEM&ns=1&priceTId=214781f817961942970972454e225c&skuId=6080590274149&spm=a21n57.1.item.1&utparam=%7B%22aplus_abtest%22%3A%22ebbabd13c7d6e5ec6f1408031af19ec7%22%7D&xxc=taobaoSearch",
+        tbBtn: "🛒 打开 ROCK 5C 淘宝商品页 ↗",
+        extraTbUrl: "https://s.taobao.com/search?q=Radxa+AC020",
+        extraTbBtn: "🔌 搜官方 AC020 排线 ↗",
         docs: [
-          { label: "📄 已归档：ROCK 5C V1.1 完整原理图 PDF", url: "docs/datasheets/Radxa_ROCK_5C_Schematic_V1.1.pdf" },
-          { label: "📄 已归档：ROCK 5C 专用 SC233HGS 设备树 DTS", url: "rk_official_ref/radxa_rock5c_sc233hgs_overlay.dts" },
-          { label: "📄 已归档：野火鲁班猫 4-V1 硬件规格书 PDF", url: "docs/datasheets/EmbedFire_LubanCat4_Hardware_Spec_V1.2.1.pdf" }
-        ],
-        slotNote: "🛒 待您补充：最终选定的【ROCK 5C 店铺链接】、【AC020 排线链接】（或鲁班猫 4-V1 链接）与对应商品主图"
+          { label: "📄 ROCK 5C V1.1 官方原理图 PDF", url: "docs/datasheets/Radxa_ROCK_5C_Schematic_V1.1.pdf" },
+          { label: "📄 ROCK 5C 专用 SC233HGS 设备树 DTS", url: "rk_official_ref/radxa_rock5c_sc233hgs_overlay.dts" },
+          { label: "📄 备选鲁班猫 4-V1 硬件规格书 PDF", url: "docs/datasheets/EmbedFire_LubanCat4_Hardware_Spec_V1.2.1.pdf" }
+        ]
       },
       {
-        badge: "🅱️ 方案二超小核心板与微底板",
-        title: "瑞莎 Radxa CM5 (55×40mm) 或 ArmSoM-LM7 (45×50mm) + 1:1 自绘微底板",
-        spec: "装机 46×51×9mm / 55×42×10mm (21.1 cm³ · 省79%体积) · 板载千兆PHY · 背面直焊相机座与降压",
-        imgUrl: "",
-        imgPlaceholder: "📸 待补充：Radxa CM5 / ArmSoM-LM7 核心板实拍图 & 微底板 3D 渲染图",
+        badge: "🅱️ 方案二核心板 · 淘宝实测 ¥1,034 起",
+        title: "瑞莎 Radxa CM5 核心板计算模块 (RK3588S2 · 55×40mm)",
+        shop: "淘宝店铺：radxa | 瑞莎企业店（可选 4G+32G / 8G+64G / 16G+128G）",
+        price: "¥ 1,034 起（4GB+32GB 规格）",
+        spec: "自带 BGA 焊死 eMMC + 板载 RTL8211FS 千兆 PHY · 配嘉立创免费 6 层 1:1 微底板实现 55×42×10mm 体积极限",
+        imgUrl: "docs/images/taobao_radxa_cm5_1034.jpg",
+        tbUrl: "https://item.taobao.com/item.htm?abbucket=10&id=1082250962821&mi_id=0000iGytM8vCo3NV-XtfcO0jnThDtYZhWCxf2Jr85XX9e4E&ns=1&priceTId=214781f817961942622058789e225c&skuId=6300768106263&spm=a21n57.1.item.2&utparam=%7B%22aplus_abtest%22%3A%220c3969ad87eaa78cbed1baf5209cdf2f%22%7D&xxc=taobaoSearch",
+        tbBtn: "🛒 打开 Radxa CM5 瑞莎企业店 ↗",
+        extraTbUrl: "",
+        extraTbBtn: "",
         docs: [
-          { label: "📄 已归档：Radxa CM5 V2.21 核心板原理图 PDF", url: "docs/datasheets/Radxa_CM5_V2.21_Schematic.pdf" },
-          { label: "📄 已归档：Radxa CM5 IO 官方底板原理图(抄4.0V电源与CSI)", url: "docs/datasheets/Radxa_CM5_IO_V2.2_Schematic.pdf" },
-          { label: "📄 已归档：通用核心板 SC233HGS 设备树模板 DTS", url: "rk_official_ref/rk3588s_som_sc233hgs_overlay.dts" }
-        ],
-        slotNote: "🛒 待您补充：最终锁定的【核心板淘宝链接】、【立创商城接插件清单（DF40C / SG24001G）】及封装资料"
+          { label: "📄 Radxa CM5 V2.21 核心板原理图 PDF", url: "docs/datasheets/Radxa_CM5_V2.21_Schematic.pdf" },
+          { label: "📄 Radxa CM5 IO 官方底板原理图(抄4.0V电源与CSI)", url: "docs/datasheets/Radxa_CM5_IO_V2.2_Schematic.pdf" },
+          { label: "📄 通用核心板 SC233HGS 设备树模板 DTS", url: "rk_official_ref/rk3588s_som_sc233hgs_overlay.dts" }
+        ]
       },
       {
-        badge: "🅲 方案三超薄成品刀片单板",
-        title: "Khadas Edge2 (Pro 16G+64G / Basic 8G+32G) + 微型 USB3.0 转千兆模块",
-        spec: "82.0×57.5×5.7mm (26.9 cm³ · 省73%体积) · 焊死eMMC · 3×4L 30P FPC · Wi-Fi 6E",
-        imgUrl: "",
-        imgPlaceholder: "📸 待补充：Khadas Edge2 正反面超薄实拍图 & USB3 千兆模块图",
+        badge: "🅲 方案三超薄板 · 淘宝实测 ¥2,445",
+        title: "Khadas Edge2 开源卡片电脑 (RK3588S2 · 5.7mm 超薄刀片板)",
+        shop: "淘宝店铺：Khadas品牌店（Basic 8+32GB / Pro 16+64GB）",
+        price: "¥ 2,445（平台加补后 · 优惠前 ¥2,629）",
+        spec: "82.0×57.5×5.7mm · 焊死eMMC · AP6275P Wi-Fi 6E · 3×4-Lane 30P FPC · 需另配 USB3.1 转千兆网卡连雷达",
+        imgUrl: "docs/images/taobao_khadas_edge2_2445.jpg",
+        tbUrl: "https://item.taobao.com/item.htm?abbucket=10&id=865173990343&mi_id=00000WwsC-wZjV_LUAeUursqWcjY89Xr7rTQuKXAKUtAeTQ&ns=1&skuId=5856927614517&spm=a21n57.1.hoverItem.1&utparam=%7B%22aplus_abtest%22%3A%22cb3ab98028f5dd4d297fb88d090080cb%22%7D&xxc=taobaoSearch",
+        tbBtn: "🛒 打开 Khadas Edge2 品牌店 ↗",
+        extraTbUrl: "",
+        extraTbBtn: "",
         docs: [
-          { label: "📘 官方在线库：Khadas Edge2 原理图与 2D DXF 尺寸图", url: "https://docs.khadas.com/products/sbc/edge2/hardware/start" }
-        ],
-        slotNote: "🛒 待您补充：【Khadas Edge2 淘宝店铺链接】、【微型 RTL8153B USB3 转千兆模块链接】与卖家资料"
+          { label: "📘 Khadas Edge2 官方原理图与 2D DXF 尺寸库", url: "https://docs.khadas.com/products/sbc/edge2/hardware/start" }
+        ]
       },
       {
-        badge: "📷 成品全局快门摄像头模组",
-        title: "德创信 DECXIN-3535V1 (SC233HGS 22Pin-4L + 顶部 4Pin 硬同步座)",
-        spec: "25×24mm · 底部树莓派5标准 22Pin 4-Lane (直插 AC020!) · 顶部独立 4Pin (TRG/VSYNC/STRB/GND)",
+        badge: "📷 三方案通用成品相机 · ¥262 ~ ¥302",
+        title: "德创信 DECXIN-3535V1 (思特威 SC233HGS 22Pin-4L + 4Pin 硬同步座)",
+        shop: "淘宝店铺：深圳市德创信影像科技企业店（可选 M12-166° / 200° 鱼眼）",
+        price: "¥ 262 ~ ¥ 302",
+        spec: "25×24mm · 底部公开树莓派5标准 22Pin 4-Lane (直插瑞莎 AC020!) · 顶部独立 4Pin (TRG/VSYNC/STRB/GND)",
         imgUrl: "docs/images/decxin_3535v1_sc233hgs_cad.jpg",
-        imgPlaceholder: "",
+        tbUrl: "https://item.taobao.com/item.htm?id=1068630474712",
+        tbBtn: "🛒 打开德创信 SC233HGS 淘宝页 ↗",
+        extraTbUrl: "docs/images/decxin_sc233hgs_22p_pinout.jpg",
+        extraTbBtn: "📐 查看 22Pin 线序原图 ↗",
         docs: [
-          { label: "📄 已归档：SmartSens SC233HGS 英文手册 V1.4", url: "docs/datasheets/SmartSens_SC233HGS_Datasheet_V1.4.pdf" },
-          { label: "📄 已归档：SC233HGS 中文数据手册 V0.2", url: "docs/datasheets/SmartSens_SC233HGS_Datasheet_V0.2_CN.pdf" },
-          { label: "📐 已归档：德创信 22Pin 完整线序原图", url: "docs/images/decxin_sc233hgs_22p_pinout.jpg" },
-          { label: "⚡ 已归档：RK3588 ISP30 现成调优 JSON", url: "rk_official_ref/sc233hgs_default_default.json" }
-        ],
-        slotNote: "🛒 待您补充/确认：【成品模组淘宝下单链接】、【M12 鱼眼镜头实拍图】及卖家发来的补充图纸"
+          { label: "📄 SmartSens SC233HGS 英文手册 V1.4", url: "docs/datasheets/SmartSens_SC233HGS_Datasheet_V1.4.pdf" },
+          { label: "📄 SC233HGS 中文数据手册 V0.2", url: "docs/datasheets/SmartSens_SC233HGS_Datasheet_V0.2_CN.pdf" },
+          { label: "⚡ RK3588 ISP30 现成调优 JSON", url: "rk_official_ref/sc233hgs_default_default.json" }
+        ]
       }
     ];
 
@@ -1198,25 +1282,35 @@
       var grid = document.getElementById("assetCardsGrid");
       var html = "";
       window.SUMMARY_ASSETS.forEach(function (a) {
-        var thumbHtml = a.imgUrl
-          ? '<div class="asset-thumb has-img"><a href="' + a.imgUrl + '" target="_blank"><img src="' + a.imgUrl + '" alt="' + a.title + '"/></a><span style="font-size:11.5px;color:var(--primary);margin-top:4px;">🔍 点击放大已存图纸</span></div>'
-          : '<div class="asset-thumb"><div style="font-size:26px;margin-bottom:6px;">🖼️</div><div style="font-size:12px;color:var(--text-muted);line-height:1.45;">' + a.imgPlaceholder + '</div></div>';
-
         var docsHtml = "";
         (a.docs || []).forEach(function (d) {
-          docsHtml += '<a href="' + d.url + '" target="_blank" style="display:inline-block;margin:3px 8px 3px 0;font-size:12.2px;color:var(--primary);text-decoration:none;font-weight:600;">' + d.label + ' ↗</a>';
+          docsHtml += '<a href="' + d.url + '" target="_blank" style="display:inline-block;margin:3px 8px 3px 0;font-size:12px;color:var(--primary);text-decoration:none;font-weight:600;">' + d.label + ' ↗</a>';
         });
 
+        var extraBtn = a.extraTbUrl
+          ? '<a class="btn-link secondary" href="' + a.extraTbUrl + '" target="_blank">' + a.extraTbBtn + '</a>'
+          : '';
+
         html += '<div class="asset-card">' +
-          thumbHtml +
+          '<div class="asset-thumb">' +
+            '<a href="' + a.imgUrl + '" target="_blank" style="display:block;width:100%;"><img src="' + a.imgUrl + '" alt="' + a.title + '"/></a>' +
+            '<span style="font-size:11.5px;color:var(--primary);margin-top:6px;">🔍 点击放大商品/图纸原图</span>' +
+          '</div>' +
           '<div style="display:flex;flex-direction:column;justify-content:space-between;">' +
             '<div>' +
-              '<span class="badge" style="margin-bottom:5px;">' + a.badge + '</span>' +
-              '<h4 style="margin:2px 0 5px;font-size:15.5px;">' + a.title + '</h4>' +
-              '<p style="margin:0 0 8px;font-size:12.6px;color:var(--text-muted);">' + a.spec + '</p>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">' +
+                '<span class="badge">' + a.badge + '</span>' +
+                '<strong style="color:#fbbf24;font-size:15.5px;">' + a.price + '</strong>' +
+              '</div>' +
+              '<h4 style="margin:3px 0 4px;font-size:15.5px;">' + a.title + '</h4>' +
+              '<div style="font-size:12px;color:var(--success);margin-bottom:5px;font-weight:600;">' + a.shop + '</div>' +
+              '<p style="margin:0 0 8px;font-size:12.5px;color:var(--text-muted);">' + a.spec + '</p>' +
               '<div>' + docsHtml + '</div>' +
             '</div>' +
-            '<div class="slot-box">' + a.slotNote + '</div>' +
+            '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<a class="btn-link tb" href="' + a.tbUrl + '" target="_blank">' + a.tbBtn + '</a>' +
+              extraBtn +
+            '</div>' +
           '</div>' +
         '</div>';
       });
