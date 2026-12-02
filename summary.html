@@ -319,7 +319,7 @@
       </div>
       <h1>一、我们的项目到底要用到 <code class="inline">RK3588S / RK3588</code> 核心板的哪些底层资源？</h1>
       <p style="margin:0;font-size:14px;color:var(--text-muted);">
-        要把「高频旋转激光雷达点云去畸变 + 1200×1200 全局快门真彩视觉赋色 + <code class="inline">FAST-LIVO2</code> 三维体素地图优化 + 飞控通信」浓缩进超小机身，主控底座<strong>缺一不可的 6 项硬核资源</strong>如下：
+        本项目<strong>无需接飞控（省去 CAN 总线与多路飞控串口负担）</strong>，专注把「高频旋转激光雷达点云去畸变 + 1200×1200 全局快门真彩视觉赋色 + <code class="inline">FAST-LIVO2</code> 三维体素地图实时解算」浓缩进超小体积，主控底座<strong>真正必需的 6 项硬核资源</strong>极度纯粹：
       </p>
 
       <div class="req-grid">
@@ -352,16 +352,16 @@
         </div>
 
         <div class="req-item" style="border-top:3px solid var(--accent);">
-          <h4><span>5. 飞控总线与无线调试外设</span><span class="badge">系统联调</span></h4>
+          <h4><span>5. 相机控制与无线调试接口</span><span class="badge">免飞控极简IO</span></h4>
           <p>
-            需引出 <strong>1.8V 专用相机 I2C + 复位 GPIO</strong>、至少 <strong>2~3 路 UART 串口</strong>（一路跑 921600bps MAVLink 连飞控/底盘、一路独立 1.5Mbps Debug 串口）、可选 <strong>CAN 总线</strong>，以及 <strong>Wi-Fi / USB 3.0 / Type-C OTG</strong>。
+            仅需引出 <strong>1.8V 专用相机 I2C + 复位 GPIO</strong>，以及基础调试/导数据接口：<strong>1 路独立 1.5Mbps Debug 串口</strong>、<strong>Wi-Fi</strong>（无线 SSH / RViz2 实时看点云）与 <strong>USB 3.0 / Type-C OTG</strong>（刷机及接旋转编码器/外置模块，<strong>无需飞控 CAN 总线！</strong>）。
           </p>
         </div>
 
         <div class="req-item" style="border-top:3px solid var(--primary);">
-          <h4><span>6. 抗强振板载存储与极限小体积</span><span class="badge">结构硬约束</span></h4>
+          <h4><span>6. 抗微振板载存储与极限小体积</span><span class="badge">结构硬约束</span></h4>
           <p>
-            旋转雷达高频微振与无人机机动下严禁只靠弹簧 TF 卡跑系统，必须具备 <strong>64GB+ 板载 eMMC</strong>（录百 GB 原始包可选配 <code class="inline">mSATA/NVMe</code>）；且<strong>长宽高与整机克重必须尽可能压缩到最小</strong>！
+            旋转激光雷达运行时伴随持续高频机械微振，严禁只靠弹簧 TF 卡跑系统，必须具备 <strong>64GB+ 板载 eMMC</strong>（录百 GB 原始包可选配 <code class="inline">mSATA/NVMe</code>）；且<strong>长宽高与整机克重必须尽可能压缩到最小</strong>！
           </p>
         </div>
       </div>
@@ -421,6 +421,70 @@
             • <strong>哪怕将来拿到了视元相机线序</strong>：因为市面上没有任何现成开发板长着视元的定制同轴母座，你依然只能在<strong>方案一（成品板+定制小转接片）</strong>、<strong>方案二（自绘核心板微底板直焊同轴座）</strong>、<strong>方案三（Khadas Edge2+定制转接片）</strong>这三个完全相同的方向里选！
           </li>
         </ul>
+      </div>
+
+      <!-- 2.1B 新增：我们用万用表“针测针”实测抓出的同款 20Pin 线序陷阱实录 -->
+      <div style="padding:18px 20px;border-radius:12px;border:1.5px solid var(--danger);background:linear-gradient(135deg, rgba(248,113,113,0.08) 0%, var(--bg-elev) 100%);margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <h3 style="margin:0;color:var(--danger);font-size:18px;">🔬 实验室真机排雷实录：我们用万用表“针测针”抓出的同款 20Pin 插头线序大坑！</h3>
+          <span class="badge badge-warn">亲测铁证：哪怕插头、芯片、名字 100% 一模一样，盲插也会直接短路冒烟！</span>
+        </div>
+
+        <div class="ego-grid">
+          <div class="ego-photos">
+            <a class="ego-photo-box" href="docs/images/multimeter_probe_20pin.jpg" target="_blank">
+              <img src="docs/images/multimeter_probe_20pin.jpg" alt="万用表细针实测 20Pin I-PEX 摄像头插头" style="object-fit:cover;" />
+              <div class="ego-photo-cap">
+                <strong>📷 实测现场图：</strong> 保持线束连着相机小板，用两根特尖表针在断电蜂鸣档逐针测量 <code class="inline">20Pin I-PEX</code> 绿皮铁氟龙单芯插头的真实内部通断（点击放大）。
+              </div>
+            </a>
+            <a class="ego-photo-box" href="docs/images/hgzon_j5_20pin_table.jpg" target="_blank">
+              <img src="docs/images/hgzon_j5_20pin_table.jpg" alt="合众恒跃同源方案公开的 20Pin J5 引脚表" />
+              <div class="ego-photo-cap">
+                <strong>📄 对照网传表：</strong> 外观同名的《合众恒跃 RK3576 EGO》公开 20Pin 表——标称 <code class="inline">Pin 11 = GND</code>、<code class="inline">Pin 18/19/20 = +3.3V_CAM</code>（点击放大）。
+              </div>
+            </a>
+          </div>
+
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+            <div style="font-size:13.3px;line-height:1.68;">
+              <p style="margin:0 0 8px;">
+                <strong>1️⃣ 当时的尝试初衷：</strong> 我们从线束里单拆出一颗带 <code class="inline">20Pin I-PEX</code> 插头的 <code class="inline">SC233HGS</code> 圆头相机。因为网上刚好有一份同名同源方案（合众恒跃 <code class="inline">HZ-RK3576 EGO</code>）公开了 <code class="inline">20Pin I-PEX</code> 引脚表，我们用万用表验证<strong>“能不能直接照抄这张表做转接线”</strong>。
+              </p>
+              <p style="margin:0 0 8px;">
+                <strong>2️⃣ 第一个意外发现（金属外壳悬空）：</strong> 表笔先测插头银色金属框与全部 20 根针均不导通——放大观察发现 20 根绿皮铁氟龙绝缘单芯线直接各自焊入针脚，<strong>银色金属壳只是纯机械卡扣（悬空未接地）</strong>，地线完全靠内部专针传输。
+              </p>
+              <p style="margin:0;">
+                <strong>3️⃣ 救了板子一命的“针测针”发现（电源脚变地线！）：</strong> 保持另一头插在相机板上（利用相机板内铜箔地平面），黑表笔定在 <code class="inline">Pin 3 (GND)</code> 逐针点测：<br/>
+                • 前半段 <code class="inline">Pin 3、6、9</code> 确实彼此蜂鸣互通（包夹 <code class="inline">(1,2)、(4,5)、(7,8)</code> 三对 MIPI 差分线）；<br/>
+                • 🚨 <strong>惊天反转：它和网传表标为 GND 的 <code class="inline">Pin 11</code> 完全不通，反而和网传表标为 <code class="inline">+3.3V_CAM</code> 电源正极的 <code class="inline">Pin 18</code> 直接 <code class="inline">&lt;1Ω</code> 蜂鸣短接导通！</strong>
+              </p>
+            </div>
+
+            <!-- 逐针冲突直观对比 SVG -->
+            <svg viewBox="0 0 660 88" style="width:100%;height:auto;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:6px;">
+              <text x="12" y="24" font-size="11.5" font-weight="700" fill="#93a4c3">合众恒跃表：</text>
+              <rect x="92" y="10" width="185" height="22" rx="4" fill="#162238" stroke="#38bdf8"/>
+              <text x="184" y="25" text-anchor="middle" font-size="11" fill="#e5edf8">Pin 3, 6, 9 = GND (包夹差分)</text>
+              <rect x="286" y="10" width="145" height="22" rx="4" fill="#1e293b" stroke="#93a4c3"/>
+              <text x="358" y="25" text-anchor="middle" font-size="11" fill="#34d399">Pin 11 = GND 地线</text>
+              <rect x="440" y="10" width="208" height="22" rx="4" fill="rgba(248,113,113,0.18)" stroke="#f87171"/>
+              <text x="544" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#f87171">Pin 18, 19, 20 = +3.3V 电源正极</text>
+
+              <text x="12" y="64" font-size="11.5" font-weight="700" fill="#fbbf24">万用表实测：</text>
+              <rect x="92" y="50" width="185" height="24" rx="4" fill="#162238" stroke="#38bdf8"/>
+              <text x="184" y="66" text-anchor="middle" font-size="11" fill="#34d399">Pin 3, 6, 9 互通 = GND ✅</text>
+              <rect x="286" y="50" width="145" height="24" rx="4" fill="rgba(251,191,36,0.18)" stroke="#fbbf24"/>
+              <text x="358" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#fbbf24">Pin 11 不通 (实为信号!)</text>
+              <rect x="440" y="50" width="208" height="24" rx="4" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="2"/>
+              <text x="544" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#f87171">⚡ Pin 18 与 3/6/9 短接 = GND!</text>
+            </svg>
+
+            <div style="font-size:12.6px;color:var(--warn);font-weight:600;">
+              💥 后怕总结：要是没用万用表测这一步、直接按同款 20Pin 表往 Pin 18~20 灌 3.3V，上电瞬间 3.3V 电源就会对 Pin 18 (GND) 死短路冒烟！这就是“MIPI 绝非通用标准接口，连一模一样的 20Pin 座各家线序也完全不同”的最硬铁证！
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- 2.2 结合之前教程的核心图解：什么是 MIPI？为什么 MIPI 不像 USB 那样通用？ -->
@@ -649,14 +713,14 @@
             <p style="font-size:13.2px;color:var(--text-muted);margin:0 0 10px;">
               <strong>🛠️ 具体构成与接法：</strong><br/>
               • <strong>首选免画板组合（未知原相机线序直接买新模组）</strong>：<strong>瑞莎 <code class="inline">ROCK 5C</code> + 瑞莎官方 <code class="inline">AC020</code> 软排线（31P转22P，¥20） + 德创信 <code class="inline">DECXIN-3535V1</code>（标准 22Pin 成品 SC233HGS 模组）</strong>，全程<strong>一块 PCB 都不用画</strong>！顶部独立 4Pin 硬同步座串 <code class="inline">10kΩ+15kΩ</code> 电阻接 40Pin 即可。<br/>
-              • <strong>同尺寸工业强振/录包平替</strong>：若需焊死 eMMC + 背面插 <code class="inline">mSATA SSD</code> 录百 GB 数据包 + 双路 CAN，选 <code class="inline">85×56×20 mm</code> 的<strong>野火 <code class="inline">鲁班猫 4-V1</code></strong> + 嘉立创免费打样一块 <code class="inline">20×18mm</code> 纯连线相机转接小板（若将来拿到视元相机线序，同样只需换这块指甲盖转接小板）。
+              • <strong>同尺寸焊死存储/录包平替</strong>：若需主板焊死 eMMC + 背面插 <code class="inline">mSATA SSD</code> 录百 GB 原始数据包，可选 <code class="inline">85×56×20 mm</code> 的<strong>野火 <code class="inline">鲁班猫 4-V1</code></strong> + 嘉立创免费打样一块 <code class="inline">20×18mm</code> 纯连线相机转接小板（若将来拿到视元相机线序，同样只需换这块指甲盖转接小板）。
             </p>
 
             <div class="pros-cons">
               <div class="pc-box pro">
                 <strong>✅ 核心优势（Pros）：</strong>
                 <ul>
-                  <li><strong>100% 零画板、零制板等待周期（选 ROCK 5C + AC020）</strong>：淘宝买齐三件套当天插上就能进系统抓图跑 <code class="inline">FAST-LIVO2</code>，研发风险为零。</li>
+                  <li><strong>100% 零画板、零制板等待周期（选 ROCK 5C + AC020）</strong>：不接飞控无需折腾 CAN，淘宝买齐三件套当天插上就能进系统抓图跑 <code class="inline">FAST-LIVO2</code>，研发风险为零。</li>
                   <li><strong>原生立式千兆 RJ45 网口直插激光雷达</strong>：硬件级 RGMII PHY（<code class="inline">RTL8211F</code>），点云高吞吐零丢包、免外拖转接尾巴。</li>
                   <li><strong>调试生态最舒服</strong>：<code class="inline">ROCK 5C</code> 自带板载 <strong>Wi-Fi 6 + 蓝牙 5.4</strong> + 4 个大口 USB-A + 标准 40Pin 排针，无线 SSH 看 RViz 极顺手。</li>
                   <li><strong>性价比全场最高</strong>：16GB 主板 + 64GB eMMC + 官方排线全套仅约 <code class="inline">¥565~¥615</code>（加上成品相机与鱼眼总计不到 ¥900）。</li>
@@ -666,7 +730,7 @@
                 <strong>⚠️ 客观劣势（Cons）：</strong>
                 <ul>
                   <li><strong>物理体积触及带立式 RJ45 成品板天花板</strong>：<code class="inline">86×56×21 mm</code>（双层 USB 与 RJ45 锁死 21mm 高度），装不进内径 &lt;55mm 或限厚 &lt;12mm 的狭小舱体，且一体板后期无法拔核心板缩体。</li>
-                  <li><strong>ROCK 5C 小细节短板</strong>：无板载固态硬盘槽、eMMC 为底部扣式模块（强振需贴海绵压紧）、原理图第 18 页显示 RTC 芯片默认空贴（对这三点敏感则切到同方案下的<strong>鲁班猫 4-V1</strong>）。</li>
+                  <li><strong>ROCK 5C 小细节短板</strong>：无板载固态硬盘槽、eMMC 为底部扣式模块（防微振贴海绵压紧即可）、原理图第 18 页显示 RTC 芯片默认空贴。</li>
                 </ul>
               </div>
             </div>
@@ -685,8 +749,8 @@
               📏 整机尺寸：<code class="inline">46 × 51 × 9 mm</code> 或 <code class="inline">55 × 42 × 10 mm</code>（仅 ~28g！）
             </div>
             <p style="font-size:13.2px;color:var(--text-muted);margin:0 0 10px;">
-              <strong>🛠️ 具体构成与接法：</strong><br/>
-              采购邮票/火柴盒大小的工业核心板——推荐自带千兆 PHY 芯片的可插拔 <strong>瑞莎 <code class="inline">Radxa CM5 (55×40mm)</code></strong> 或圆筒极限 <strong><code class="inline">ArmSoM-LM7 (45×50mm)</code></strong>；利用嘉立创免费 6 层沉金打样一块与核心板长宽 1:1 齐平的微底板，在底板背面一次性集成：<strong>成品 22Pin 相机座（或已知线序后的视元同轴座） + <code class="inline">10k/15k</code> 硬同步分压电阻 + <code class="inline">1.8mm</code> 超薄千兆网变 + <code class="inline">GH1.25</code> 锁扣航插 + <code class="inline">12V~26V</code> 电池降压电路</strong>！
+              <strong>🛠️ 具体构成与接法（免飞控极简电路！）：</strong><br/>
+              采购火柴盒级核心板——推荐自带千兆 PHY 的可插拔 <strong>瑞莎 <code class="inline">Radxa CM5 (55×40mm)</code></strong> 或 <strong><code class="inline">ArmSoM-LM7 (45×50mm)</code></strong>；因为不需要画飞控 CAN 收发器，嘉立创免费 6 层微底板背面电路极度干净，只需放 4 样东西：<strong>① 成品 22Pin 相机座 + <code class="inline">10k/15k</code> 硬同步分压电阻、② <code class="inline">1.8mm</code> 超薄千兆网变 + <code class="inline">GH1.25</code> 锁扣网口、③ 与激光雷达共用的 <code class="inline">12V/24V</code> 降压电路、④ 6Pin 刷机调试座</strong>！
             </p>
 
             <div class="pros-cons">
@@ -694,9 +758,9 @@
                 <strong>✅ 核心优势（Pros）：</strong>
                 <ul>
                   <li><strong>真正断崖式的小型化极限</strong>：投影面积比方案一缩小 <strong>52%</strong>，砍掉 14mm 高 RJ45 后厚度仅 <strong>9~10mm</strong>，三维空间体积暴降 <strong>79%</strong>，裸重仅 ~28g！</li>
-                  <li><strong>系统集成度最高、零外部飞线杂乱</strong>：连外部供电降压模块、相机转接板、分压电阻全部融进同一块火柴盒底板，全锁扣 <code class="inline">GH1.25</code> 航插抗无人机剧烈机动振动。</li>
-                  <li><strong>保留原生 RGMII 真千兆网 + 多路扩展</strong>：<code class="inline">Radxa CM5</code> 核心板已内置 <code class="inline">RTL8211FS</code> 千兆 PHY，底板只贴一颗 1.8mm 薄型网变即享满血原生千兆连雷达；还可引出多达 10×UART / 3×CAN-FD / PCIe 3.0（LM7）。</li>
-                  <li><strong>物料总成本反而极低</strong>：嘉立创 6 层小板免费打样，核心板 + 元器件整套仅 <code class="inline">¥520~¥680</code>。</li>
+                  <li><strong>系统集成度最高、省去飞控电路后画板极简</strong>：外部供电降压、相机接口、硬同步分压全融进一块火柴盒底板，全锁扣 <code class="inline">GH1.25</code> 座整洁抗振。</li>
+                  <li><strong>保留原生 RGMII 真千兆网</strong>：<code class="inline">Radxa CM5</code> 核心板已内置 <code class="inline">RTL8211FS</code> 千兆 PHY，底板只贴一颗 1.8mm 薄型网变即享满血原生千兆连激光雷达。</li>
+                  <li><strong>物料总成本反而极低</strong>：嘉立创 6 层小板免费打样，核心板 + 少量阻容接插件整套仅 <code class="inline">¥520~¥680</code>。</li>
                 </ul>
               </div>
               <div class="pc-box con">
@@ -811,7 +875,7 @@
         <button class="pill-btn" onclick="filterMatrix('size', this)">📏 物理尺寸/体积/重量 (4项)</button>
         <button class="pill-btn" onclick="filterMatrix('soc', this)">🧠 算力/内存/存储/ISP (5项)</button>
         <button class="pill-btn" onclick="filterMatrix('camnet', this)">📷 摄像头接法/千兆网口/Wi-Fi (5项)</button>
-        <button class="pill-btn" onclick="filterMatrix('sync', this)">🔌 硬同步/飞控总线/供电/成本 (6项)</button>
+        <button class="pill-btn" onclick="filterMatrix('sync', this)">🔌 硬同步/调试扩展/供电/成本 (6项)</button>
       </div>
 
       <div class="table-wrap">
@@ -908,7 +972,7 @@
             <tr data-cat="camnet">
               <td><strong>14. 📡 无线 Wi-Fi / 蓝牙</strong></td>
               <td>• ROCK 5C：✅ <strong>板载 Wi-Fi 6 + BT 5.4</strong><br/>• 鲁班猫 4-V1：需插 Mini-PCIe 或 USB 无线网卡</td>
-              <td>底板可按需贴片 <code class="inline">AP6275S</code> Wi-Fi 6，或平时调试插微型免驱 USB 网卡（飞行拔掉减重）</td>
+              <td>底板可按需贴片 <code class="inline">AP6275S</code> Wi-Fi 6，或平时调试插微型免驱 USB 网卡（作业时可拔掉减重）</td>
               <td>✅ <strong>板载旗舰 <code class="inline">AP6275P</code> (PCIe Wi-Fi 6E 2×2 + BT 5.3)</strong></td>
             </tr>
 
@@ -919,10 +983,10 @@
               <td>从板载 <code class="inline">30Pin FPC IO 座</code> 引出硬件 PWM 与中断 GPIO（合并做在相机微转接片上）</td>
             </tr>
             <tr data-cat="sync">
-              <td><strong>16. 🛸 飞控 UART / CAN</strong></td>
-              <td>• ROCK 5C：<strong>5×UART (含流控) + 1×CAN</strong><br/>• 鲁班猫 4-V1：<strong>5×UART + 2×原生 CAN + 独立 Debug 座</strong></td>
-              <td>最高可引出 <strong>10×UART + 3×原生 CAN-FD</strong>（底板可直接贴 3.3V CAN 收发器芯片出航插）</td>
-              <td>FPC IO 座引出 <strong>2×UART + 2×I2C + SPI + PWM</strong>（若需 CAN 需走 USB 转 CAN 模块）</td>
+              <td><strong>16. 🖥️ 调试串口与扩展 IO<br/>（无需飞控 CAN）</strong></td>
+              <td>40Pin 引出多路 UART / I2C / SPI / GPIO（鲁班猫另带独立 3Pin Debug 串口座）</td>
+              <td>仅需引出 1 路 Debug UART + 少量备用 UART/I2C（<strong>免贴 CAN 芯片，底板面积极省！</strong>）</td>
+              <td><code class="inline">30Pin FPC IO</code> 引出 2×UART + 2×I2C + SPI + PWM + 7Pin 触点（完全够用）</td>
             </tr>
             <tr data-cat="sync">
               <td><strong>17. 🔌 USB 接口明细</strong></td>
@@ -932,8 +996,8 @@
             </tr>
             <tr data-cat="sync">
               <td><strong>18. 🔋 供电方式与功耗</strong></td>
-              <td>Type-C 或 40Pin <strong>5V@3A~4A</strong>（机载需外配一块 24V→5V BEC 降压模块）· 功耗 ~6W</td>
-              <td><strong style="color:var(--primary);">底板集成宽压 DC-DC，支持 12V~26V (3S~6S 航模电池) 一根线直入！</strong> · 功耗 ~5.5W</td>
+              <td>Type-C 或 40Pin <strong>5V@3A~4A</strong>（若与 12V/24V 雷达共电源需外配小型 5V 降压模块）· 功耗 ~6W</td>
+              <td><strong style="color:var(--primary);">底板集成宽压 DC-DC，支持与激光雷达共用 12V~24V 电源直入！</strong> · 功耗 ~5.5W</td>
               <td>Type-C PD <strong>5V~20V 宽压输入</strong> · 功耗 ~6W</td>
             </tr>
             <tr data-cat="sync">
@@ -945,7 +1009,7 @@
             <tr data-cat="sync" style="background:rgba(251,191,36,0.08);">
               <td><strong>20. 🎯 最终适用场景拍板</strong></td>
               <td><strong>前期快速验证 / 安装仓放得下身份证大小 / 不想画任何 PCB</strong> ➔ 闭眼选 <strong>ROCK 5C + AC020 + 德创信 22P 相机</strong>！</td>
-              <td><strong>定型装机追求极致轻小（火柴盒级 ~5×5×1cm）/ 无人机吊舱手持圆筒</strong> ➔ 直接上 <strong>CM5/LM7 自绘微底板</strong>！</td>
+              <td><strong>定型装机追求极致轻小（火柴盒级 ~5×5×1cm）/ 紧凑一体探头或手持终端</strong> ➔ 直接上 <strong>CM5/LM7 自绘微底板</strong>！</td>
               <td><strong>坚决不画 6 层主控底板、预算充足（¥1500+）且安装位是厚度 &lt;10mm 的超扁夹层</strong> ➔ 选 <strong>Khadas Edge2</strong>！</td>
             </tr>
           </tbody>
