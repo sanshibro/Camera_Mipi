@@ -1,31 +1,39 @@
 /dts-v1/;
 /plugin/;
 
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+
 /*
- * Radxa ROCK 5C / 5B (RK3588S / RK3588) + Official AC020 (31P-to-22P Adapter) + SC233HGS 22Pin-4L
- * -----------------------------------------------------------------------------------------------
- * Hardware Notes:
- * 1. Zero-PCB Hardware Path: Radxa 31-Pin MIPI CSI -> Radxa Camera Adapter (AC020) -> RPi 22-Pin 0.5mm 4-Lane
- *    SC233HGS module (e.g. Dechuangxin 22PIN-4L / Camemake / OVS SC233HGS).
- * 2. CRITICAL CRYSTAL WARNING for 22-Pin Modules:
- *    Most 22-Pin RPi5/CM4 camera boards populate an onboard 24MHz or 27MHz crystal oscillator AND power LDOs
- *    enabled by CAM_GPIO (IO0/RESET). Do NOT enable RK3588S MCLK pinctrl if the module has an onboard crystal,
- *    otherwise SoC MCLK fights the onboard oscillator! Use fixed-clock below instead.
- * 3. External LiDAR Sync: Solder/tap a wire from module's FSYNC/TRG pad (1.8V domain! Divide 3.3V pulse via
- *    10k+15k resistor divider if LiDAR sync board outputs 3.3V!) to your rotating LiDAR trigger output.
+ * Radxa ROCK 5C (RK3588S2, Schematic V1.1) + Official AC020 (31P-to-22P FPC) + DECXIN-3535V1 (SC233HGS 22Pin-4L)
+ * --------------------------------------------------------------------------------------------------------------
+ * Verified Pin-by-Pin against Radxa_ROCK_5C_Schematic_V1.1.pdf (Page 8 U1000G/U1000N & Page 17 J12):
+ * 1. J12 (FH35C-31S-0.3SHW) -> AC020 -> DECXIN-3535V1 (CON_22PIN_0.5 Bottom-Contact):
+ *    - J12 Pin 28/29: VCC_3V3 (3.3V)            -> AC020 RPi-Pin22 -> DECXIN Pin1  (VCC3.3V, feeds onboard LDOs)
+ *    - J12 Pin 25:    SDA_CAM (I2C3_SDA_M0 1.8V)-> AC020 RPi-Pin21 -> DECXIN Pin2  (SDA, 2.2K pull-up to 1.8V!)
+ *    - J12 Pin 24:    SCL_CAM (I2C3_SCK_M0 1.8V)-> AC020 RPi-Pin20 -> DECXIN Pin3  (SCL, 2.2K pull-up to 1.8V!)
+ *    - J12 Pin 22:    CAMERA1_CLK (3.3V via Q19)-> AC020 RPi-Pin18 -> DECXIN Pin5  (NC! Module uses onboard XO)
+ *    - J12 Pin 27/26: MIPI_CAM_RST (GPIO1_D3, 1.8V) / MIPI_CAM0_PDN_H (GPIO1_D5, 1.8V) -> DECXIN Pin6 (RST/NC)
+ *    - J12 Pin 2/3, 5/6, 17/18, 11/12, 14/15: MIPI_CSI0_RX D3N/P, D2N/P, CLK0N/P, D1N/P, D0N/P -> 4-Lane DPHY0
+ * 2. CRITICAL CRYSTAL NOTE:
+ *    DECXIN-3535V1 populates an onboard crystal oscillator and leaves Pin 5 (MCLK) NC. Keep fixed-clock below!
+ * 3. External LiDAR Sync (Top 4-Pin 1.25mm header on DECXIN-3535V1: 1:TRG, 2:VSYNC, 3:STRB, 4:GND):
+ *    Divide 3.3V trigger pulse via 10k(series)+15k(to GND) -> 1.98V before feeding Pin1 (TRG, 1.8V DOVDD domain).
  */
 
 &{/} {
-	sc233hgs_27m_clk: sc233hgs-external-clk {
+	sc233hgs_24m_clk: sc233hgs-external-clk {
 		compatible = "fixed-clock";
 		#clock-cells = <0>;
-		/* Set 27000000 for 27MHz onboard crystal, or 24000000 for 24MHz onboard crystal */
-		clock-frequency = <27000000>;
+		/* Set 24000000 for 24MHz onboard crystal, or 27000000 for 27MHz onboard crystal */
+		clock-frequency = <24000000>;
 	};
 };
 
 &i2c3 {
 	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c3m0_xfer>;
 	#address-cells = <1>;
 	#size-cells = <0>;
 
@@ -34,11 +42,12 @@
 		status = "okay";
 		reg = <0x30>;
 
-		clocks = <&sc233hgs_27m_clk>;
+		clocks = <&sc233hgs_24m_clk>;
 		clock-names = "xvclk";
 
-		/* Radxa ROCK 5C CAM connector Reset / Power-Enable GPIO (check schematic for ROCK 5B vs 5C) */
-		reset-gpios = <&gpio1 11 GPIO_ACTIVE_LOW>;
+		/* ROCK 5C V1.1 Schematic P8/P17: J12 Pin27 = GPIO1_D3 (MIPI_CAM_RST), Pin26 = GPIO1_D5 (CAM0_PDN_H) */
+		reset-gpios = <&gpio1 RK_PD3 GPIO_ACTIVE_LOW>;
+		pwdn-gpios  = <&gpio1 RK_PD5 GPIO_ACTIVE_HIGH>;
 
 		rockchip,camera-module-index = <0>;
 		rockchip,camera-module-facing = "back";

@@ -250,7 +250,7 @@
         '<div style="margin-top:10px;font-size:12.5px;">📄 <strong>配套通用核心板设备树模板：</strong> <a href="' + p.dtsFile + '" target="_blank" style="color:var(--primary);font-weight:600;">' + p.dtsFile + ' ↗</a></div>' +
       '</div>';
   };
-  window.selectSc233Plan("som_nano");
+  window.selectSc233Plan("rock5c_sbc");
 
   window.filterPins = function (mode, btn) {
     if (btn) {

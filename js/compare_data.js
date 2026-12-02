@@ -1,10 +1,50 @@
 window.COMPARE_DATA = {
-  updatedAt: "2026-12-01",
+  updatedAt: "2026-12-02",
 
   /* =========================================================================
-   * 1. 官方数据手册与模组 CAD 图纸下载库（全部托管于本站公网 CDN，免登录直开）
+   * 1. 官方数据手册与原厂主板原理图下载库（全部托管于本站公网 CDN，免登录直开）
    * ========================================================================= */
   datasheets: [
+    {
+      sensor: "RK3588S",
+      tag: "瑞莎官方原理图 · ROCK 5C V1.1 (25页)",
+      title: "Radxa ROCK 5C V1.1 Official Schematic",
+      meta: "1.56 MB · 第 8 页 (VCCIO1 1.8V/MIPI_CSI0) 与第 17 页 (J12 31Pin 相机座) 逐针原厂原理图",
+      url: "docs/datasheets/Radxa_ROCK_5C_Schematic_V1.1.pdf",
+      primary: true
+    },
+    {
+      sensor: "RK3588S",
+      tag: "野火官方规格书 · 鲁班猫 4 / 4-V1 (38页)",
+      title: "野火 LubanCat-4 / 4-V1 硬件规格书 V1.2.1",
+      meta: "5.88 MB · 85×56mm 尺寸图、4-V1 双路 CAN/5×UART 40Pin 表、Mini PCIe/mSATA 与 3×30Pin BTB",
+      url: "docs/datasheets/EmbedFire_LubanCat4_Hardware_Spec_V1.2.1.pdf",
+      primary: true
+    },
+    {
+      sensor: "RK3588S",
+      tag: "排雷铁证 ① · 微雪 Nano-B 原理图 (1页)",
+      title: "Waveshare CM4-NANO-B Official Schematic",
+      meta: "465 KB · 实锤 CSI0 为 15Pin 1.0mm 2-Lane、I2C 强上拉 3.3V (CM-R1/R2) 且 Pin77~87 直灌 5V",
+      url: "docs/datasheets/Waveshare_CM4_NANO_B_Schematic.pdf",
+      primary: true
+    },
+    {
+      sensor: "RK3588S",
+      tag: "排雷铁证 ② · Radxa CM5 原理图 (19页)",
+      title: "Radxa CM5 V2.21 核心板官方原理图",
+      meta: "1.25 MB · 第 3/4 页实锤 B2B Pin77~87 要求 4.0V (VCC_SYSIN)，4-Lane CAM1 在 U13B Pin115~141",
+      url: "docs/datasheets/Radxa_CM5_V2.21_Schematic.pdf",
+      primary: true
+    },
+    {
+      sensor: "RK3588S",
+      tag: "排雷对照 ③ · Radxa CM5 IO 底板图 (19页)",
+      title: "Radxa CM5 IO V2.2 原厂底板原理图",
+      meta: "968 KB · 第 15 页 MP8759GD 5V→4.0V 标准降压电路与第 13 页双 4-Lane CSI 标准接法",
+      url: "docs/datasheets/Radxa_CM5_IO_V2.2_Schematic.pdf",
+      primary: false
+    },
     {
       sensor: "SC233HGS",
       tag: "芯片官方手册 · 英文最新版 (44页)",

@@ -17,14 +17,14 @@ window.PORTAL_DATA.tab1 = `
     <div class="stat-sub">德创信 3535V1 (25×24mm · 22P+4P)</div>
   </div>
   <div class="stat-card">
-    <div class="stat-label">核心板+微底板最小体积</div>
-    <div class="stat-val">56 × 41 mm</div>
-    <div class="stat-sub">现货 Nano-B (自绘刀片底板仅 9mm 厚)</div>
+    <div class="stat-label">核心板自绘底板极限</div>
+    <div class="stat-val">46 × 51 mm</div>
+    <div class="stat-sub">LM7/CM5 + 自绘4V刀片板 (仅9mm厚)</div>
   </div>
   <div class="stat-card">
-    <div class="stat-label">紧凑单板机最小体积</div>
-    <div class="stat-val">86 × 56 mm</div>
-    <div class="stat-sub">瑞莎 ROCK 5C / 香橙派 5 Pro (89×56)</div>
+    <div class="stat-label">免画底板双王牌体积</div>
+    <div class="stat-val">85 × 56 mm</div>
+    <div class="stat-sub">野火鲁班猫 4-V1 (85×56) / ROCK 5C (86×56)</div>
   </div>
   <div class="stat-card">
     <div class="stat-label">ISP30 与硬同步就绪度</div>
@@ -33,9 +33,14 @@ window.PORTAL_DATA.tab1 = `
   </div>
 </div>
 
+<div class="alert alert-warn" style="margin-bottom:18px;font-size:13.5px;line-height:1.65;">
+  <strong>⚡ 原厂原理图实查置顶排雷（不画底板用户必看！完整逐针线序对比见 <a href="compare.html#sec-showdown3" target="_blank" style="color:var(--primary);font-weight:800;">对比专页置顶专章 ↗</a>）：</strong><br/>
+  经逐页核查 <a href="docs/datasheets/Waveshare_CM4_NANO_B_Schematic.pdf" target="_blank" style="color:var(--primary);">微雪 CM4-NANO-B 原理图</a> 与 <a href="docs/datasheets/Radxa_CM5_V2.21_Schematic.pdf" target="_blank" style="color:var(--primary);">Radxa CM5 V2.21 原理图</a>：<strong>原 NO.1 (<code class="inline">Radxa CM5 + 微雪 CM4-NANO-B</code>) 绝不能免转接线直插！</strong>（微雪底板实为 <code class="inline">15Pin 1.0mm</code> 2-Lane、I2C 强上拉至 <code class="inline">3.3V</code> 倒灌 1.8V 芯片，且把 5V 直灌进 CM5 要求 4.0V 的 <code class="inline">VCC_SYSIN</code>）。<strong>如果不画 RK 核心板底板，真正的终极二选一是：<code class="inline">瑞莎 ROCK 5C (86×56mm, 配¥20 AC020线100%零制板+Wi-Fi6)</code> vs <code class="inline">野火 鲁班猫 4-V1 (85×56mm, 焊死eMMC+mSATA固态录包+双路CAN+硬件RTC，配嘉立创¥0 20×18mm纯连线转接片)</code>！</strong>
+</div>
+
 <div class="card">
-  <h3>一、【核心选型表】精选 5 款 <code class="inline">RK3588S / RK3588</code> 小尺寸主控拍板速览表（严格按装机面积从小到大排序）</h3>
-  <p style="font-size:13.5px;margin-top:0;">5 款候选方案均满足 <code class="inline">FAST-LIVO2</code> 全部硬指标（<strong>4×A76 大核 + 16GB 大内存 + 硬件 ISP30 + 原生千兆网口 + 4-Lane MIPI CSI + 抗振 eMMC</strong>），需要更详尽的 15 项参数并排对比及淘宝链接请点左侧【<strong>02 主控选型对比表</strong>】：</p>
+  <h3>一、【核心选型表】精选 5 款 <code class="inline">RK3588S / RK3588</code> 小尺寸主控拍板速览表（含鲁班猫 4-V1 同级参照）</h3>
+  <p style="font-size:13.5px;margin-top:0;">需要 <strong>NO.1 vs ROCK 5C vs 野火鲁班猫 4-V1</strong> 的 21 项重点深扒表与原厂原理图 22Pin 逐针线序表，请点击左侧【<strong>02 主控选型对比表</strong>】或打开 <a href="compare.html#sec-showdown3" target="_blank" style="color:var(--primary);font-weight:700;">compare.html 置顶对比专页 ↗</a>：</p>
   <div class="table-wrap">
     <table>
       <thead>
@@ -43,53 +48,62 @@ window.PORTAL_DATA.tab1 = `
           <th>尺寸排名</th>
           <th>候选型号与架构形态</th>
           <th>装机长×宽×高 (mm) &amp; 投影面积</th>
-          <th>存储 (eMMC / NVMe)</th>
+          <th>存储 (eMMC / NVMe / mSATA)</th>
           <th>网口 &amp; 接德创信 SC233HGS 方式</th>
           <th>16G 整套到手价</th>
           <th>一句话选型拍板准则</th>
         </tr>
       </thead>
       <tbody>
-        <tr style="background:rgba(52,211,153,0.07);">
-          <td><strong>🥇 NO.1</strong><br/><span class="badge badge-ok">现货最小王</span></td>
-          <td><strong>瑞莎 Radxa CM5 + 微雪 CM4-NANO-B</strong><br/><span style="font-size:12px;color:var(--text-muted);">核心板(55×40) + 现货微底板</span></td>
-          <td><strong style="color:var(--success);font-size:15px;">56 × 41 × 18 mm</strong><br/><code class="inline">2,296 mm²</code> (基准 <strong>1.00×</strong> · ~42g)</td>
-          <td>核心板焊死 64G eMMC<br/><span style="color:var(--text-muted);font-size:12px;">(无 M.2 NVMe 槽)</span></td>
-          <td>1×千兆 RJ45<br/><strong style="color:var(--success);">22Pin 软排线直插底板免转接！</strong></td>
+        <tr style="background:rgba(248,113,113,0.06);">
+          <td><strong>⚠️ NO.1</strong><br/><span class="badge badge-warn">原理图已排雷</span></td>
+          <td><strong>瑞莎 Radxa CM5 + 微雪 CM4-NANO-B</strong><br/><span style="font-size:12px;color:var(--text-muted);">核心板(55×40) + 第三方树莓派微底板</span></td>
+          <td><strong>56 × 41 × 18 mm</strong><br/><code class="inline">2,296 mm²</code> (<strong>1.00×</strong> · ~42g)</td>
+          <td>核心板焊死 64G eMMC<br/><span style="color:var(--text-muted);font-size:12px;">(无固态硬盘槽)</span></td>
+          <td>1×千兆 RJ45 (无Wi-Fi)<br/><strong style="color:var(--danger);">❌ 15P 2-Lane + 3.3V上拉 + 5V灌4V!</strong></td>
           <td><strong>¥555 ~ ¥695</strong></td>
-          <td><strong>不想画 PCB 又追求极致小体积（火柴盒大小）首选！</strong>建议同买一块官方 IO 底板用于桌面刷机。</td>
+          <td><strong>免改板严禁混搭！</strong> <code class="inline">Radxa CM5</code> 仅推荐二期单买核心板配合<strong>自绘 4.0V 底板</strong>使用。</td>
         </tr>
         <tr style="background:rgba(56,189,248,0.07);">
           <td><strong>🥈 NO.2</strong><br/><span class="badge">超薄极限王</span></td>
-          <td><strong>ArmSoM-LM7 (或 CM5) + 自绘零外扩底板</strong><br/><span style="font-size:12px;color:var(--text-muted);">LGA超薄核心板(45×50) + 定制底板</span></td>
+          <td><strong>ArmSoM-LM7 (或 CM5) + 自绘零外扩底板</strong><br/><span style="font-size:12px;color:var(--text-muted);">LGA/BTB核心板 + 定制 4V/5V 微底板</span></td>
           <td><strong style="color:var(--primary);font-size:15px;">46 × 51 × 9 mm</strong><br/><code class="inline">2,346 mm²</code> (<strong>1.02×</strong> · 仅 <strong>~28g</strong>!)</td>
           <td>核心板焊死 64G eMMC<br/><span style="color:var(--text-muted);font-size:12px;">(背面可按需画 2230 NVMe)</span></td>
           <td>1×千兆 (<code class="inline">GH1.25</code> 航插无RJ45)<br/><strong style="color:var(--primary);">底板直焊 22P+4P 分压座零飞线！</strong></td>
           <td><strong>¥480 ~ ¥650</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(嘉立创打样¥0)</span></td>
           <td><strong>圆筒内径 &lt;52mm 或限厚 &lt;10mm 终极形态！</strong>连 14mm 网口座与相机转接板全部省掉。</td>
         </tr>
-        <tr>
-          <td><strong>🥉 NO.3</strong><br/><span class="badge badge-warn">省心性价比王</span></td>
+        <tr style="background:rgba(52,211,153,0.08);">
+          <td><strong>🥇 NO.3A</strong><br/><span class="badge badge-ok">零制板即插王</span></td>
           <td><strong>瑞莎 Radxa ROCK 5C</strong><br/><span style="font-size:12px;color:var(--text-muted);">原厂一体式单板机 SBC</span></td>
-          <td><strong>86 × 56 × 21 mm</strong><br/><code class="inline">4,816 mm²</code> (<strong>2.10×</strong> · ~48g)</td>
-          <td>板底扣式 64G eMMC<br/><span style="color:var(--text-muted);font-size:12px;">(需另购扣入 · 无 NVMe)</span></td>
-          <td>1×千兆 RJ45 + Wi-Fi 6<br/>加官方 <strong><code class="inline">AC020</code> (31P转22P)</strong> 直插</td>
-          <td><strong>¥565 ~ ¥615</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(含eMMC+排线)</span></td>
-          <td><strong>若舱体塞得下一张身份证（8.6×5.6cm）且不画底板：买它最便宜、零兼容折腾！</strong></td>
+          <td><strong style="color:var(--success);font-size:15px;">86 × 56 × 21 mm</strong><br/><code class="inline">4,816 mm²</code> (~48g)</td>
+          <td>板底扣式 64G eMMC<br/><span style="color:var(--text-muted);font-size:12px;">(另购扣紧 · 无固态槽)</span></td>
+          <td>1×千兆 RJ45 + <strong>Wi-Fi 6</strong><br/><strong style="color:var(--success);">加 ¥20 官方 <code class="inline">AC020</code> 排线直插!</strong></td>
+          <td><strong>¥565 ~ ¥615</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(含eMMC+AC020线)</span></td>
+          <td><strong>100% 连相机小转接片都不画的唯一首选！</strong>原生 1.8V I2C3/RST + Wi-Fi 6 到手即亮。</td>
+        </tr>
+        <tr style="background:rgba(56,189,248,0.06);">
+          <td><strong>🛡️ NO.3B</strong><br/><span class="badge">强振录包双CAN</span></td>
+          <td><strong>野火 鲁班猫 4-V1 (LubanCat-4 V1)</strong><br/><span style="font-size:12px;color:var(--text-muted);">原厂一体工业单板 (比5C短1mm!)</span></td>
+          <td><strong style="color:var(--primary);font-size:15px;">85 × 56 × 20 mm</strong><br/><code class="inline">4,760 mm²</code> (~50g)</td>
+          <td><strong>主板焊死 64/128G eMMC</strong> +<br/><strong style="color:var(--success);">背面 MiniPCIe (mSATA固态/4G)!</strong></td>
+          <td>1×千兆 + <strong>2×原生CAN + 实焊RTC</strong><br/>3×30P BTB (配¥0 20×18mm转接片)</td>
+          <td><strong>¥580 ~ ¥655</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(自带焊死eMMC)</span></td>
+          <td><strong>强振无人机/旋转云台 + 百GB mSATA录包 + 双CAN接飞控全能王！</strong>仅需打样指甲盖转接片。</td>
         </tr>
         <tr>
-          <td><strong>4️⃣ NO.4</strong><br/><span class="badge">最小NVMe单板</span></td>
+          <td><strong>4️⃣ NO.4</strong><br/><span class="badge">NVMe单板</span></td>
           <td><strong>香橙派 OrangePi 5 Pro</strong><br/><span style="font-size:12px;color:var(--text-muted);">原厂一体式单板机 SBC (LPDDR5)</span></td>
-          <td><strong>89 × 56 × 20 mm</strong><br/><code class="inline">4,984 mm²</code> (<strong>2.17×</strong> · ~62g)</td>
+          <td><strong>89 × 56 × 20 mm</strong><br/><code class="inline">4,984 mm²</code> (~62g)</td>
           <td>扣式 eMMC 座 +<br/><strong style="color:var(--primary);">背面原生 M.2 2280 NVMe!</strong></td>
           <td>1×千兆 + <strong>Wi-Fi 5/BT5</strong><br/>2×4L CSI (香橙派线序需转接)</td>
           <td><strong>¥650 ~ ¥750</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(不含SSD盘体)</span></td>
-          <td><strong>外设最均衡的银行卡单板！</strong>比 ROCK 5C 长 3mm 却多了 M.2 NVMe + 双 HDMI + 板载排针 USB2.0。</td>
+          <td><strong>需要 M.2 2280 NVMe + Wi-Fi 5 的紧凑单板</strong>；CSI 同样需转接至标准 22Pin。</td>
         </tr>
         <tr>
           <td><strong>5️⃣ NO.5</strong><br/><span class="badge">原厂CM5三网口</span></td>
           <td><strong>香橙派 OrangePi CM5 + 官方标准底板</strong><br/><span style="font-size:12px;color:var(--text-muted);">核心板(55×40) + 原厂三网口底板</span></td>
-          <td><strong>90 × 66 × 20 mm</strong><br/><code class="inline">5,940 mm²</code> (<strong>2.59×</strong> · 核心板 55×40)</td>
+          <td><strong>90 × 66 × 20 mm</strong><br/><code class="inline">5,940 mm²</code> (核心板 55×40)</td>
           <td>焊死 64G eMMC +<br/><strong style="color:var(--primary);">底板自带 M.2 NVMe 插槽!</strong></td>
           <td><strong style="color:var(--success);">1×千兆 + 2×2.5G 三网口!</strong><br/><span style="color:var(--warn);">⚠️ 4×2-Lane CSI + 12P FPC</span></td>
           <td><strong>¥650 ~ ¥769</strong></td>
@@ -138,25 +152,24 @@ window.PORTAL_DATA.tab1 = `
  * ========================================================================= */
 window.PORTAL_DATA.somCatalog = [
   {
-    cat: "ultra ready som",
-    rank: "🥇 尺寸 NO.1 · 现货最小三明治",
-    vendor: "瑞莎 + 微雪",
-    model: "Radxa CM5 + Waveshare CM4-NANO-B",
+    cat: "ultra som",
+    rank: "⚠️ 原 NO.1 (混搭排雷) · 仅限单买核心板自绘底板",
+    vendor: "瑞莎 + 微雪 (排雷)",
+    model: "Radxa CM5 (55×40) [⚠️禁配微雪 CM4-NANO-B 免改直插]",
     soc: "RK3588S2 · 8/16GB LPDDR4X + 焊死 64GB eMMC",
     somSize: "55 × 40 mm (核心板)",
-    baseSize: "装机 56 × 41 × 18 mm (2,296 mm² · ~42g)",
-    conn: "3×100P BTB 扣合 · 1×千兆RJ45 · 1×标准22P 4L CSI · 40P GPIO · Type-C",
-    res: "德创信 22Pin 软排线直插底板免转接板！4Pin 同步接 40P GPIO（无 M.2 NVMe 槽）",
-    price: "¥555 ~ ¥695 (16G全套)",
+    baseSize: "微雪底板 56 × 41 × 18 mm (⚠️原理图实查3处冲突!)",
+    conn: "CM5 要求 Pin77~87 输入 4.0V · 微雪底板直灌 5V + 15Pin 2-Lane CSI + I2C强拉3.3V",
+    res: "❌ 原厂原理图实锤不可免转接线直插！仅建议单买 Radxa CM5 配自绘 4.0V 底板或官方 IO 板",
+    price: "核心板单买 ¥430~¥560",
     tbLinks: [
-      { label: "🛒 Radxa CM5 核心板淘宝页", url: "https://www.taobao.com/list/item/aERULzhYb1g1ay9tZjRRY00vSnhmQT09.htm" },
-      { label: "🛒 微雪 CM4-NANO-B 千兆微底板", url: "https://www.taobao.com/list/product/cm4%E5%8D%83%E5%85%86.htm" }
+      { label: "🛒 Radxa CM5 核心板淘宝页", url: "https://www.taobao.com/list/item/aERULzhYb1g1ay9tZjRRY00vSnhmQT09.htm" }
     ],
     docLinks: [
-      { label: "📘 Radxa CM5 官方文档/原理图", url: "https://docs.radxa.com/som/cm/cm5" },
-      { label: "📘 微雪 CM4-NANO-B Wiki/原理图", url: "https://www.waveshare.net/wiki/CM4-NANO-B" }
+      { label: "📄 本地已存：Radxa CM5 V2.21 原理图PDF", url: "docs/datasheets/Radxa_CM5_V2.21_Schematic.pdf" },
+      { label: "📄 本地已存：微雪 Nano-B 原理图PDF(排雷)", url: "docs/datasheets/Waveshare_CM4_NANO_B_Schematic.pdf" }
     ],
-    note: "免画 PCB 的全网最小体积极限！建议首套多拍一块官方 CM5 IO 底板专供桌面 MaskRom 刷机对照。"
+    note: "重要订正：微雪 CM4-NANO-B 实为 15Pin 1.0mm 2-Lane 且 3.3V I2C 倒灌 1.8V、5V 直灌 4V SYSIN，不画底板请直接选下方 ROCK 5C 或 鲁班猫 4-V1！"
   },
   {
     cat: "ultra som",
@@ -181,24 +194,44 @@ window.PORTAL_DATA.somCatalog = [
   },
   {
     cat: "ready sbc",
-    rank: "🥉 性价比 NO.1 · 原厂一体小单板",
+    rank: "🥇 免画板即插 NO.1 · 100% 零制板",
     vendor: "瑞莎 Radxa",
     model: "ROCK 5C (+ 扣式64G eMMC + 官方AC020排线)",
     soc: "RK3588S2 · 8/16/32GB LPDDR4X + 扣式 eMMC",
     somSize: "一体式单板机 (无独立核心板)",
     baseSize: "装机 86 × 56 × 21 mm (4,816 mm² · ~48g)",
-    conn: "1×千兆RJ45 · 1×31P 4L CSI(配AC020转22P) · 40P GPIO · Wi-Fi 6 · 4×USB-A",
-    res: "原厂一体零跨品牌兼容问题！本库现成提供 radxa_rock5c_sc233hgs_overlay.dts 直接点亮！",
+    conn: "1×千兆RJ45 · 1×31P 4L CSI(配AC020转22P) · 原生1.8V I2C3/RST · Wi-Fi 6 · 4×USB-A",
+    res: "连相机小转接板都不用画！官方 AC020 排线(¥20)直插德创信 22Pin，本库现成提供专属 DTS！",
     price: "¥565 ~ ¥615 (含16G+eMMC+排线)",
     tbLinks: [
       { label: "🛒 淘宝搜 瑞莎 ROCK 5C 主板", url: "https://s.taobao.com/search?q=%E7%91%9E%E8%8E%8E+ROCK+5C" },
       { label: "🛒 淘宝搜 瑞莎 AC020 31P转22P排线", url: "https://s.taobao.com/search?q=Radxa+AC020" }
     ],
     docLinks: [
-      { label: "📘 ROCK 5C 官方手册与原理图下载", url: "https://docs.radxa.com/rock5/rock5c" },
+      { label: "📄 本地已存：ROCK 5C V1.1 完整原理图PDF", url: "docs/datasheets/Radxa_ROCK_5C_Schematic_V1.1.pdf" },
       { label: "📄 本库现成：ROCK 5C 专用设备树 DTS", url: "rk_official_ref/radxa_rock5c_sc233hgs_overlay.dts" }
     ],
-    note: "若安装仓放得下 86×56mm 且后期不画定制底板，买它最便宜省心！切记必配扣式 eMMC 模块防振动掉盘。"
+    note: "坚决不画任何 PCB 的最省心首选！注意原理图 P18 显示 RTC 芯片默认空贴，且务必另购扣式 eMMC 模块防振动掉盘。"
+  },
+  {
+    cat: "ready nvme sbc",
+    rank: "🛡️ 同体积强振/录包/双CAN王 · 比5C还短1mm!",
+    vendor: "野火 EmbedFire",
+    model: "鲁班猫 4-V1 (LubanCat-4 V1, 丝印 EBF410116V1R0)",
+    soc: "RK3588S · 8/16GB LPDDR4X + 主板焊死 64/128GB eMMC!",
+    somSize: "一体式工业单板机 (焊死BGA eMMC抗强振)",
+    baseSize: "装机 85 × 56 × 20 mm (4,760 mm² · 比 ROCK 5C 短 1mm!)",
+    conn: "1×千兆RJ45 · 3×松下30P锁扣BTB相机座(CAM0满血4L) · 背面MiniPCIe(mSATA固态/4G) · 2×CAN · 实焊RTC",
+    res: "强振焊死 eMMC + mSATA 高速录包 + 双路 CAN + 独立 3P 调试串口 + 实体 MaskRom 键！仅需嘉立创 ¥0 打样 20×18mm 2层纯连线相机转接片！",
+    price: "¥580 ~ ¥655 (含16G+焊死64G eMMC)",
+    tbLinks: [
+      { label: "🛒 淘宝搜 野火 鲁班猫4 V1", url: "https://s.taobao.com/search?q=%E9%87%8E%E7%81%AB+%E9%B2%81%E7%8F%AD%E7%8C%AB4+RK3588S" }
+    ],
+    docLinks: [
+      { label: "📄 本地已存：鲁班猫 4 / 4-V1 硬件规格书PDF", url: "docs/datasheets/EmbedFire_LubanCat4_Hardware_Spec_V1.2.1.pdf" },
+      { label: "📄 本库现成：鲁班猫 4 CAM0 专用 DTS", url: "rk_official_ref/lubancat4_cam0_sc233hgs_overlay.dts" }
+    ],
+    note: "上无人机/旋转雷达强振环境、需要 mSATA SSD 录百GB数据包或双 CAN 接飞控时的同尺寸最强王者！"
   },
   {
     cat: "ready nvme sbc",
@@ -243,13 +276,61 @@ window.PORTAL_DATA.somCatalog = [
 
 window.PORTAL_DATA.tab2 = `
 <div class="page-header">
-  <div class="kicker">Module 02 · Focused Top-5 RK3588S Compute Selection Matrix (Size Priority)</div>
-  <h2>主控选型直列对比表：精选 5 款最具优势 <code class="inline">RK3588S</code> 方案（尺寸优先 + 资源/价格/淘宝同屏 PK）</h2>
-  <p>已砍掉所有冗余工控大板，聚焦 <strong>5 款最小体积代表作</strong>（2 款极限核心板方案 + 2 款银行卡级小单板 + 1 款原厂 NVMe 核心板套件），直接列对比表拍板。</p>
+  <div class="kicker">Module 02 · Zero-Custom-Baseboard Top-3 Showdown + Top-5 RK3588S Selection Matrix</div>
+  <h2>主控选型总决选：置顶「免画底板三强重点对比 &amp; 原厂原理图线序核查」+ 精选 5 款全资源矩阵</h2>
+  <p>先解决<strong>「不自己画 RK 底板到底怎么选、为什么第 1 款不能免转接线直插」</strong>的底层原理图真相（<strong>NO.1 CM5+Nano排雷 vs NO.3 ROCK 5C vs 野火鲁班猫 4-V1</strong>），再看下方 5 款代表方案 24 项全外设总表。</p>
+</div>
+
+<div class="card" style="border-top:4px solid var(--warn);">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+    <h3 style="margin:0;">⚡ 置顶表零：不画底板三强决选（<code class="inline">NO.1 CM5+Nano排雷</code> vs <code class="inline">瑞莎 ROCK 5C</code> vs <code class="inline">野火 鲁班猫 4-V1</code>）</h3>
+    <a class="btn-link" href="compare.html#sec-showdown3" target="_blank">🔍 打开对比专页查看完整 22Pin 逐针线序对照大表 ↗</a>
+  </div>
+  <div class="alert alert-warn" style="margin-bottom:14px;font-size:13px;line-height:1.65;">
+    <strong>📄 原厂原理图实锤订正：</strong> 经核查 <a href="docs/datasheets/Waveshare_CM4_NANO_B_Schematic.pdf" target="_blank" style="color:var(--primary);">微雪 CM4-NANO-B 原理图 (P1)</a> 与 <a href="docs/datasheets/Radxa_CM5_V2.21_Schematic.pdf" target="_blank" style="color:var(--primary);">Radxa CM5 原理图 (P3/P4/P17)</a>，微雪底板相机口实为 <strong><code class="inline">15Pin 1.0mm</code> 2-Lane</strong>（非 22Pin 4-Lane，CM5 的 4-Lane <code class="inline">CAM1</code> 未引出），且 <code class="inline">CM-R1/R2</code> 将 I2C 强拉至 <strong><code class="inline">3.3V</code></strong>（超压倒灌 1.8V SoC 与传感器），同时 B2B <code class="inline">Pin77~87</code> 把 <strong><code class="inline">5V</code></strong> 硬灌进 CM5 要求的 <strong><code class="inline">4.0V</code></strong>！因此<strong>不画底板严禁选 NO.1 混搭，真正决胜局在 <code class="inline">ROCK 5C (86×56mm)</code> 与 <code class="inline">鲁班猫 4-V1 (85×56mm)</code> 之间</strong>：
+  </div>
+  <div class="table-wrap" style="margin-bottom:0;">
+    <table>
+      <thead>
+        <tr>
+          <th style="min-width:135px;">核心决策项</th>
+          <th style="border-top:3px solid var(--danger);">⚠️ 原 NO.1：Radxa CM5 + 微雪 Nano-B</th>
+          <th style="border-top:3px solid var(--success);">🏆 瑞莎 Radxa ROCK 5C (原 NO.3)</th>
+          <th style="border-top:3px solid var(--primary);">🛡️ 野火 鲁班猫 4-V1 (LubanCat-4 V1)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>物理尺寸 &amp; 面积</strong></td>
+          <td><code class="inline">56 × 41 × 18 mm</code> (<code class="inline">2,296 mm²</code>)</td>
+          <td><code class="inline">86 × 56 × 21 mm</code> (<code class="inline">4,816 mm²</code>)</td>
+          <td><strong style="color:var(--primary);"><code class="inline">85 × 56 × 20 mm</code> (<code class="inline">4,760 mm²</code> · 比5C还短1mm!)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>相机接口 &amp; 接法</strong></td>
+          <td>❌ <code class="inline">15P 1.0mm</code> 仅2-Lane + <code class="inline">3.3V</code> I2C冲突，<strong>不能直插！</strong></td>
+          <td>✅ <code class="inline">31P 0.3mm (J12)</code> 原生 <strong>1.8V I2C3/RST + 4-Lane</strong>，买 <strong><code class="inline">¥20 AC020</code> 软排线 100% 零画板直插！</strong></td>
+          <td>✅ 3×松下 <code class="inline">AXE530127D</code> 锁扣 30P BTB (<code class="inline">CAM0</code> 满血 4-Lane + 原生 1.8V)，配嘉立创 <strong><code class="inline">¥0</code> 打样 <code class="inline">20×18mm</code> 2层纯连线转接片</strong>！</td>
+        </tr>
+        <tr>
+          <td><strong>eMMC &amp; 固态录包</strong></td>
+          <td>核心板焊死 64G · ❌ 无固态槽</td>
+          <td>⚠️ 底部<strong>扣式 eMMC</strong> (另购) · ❌ 无板载固态槽</td>
+          <td>🏆 <strong>主板 BGA 焊死 64/128G eMMC</strong> + <strong>背面 MiniPCIe 直插 <code class="inline">mSATA SSD (5Gbps)</code> 高速录包或 4G 卡！</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Wi-Fi / CAN / RTC / 按键</strong></td>
+          <td>❌ 无Wi-Fi · ❌ 无CAN · ❌ 无RTC</td>
+          <td>✅ <strong>板载 Wi-Fi 6 + BT5.4</strong> · 1×CAN · ⚠️ 原理图P18 RTC默认空贴 · MaskRom为空焊盘</td>
+          <td>⭕ MiniPCIe/USB Wi-Fi · 🏆 <strong>2×原生CAN + 独立3P调试串口 + 实焊硬件RTC + 实体MaskRom按键！</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>
 
 <div class="card">
-  <h3>表一：精选 5 款 <code class="inline">RK3588S / RK3588</code> 主控 <strong>24 项全维度外设与资源</strong>并排对比总表（尺寸优先 · 零盲区排查）</h3>
+  <h3>表一：精选 5 款 <code class="inline">RK3588S / RK3588</code> 主控 <strong>24 项全维度外设与资源</strong>并排对比总表（尺寸优先 · 已订正原理图排雷项）</h3>
   <p style="font-size:13px;color:var(--text-muted);margin-top:0;">已补齐 <strong>无线 Wi-Fi/蓝牙、USB 3.0/2.0 明细、PCIe 通道代数、CSI 真实 Lane 数、HDMI/DSI 显示、飞控 UART/CAN/PWM/ADC 总线、RTC 断电守时电池座、温控风扇座与 VPU 硬编解码</strong> 等全部工程细节，点击分类标签可快速聚焦：</p>
   <div class="filter-bar" id="rkMatrixFilterBar">
     <button class="pill-btn active" onclick="filterRkMatrix('all', this)">显示全部 24 项硬核指标</button>
@@ -359,17 +440,17 @@ window.PORTAL_DATA.tab2 = `
         <!-- 维度组 3：视觉相机、显示与有线/无线网络 -->
         <tr data-mcat="media">
           <td><strong>11. MIPI CSI 相机总资源</strong></td>
-          <td><strong>1 路 4-Lane CSI</strong><br/>(<code class="inline">22Pin 0.5mm</code> 翻盖标准座)</td>
+          <td>⚠️ <strong style="color:var(--danger);">仅 1 路 2-Lane CSI!</strong><br/>(<code class="inline">15Pin 1.0mm</code> 座；4L CAM1悬空)</td>
           <td><strong style="color:var(--primary);">高达 6 路 CSI!</strong> (2×4L DCPHY<br/>+ 4×2L/2×4L DPHY，支持多目)</td>
-          <td><strong>1 路 4-Lane CSI</strong> (可拆2×2L)<br/>(<code class="inline">31Pin 0.3mm</code> 瑞莎座)</td>
+          <td><strong>1 路 4-Lane CSI</strong> (可拆2×2L)<br/>(<code class="inline">31Pin 0.3mm</code> 瑞莎座 <code class="inline">J12</code>)</td>
           <td><strong>2 路 4-Lane CSI</strong><br/>(1路CSI + 1路D/C-PHY)</td>
           <td>⚠️ <strong style="color:var(--warn);">4 路 2-Lane CSI!</strong><br/><span style="font-size:12px;color:var(--text-muted);">(标准底板每口仅引出2-Lane!)</span></td>
         </tr>
         <tr data-mcat="media" style="background:rgba(52,211,153,0.06);">
           <td><strong>12. 接德创信 <code class="inline">SC233HGS</code></strong></td>
-          <td><strong style="color:var(--success);">⭐ 22Pin 软排线直插底板！</strong><br/>免任何转接板，4-Lane 满血</td>
+          <td>❌ <strong style="color:var(--danger);">不可免改直插！</strong><br/>15P插不进22P，且I2C强拉3.3V</td>
           <td><strong style="color:var(--primary);">⭐ 底板直焊 22P+4P分压座！</strong><br/>免转接板、免外部飞线</td>
-          <td><strong style="color:var(--success);">⭐ 加官方 AC020 排线(¥20)直插</strong><br/>本库现成提供专属 DTS</td>
+          <td><strong style="color:var(--success);">⭐ 加官方 AC020 排线(¥20)直插</strong><br/>原生 1.8V I2C3/RST · 现成 DTS</td>
           <td>需配香橙派转 22Pin 转接线/小板<br/>支持 4-Lane 满血接入</td>
           <td>需转接线，且驱动需加一行<br/><code class="inline">{0x3018, 0x3A}</code> 切为 2-Lane</td>
         </tr>
@@ -459,9 +540,9 @@ window.PORTAL_DATA.tab2 = `
         </tr>
         <tr data-mcat="verdict" style="background:rgba(251,191,36,0.07);">
           <td><strong>23. ⚠️ 拍板前必看短板排雷</strong></td>
-          <td>🚨 <strong>无板载Wi-Fi、无USB3.0、无NVMe、无RTC电池座</strong>；跨品牌建议多买块官方 IO 底板专用于刷机。</td>
+          <td>🚨 <strong>实查原理图：15P 2-Lane非22P、3.3V上拉倒灌1.8V、5V直灌4V SYSIN、无Wi-Fi/USB3</strong>！免改板请直接淘汰此组合。</td>
           <td>🚨 唯一门槛是需花 <strong>5~7 天画一块微底板</strong>打样焊接（不适合明天就要上电看图）。</td>
-          <td>🚨 投影面积是第1款的 <strong>2.1倍</strong>，双层 USB 座把厚度锁死在 <strong>21mm</strong>，无原生 NVMe 槽。</td>
+          <td>🚨 面积 86×56mm、高 21mm，无板载固态槽、原理图P18 RTC默认空贴（需焊死eMMC+mSATA+双CAN选<strong>野火鲁班猫4-V1</strong>）。</td>
           <td>🚨 面积同样约 2.17 倍、高 20mm；<strong>CSI 非树莓派标准 22P 线序</strong>，需做转接线。</td>
           <td>🚨 90×66 标准底板 <strong>无板载Wi-Fi、CSI每口仅 2-Lane、GPIO为12P软排线座</strong>（飞线稍麻烦）。</td>
         </tr>

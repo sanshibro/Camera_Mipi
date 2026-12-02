@@ -5,18 +5,18 @@ window.PORTAL_DATA = window.PORTAL_DATA || {};
  * ========================================================================= */
 window.PORTAL_DATA.sc233BoardPlans = {
   som_nano: {
-    title: "方案 A（现货最小三明治 · 56 × 41 mm）：瑞莎 Radxa CM5 + 微雪 CM4-NANO-B + 德创信 DECXIN-3535V1",
-    tag: "🏆 成品免画板最小体积 · 2296 mm² 火柴盒级",
-    summary: "核心板 (55×40mm) 与微雪 Nano-B 底板 (56×41mm) 上下精准叠合，底板自带千兆网口 + 22Pin 4-Lane CSI 座直插德创信 SC233HGS 模组！",
+    title: "方案 A（免画大底板工业强振王 · 85 × 56 mm）：野火 鲁班猫 4-V1 + 20×18mm 30P转22P被动片 + 德创信 DECXIN-3535V1",
+    tag: "🛡️ 焊死eMMC + mSATA录包 + 双CAN + 实焊RTC (附原NO.1排雷)",
+    summary: "比 ROCK 5C 还短 1mm (85×56mm)！主板焊死 eMMC、背面可插 mSATA 固态盘录百GB点云包、自带双路 CAN 与实焊 RTC；仅需嘉立创 ¥0 打样一块指甲盖大小 (20×18mm) 的 2 层纯连线相机转接片！（注：原微雪 CM4-NANO-B 因原厂原理图实查为 15Pin 2-Lane + 3.3V上拉 + 5V灌4V 已淘汰排雷）",
     hwSteps: `
       <ol style="padding-left:18px;font-size:13.5px;margin:0;">
-        <li><strong>扣合核心板：</strong> 将 <code class="inline">Radxa CM5 (8GB/16GB + 64GB eMMC)</code> 对准微雪 <code class="inline">CM4-NANO-B</code> 顶面的两排高密 BTB 连接器垂直均匀按紧（听到清脆“咔哒”声，四角用 M2.5 尼龙柱锁紧防振；买底板时选<strong>不焊 40Pin 排针版</strong>可把整机厚度压在 18mm 内）。</li>
-        <li><strong>22Pin FPC 排线防呆核对（极其重要！）：</strong> 德创信 <code class="inline">DECXIN-3535V1</code> 底部是 <code class="inline">0.5mm 22Pin 下接翻盖座</code>（Pin1 为 <code class="inline">VCC3.3V</code>，Pin22 为 <code class="inline">GND</code>）；微雪 <code class="inline">CM4-NANO-B</code> 也是树莓派标准 22Pin 座。<strong>插上排线但先别通电！</strong> 用万用表蜂鸣档测：相机端 <code class="inline">Pin1 (VCC3.3V)</code> 必须与底板 22Pin 座的 <code class="inline">3.3V</code> 脚导通（若不通反而是 Pin22 导通，说明同向/反向排线买反了，换一根异面/同面 22Pin 排线即可，绝不会烧相机！）。</li>
-        <li><strong>4Pin 硬同步座飞线：</strong> 将德创信顶部附送的 <code class="inline">4Pin 1.25mm</code> 线束插好：<code class="inline">Pin4 (GND)</code> 接底板 GND；外部雷达同步板发来的 <code class="inline">3.3V</code> 脉冲经 <code class="inline">10kΩ + 15kΩ</code> 电阻分压成 <code class="inline">1.98V</code> 后接 <code class="inline">Pin1 (TRG)</code>；<code class="inline">Pin3 (STRB)</code> 接核心板 1.8V/3.3V 中断 GPIO 测算曝光中点。</li>
-        <li><strong>跨生态安全刷机提示：</strong> 建议首套采购时顺手带一块瑞莎原厂 <code class="inline">Radxa CM5 IO</code> 底板专门放在桌上通过 Type-C OTG 刷系统与调通内核，调好后再把核心板扣回 <code class="inline">56×41mm</code> 的 Nano-B 底板上装机起飞！</li>
+        <li><strong>为什么替换掉微雪 CM4-NANO-B？</strong> 实查 <a href="docs/datasheets/Waveshare_CM4_NANO_B_Schematic.pdf" target="_blank" style="color:var(--primary);">CM4-NANO-B 原理图</a> 发现其 <code class="inline">CSI0</code> 为 <code class="inline">15Pin 1.0mm</code> 2-Lane 且 <code class="inline">CM-R1/R2</code> 强拉 <code class="inline">3.3V</code> 倒灌 1.8V 芯片，同时把 5V 直灌进 <code class="inline">Radxa CM5</code> 的 4.0V <code class="inline">VCC_SYSIN</code>，因此不画底板时改用同为银行卡级的 <strong>野火 鲁班猫 4-V1 (<code class="inline">85×56mm</code>)</strong> 或 <strong>瑞莎 ROCK 5C (<code class="inline">86×56mm</code>)</strong>。</li>
+        <li><strong>嘉立创 ¥0 打样 20×18mm 相机小转接片（0芯片纯连线）：</strong> 正面放一颗松下 <code class="inline">AXE630124</code>（30Pin 0.4mm 公头）扣入鲁班猫背面 <strong><code class="inline">CAM0</code> 母座</strong>（⚠️严禁插 <code class="inline">CAM2</code>！）；背面放一颗 <code class="inline">22Pin 0.5mm 翻盖下接座</code>（<code class="inline">Pin1=3.3V</code>, <code class="inline">Pin2/3=I2C1_SDA/SCL 1.8V</code>, <code class="inline">Pin5=NC悬空</code>, <code class="inline">Pin6=GPIO1_A4</code>, <code class="inline">Pin8~21=DCPHY0 4-Lane</code>）+ 一颗 <code class="inline">4Pin 1.25mm 同步座</code>（板上顺手放好 <code class="inline">10kΩ+15kΩ</code> 0402 分压电阻接雷达 3.3V 脉冲！）。</li>
+        <li><strong>mSATA 高速录包与双 CAN 接线：</strong> 在鲁班猫 4-V1 背面 <code class="inline">Mini PCIe</code> 槽装入一块半高/全高 <code class="inline">mSATA SSD</code>（5Gbps 高速录制未压缩点云+图像包）；40Pin 的 <code class="inline">Pin7/11 (CAN0)</code> 或 <code class="inline">Pin38/40 (CAN2)</code> 外接 3.3V CAN 收发器连飞控/底盘；独立 3Pin Debug 排针插串口调试器。</li>
+        <li><strong>加载现成设备树：</strong> 直接编译加载本库预置的 <a href="rk_official_ref/lubancat4_cam0_sc233hgs_overlay.dts" target="_blank" style="color:var(--primary);">lubancat4_cam0_sc233hgs_overlay.dts</a>，配合 <code class="inline">sc233hgs_default_default.json</code> 一步出真彩画面！</li>
       </ol>
     `,
-    dtsFile: "rk_official_ref/rk3588s_som_sc233hgs_overlay.dts"
+    dtsFile: "rk_official_ref/lubancat4_cam0_sc233hgs_overlay.dts"
   },
   opi_cm5: {
     title: "方案 B（原厂最小套装 + NVMe · 90 × 66 mm）：香橙派 OrangePi CM5 + 官方底板 + 德创信 DECXIN-3535V1",
@@ -166,12 +166,12 @@ window.PORTAL_DATA.tab4 = `
 </div>
 
 <div class="card">
-  <h3>三、精选 5 款主控接线实操一键切换指南（点击对应方案查看逐条接线动作）</h3>
+  <h3>三、重点主控接线实操一键切换指南（点击对应方案查看逐条接线动作）</h3>
   <div class="filter-bar">
-    <button class="pill-btn active" onclick="selectSc233Plan('som_nano', this)">🥇 1. Radxa CM5 + 微雪 Nano-B (56×41mm 成品最小)</button>
-    <button class="pill-btn" onclick="selectSc233Plan('custom_blade', this)">🥈 2. 超薄核心板 + 自绘刀片底板 (46×51×9mm)</button>
-    <button class="pill-btn" onclick="selectSc233Plan('rock5c_sbc', this)">🥉 3/4. 瑞莎 ROCK 5C / 香橙派 5 Pro (86~89×56mm 单板)</button>
-    <button class="pill-btn" onclick="selectSc233Plan('opi_cm5', this)">5️⃣ 5. 香橙派 CM5 + 原厂底板 (90×66mm 三网口+NVMe)</button>
+    <button class="pill-btn active" onclick="selectSc233Plan('rock5c_sbc', this)">🥇 1. 瑞莎 ROCK 5C + AC020 (86×56mm 真·100%零画板直插)</button>
+    <button class="pill-btn" onclick="selectSc233Plan('som_nano', this)">🛡️ 2. 野火鲁班猫 4-V1 (85×56mm 焊死eMMC+mSATA+双CAN)</button>
+    <button class="pill-btn" onclick="selectSc233Plan('custom_blade', this)">🥈 3. 超薄核心板 + 自绘刀片底板 (46×51×9mm 体积王)</button>
+    <button class="pill-btn" onclick="selectSc233Plan('opi_cm5', this)">5️⃣ 4. 香橙派 CM5 + 原厂底板 (90×66mm 三网口+NVMe)</button>
   </div>
   <div id="sc233PlanBox" style="margin-top:14px;"></div>
 </div>
@@ -229,7 +229,7 @@ window.PORTAL_DATA.tab4 = `
     <p style="font-size:13.5px;">若你想做方案 C（把整机压到 <code class="inline">46×51×9mm</code> 或 <code class="inline">55×42×10mm</code>），打开嘉立创 EDA 专业版照着这 6 条画即可一次打样成功：</p>
     <ol style="padding-left:18px;font-size:13px;margin:0;">
       <li><strong>直接导入官方开源封装免手画：</strong> 选 <code class="inline">Radxa CM5 / ArmSoM</code> 直接下载官网 DXF 与立创/AD 库；选 <code class="inline">野火 BTB</code> 直接打开野火开源底板工程删掉 HDMI/声卡/屏幕电路（仅留核心板 4 颗 <code class="inline">DF40C-100DS</code> 母座，立创商城编号搜 <code class="inline">DF40C-100DS-0.4V</code>，选 <strong>1.5mm 或 3.0mm 低合高款</strong>）。</li>
-      <li><strong>电源树极简且千万看准核心板电压：</strong> <code class="inline">CM5</code> 系核心板吃 <strong><code class="inline">5.0V</code></strong>，而<strong>野火鲁班猫 4/5-BTB 核心板吃 <code class="inline">4.0V (VCC4V0_SYS)</code></strong>（千万看准规格书 P18，喂 5V 会烧 PMIC！）。用一颗 <code class="inline">MP8759GD</code>（支持 12V~26V 电池直入，输出 8A）出主电源，再加一颗超小 SOT23-5 的 <code class="inline">RT9013-33GB</code> 专供相机 <code class="inline">3.3V</code>。</li>
+      <li><strong>电源树极简且千万看准核心板电压：</strong> 香橙派 <code class="inline">OrangePi CM5</code> 吃 <strong><code class="inline">5.0V</code></strong>，而<strong>瑞莎 <code class="inline">Radxa CM5</code>（原理图 P3/P4 <code class="inline">Pin77~87</code>）与野火鲁班猫 4/5-BTB 核心板均要求吃 <code class="inline">4.0V (VCC_SYSIN / VCC4V0_SYS)</code></strong>！用一颗 <code class="inline">MP8759GD</code>（支持 12V~26V 电池直入，输出 8A 调至 4.0V/5.0V）出主电源，再加一颗超小 SOT23-5 的 <code class="inline">RT9013-33GB</code> 专供相机 <code class="inline">3.3V</code>。</li>
       <li><strong>砍掉 14mm 高 RJ45，改用超薄网变 + 航插：</strong> 若核心板内置千兆 PHY（如 Radxa/OrangePi CM5），底板背面只贴一颗 <code class="inline">1.8mm</code> 厚的微型千兆网络变压器（如 <code class="inline">SG24001G / HX5008NL</code>），次级 4 对差分线 <code class="inline">MDI0~3±</code> 直接连到边缘 <code class="inline">GH1.25-8Pin 卧贴锁扣座</code>，高度瞬间省掉 11mm！</li>
       <li><strong>选择嘉立创免费 6 层沉金板（盘中孔）：</strong> 板厚选 <code class="inline">1.0mm</code> 或 <code class="inline">1.2mm</code>，使用嘉立创 <code class="inline">3313</code> 标准叠层，第 2 层和第 5 层铺完整 GND 平面。</li>
       <li><strong>MIPI 4-Lane 100Ω 差分阻抗与等长规则：</strong> 在嘉立创阻抗神器算好线宽/间距（通常外层约 <code class="inline">4.2mil / 5.0mil</code>），<code class="inline">MCP/MCN</code> 与 <code class="inline">MD0~MD3</code> 共 5 对差分线尽量少打过孔，对内 P/N 等长误差控制在 <strong><code class="inline">≤ 5mil (0.127mm)</code></strong>，对间误差 <code class="inline">≤ 50mil</code>。</li>

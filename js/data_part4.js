@@ -19,7 +19,7 @@ window.PORTAL_DATA.cameras = [
     price: "¥262 ~ ¥302 (含166°/200°鱼眼)",
     rk_diff: "easy",
     lens_match: "随单选 M12-166° / 200° 全景镜头，或自拧 f=1.5mm IR650 鱼眼",
-    note: "黄金标准件！底部 22Pin 直插【微雪 CM4-NANO-B (56×41mm)】或自绘刀片底板免转接板；顶部独立 4Pin 硬同步座直接接 TRG/STRB！"
+    note: "黄金标准件！配【瑞莎 ROCK 5C + ¥20 AC020排线】100% 零画板直插，或配【野火鲁班猫 4-V1 + ¥0 20×18mm转接片】上强振云台；顶部独立 4Pin 硬同步座直接接 TRG/STRB！"
   },
   {
     rank: "📐 24Pin 紧凑工业款",
@@ -166,6 +166,24 @@ window.PORTAL_DATA.tab9 = `
       <span class="badge badge-ok">直接上板 · RK3588 ISP30 (755KB)</span>
       <h4 style="margin:8px 0 4px;color:var(--success);">sc233hgs_default_default.json</h4>
       <p style="margin:0;font-size:12.5px;color:var(--text-muted);">本库专制 ISP30 调优文件（已修正线性 GainRange、BLC=256、锁 ≤3ms 短曝光、关 TNR/LSC）。</p>
+    </a>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:12px;">
+    <a href="docs/datasheets/Radxa_ROCK_5C_Schematic_V1.1.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1.5px solid var(--success);background:var(--success-dim);display:block;">
+      <span class="badge badge-ok">原厂原理图 · ROCK 5C V1.1 (25页)</span>
+      <h4 style="margin:8px 0 4px;color:var(--success);">瑞莎 ROCK 5C 官方完整原理图</h4>
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">第 8 页 (1.8V VCCIO1/MIPI) 与第 17 页 (J12 31Pin 相机座) 逐针定义、第 18 页 RTC 空贴说明。</p>
+    </a>
+    <a href="docs/datasheets/EmbedFire_LubanCat4_Hardware_Spec_V1.2.1.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1.5px solid var(--primary);background:var(--primary-dim);display:block;">
+      <span class="badge badge-ok">原厂规格书 · 鲁班猫 4 / 4-V1 (38页)</span>
+      <h4 style="margin:8px 0 4px;color:var(--primary);">野火鲁班猫 4-V1 硬件规格书 V1.2.1</h4>
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">85×56mm 尺寸图、4-V1 双路 CAN/5×UART 表、MiniPCIe/mSATA 录包与松下 AXE530127D 说明。</p>
+    </a>
+    <a href="docs/datasheets/Waveshare_CM4_NANO_B_Schematic.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1.5px solid var(--warn);background:var(--bg-elev);display:block;">
+      <span class="badge badge-warn">排雷铁证 · 微雪 Nano-B 原理图 (1页)</span>
+      <h4 style="margin:8px 0 4px;color:var(--warn);">Waveshare CM4-NANO-B 原理图</h4>
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">实锤 CSI0 为 15Pin 1.0mm 2-Lane、CM-R1/R2 强上拉 3.3V 且 Pin77~87 直灌 5V（对照 <a href="docs/datasheets/Radxa_CM5_V2.21_Schematic.pdf" target="_blank" style="color:var(--primary);">CM5 V2.21 原理图</a>）。</p>
     </a>
   </div>
 
