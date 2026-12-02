@@ -82,18 +82,18 @@ window.PORTAL_DATA.tab1 = `
           <td><strong>香橙派 OrangePi 5 Pro</strong><br/><span style="font-size:12px;color:var(--text-muted);">原厂一体式单板机 SBC (LPDDR5)</span></td>
           <td><strong>89 × 56 × 20 mm</strong><br/><code class="inline">4,984 mm²</code> (<strong>2.17×</strong> · ~62g)</td>
           <td>扣式 eMMC 座 +<br/><strong style="color:var(--primary);">背面原生 M.2 2280 NVMe!</strong></td>
-          <td>1×千兆 RJ45 + Wi-Fi 5<br/>2×4L CSI (香橙派线序需转接)</td>
+          <td>1×千兆 + <strong>Wi-Fi 5/BT5</strong><br/>2×4L CSI (香橙派线序需转接)</td>
           <td><strong>¥650 ~ ¥750</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(不含SSD盘体)</span></td>
-          <td><strong>只比 ROCK 5C 长 3mm，却多带 M.2 NVMe 固态硬盘位</strong>，适合长时间高速录几百 GB 原始包。</td>
+          <td><strong>外设最均衡的银行卡单板！</strong>比 ROCK 5C 长 3mm 却多了 M.2 NVMe + 双 HDMI + 板载排针 USB2.0。</td>
         </tr>
         <tr>
-          <td><strong>5️⃣ NO.5</strong><br/><span class="badge">原厂CM5全能套</span></td>
-          <td><strong>香橙派 OrangePi CM5 + 官方微底板</strong><br/><span style="font-size:12px;color:var(--text-muted);">核心板(55×40) + 原厂最小底板</span></td>
+          <td><strong>5️⃣ NO.5</strong><br/><span class="badge">原厂CM5三网口</span></td>
+          <td><strong>香橙派 OrangePi CM5 + 官方标准底板</strong><br/><span style="font-size:12px;color:var(--text-muted);">核心板(55×40) + 原厂三网口底板</span></td>
           <td><strong>90 × 66 × 20 mm</strong><br/><code class="inline">5,940 mm²</code> (<strong>2.59×</strong> · 核心板 55×40)</td>
           <td>焊死 64G eMMC +<br/><strong style="color:var(--primary);">底板自带 M.2 NVMe 插槽!</strong></td>
-          <td><strong style="color:var(--success);">1×千兆 + 2×2.5G 三网口!</strong><br/>4×MIPI CSI (需核对转接)</td>
+          <td><strong style="color:var(--success);">1×千兆 + 2×2.5G 三网口!</strong><br/><span style="color:var(--warn);">⚠️ 4×2-Lane CSI + 12P FPC</span></td>
           <td><strong>¥650 ~ ¥769</strong></td>
-          <td><strong>100% 原厂核心板+底板免折腾 + 三网口 + NVMe</strong>，后期还能拔下 55×40 核心板换自绘小底板！</td>
+          <td><strong>三有线网口 + NVMe + 核心板二期可拔下缩体</strong>；注意标准底板无 Wi-Fi 且 CSI 仅 2-Lane。</td>
         </tr>
       </tbody>
     </table>
@@ -227,8 +227,8 @@ window.PORTAL_DATA.somCatalog = [
     soc: "RK3588S · 8/16GB + 核心板焊死 64GB eMMC",
     somSize: "55 × 40 mm (核心板可拔下复用!)",
     baseSize: "装机 90 × 66 × 20 mm (5,940 mm² · ~68g)",
-    conn: "3×100P BTB · 1×千兆 + 2×2.5G 三网口! · 4×MIPI CSI · 背面 M.2 NVMe · GPIO",
-    res: "同品牌原厂最小核心板套装（零兼容风险）+ 罕见三有线网口（雷达直连+电脑2.5G直连免交换机）！",
+    conn: "3×100P BTB · 1×千兆 + 2×2.5G 三网口! · 4×2L MIPI CSI · M.2 NVMe · 12P FPC GPIO",
+    res: "三有线网口（雷达直连+电脑2.5G直连免交换机）+ NVMe！⚠️注意90×66标准底板无板载Wi-Fi且每口CSI仅2-Lane。",
     price: "¥650 ~ ¥769 (16G核心板+原厂底板)",
     tbLinks: [
       { label: "🛒 香橙派 CM5 套件淘宝页", url: "https://goods.taobao.com/t/yongmao_3325/746c92ed80909f43a1b4ffb754ce08bf.html" },
@@ -249,139 +249,249 @@ window.PORTAL_DATA.tab2 = `
 </div>
 
 <div class="card">
-  <h3>表一：精选 5 款 <code class="inline">RK3588S / RK3588</code> 主控 14 项硬核指标并排直列对比表（按装机体积从小到大排序）</h3>
+  <h3>表一：精选 5 款 <code class="inline">RK3588S / RK3588</code> 主控 <strong>24 项全维度外设与资源</strong>并排对比总表（尺寸优先 · 零盲区排查）</h3>
+  <p style="font-size:13px;color:var(--text-muted);margin-top:0;">已补齐 <strong>无线 Wi-Fi/蓝牙、USB 3.0/2.0 明细、PCIe 通道代数、CSI 真实 Lane 数、HDMI/DSI 显示、飞控 UART/CAN/PWM/ADC 总线、RTC 断电守时电池座、温控风扇座与 VPU 硬编解码</strong> 等全部工程细节，点击分类标签可快速聚焦：</p>
+  <div class="filter-bar" id="rkMatrixFilterBar">
+    <button class="pill-btn active" onclick="filterRkMatrix('all', this)">显示全部 24 项硬核指标</button>
+    <button class="pill-btn" onclick="filterRkMatrix('dim', this)">📏 尺寸/重量/结构演进 (4项)</button>
+    <button class="pill-btn" onclick="filterRkMatrix('core', this)">🧠 算力/编解码/内存/NVMe (6项)</button>
+    <button class="pill-btn" onclick="filterRkMatrix('media', this)">📷 相机CSI/显示/网口/Wi-Fi (5项)</button>
+    <button class="pill-btn" onclick="filterRkMatrix('io', this)">🔌 USB/飞控UART/CAN/PWM/RTC (6项)</button>
+    <button class="pill-btn" onclick="filterRkMatrix('verdict', this)">⚠️ 价格与外设短板排雷 (3项)</button>
+  </div>
   <div class="table-wrap">
-    <table>
+    <table id="rkFullMatrixTable">
       <thead>
         <tr>
-          <th style="min-width:135px;">对比维度</th>
-          <th style="min-width:195px;border-top:3px solid var(--success);">🥇 1. Radxa CM5 +<br/>微雪 CM4-NANO-B</th>
-          <th style="min-width:195px;border-top:3px solid var(--primary);">🥈 2. ArmSoM-LM7/CM5<br/>+ 自绘刀片微底板</th>
-          <th style="min-width:195px;border-top:3px solid var(--warn);">🥉 3. 瑞莎 Radxa<br/>ROCK 5C (单板机)</th>
-          <th style="min-width:195px;border-top:3px solid var(--accent);">4️⃣ 4. 香橙派<br/>OrangePi 5 Pro</th>
-          <th style="min-width:195px;border-top:3px solid var(--primary);">5️⃣ 5. 香橙派 CM5<br/>+ 原厂微底板</th>
+          <th style="min-width:145px;">外设 / 资源维度</th>
+          <th style="min-width:205px;border-top:3px solid var(--success);">🥇 1. Radxa CM5 +<br/>微雪 CM4-NANO-B</th>
+          <th style="min-width:205px;border-top:3px solid var(--primary);">🥈 2. ArmSoM-LM7/CM5<br/>+ 自绘刀片微底板</th>
+          <th style="min-width:205px;border-top:3px solid var(--warn);">🥉 3. 瑞莎 Radxa<br/>ROCK 5C (单板机)</th>
+          <th style="min-width:205px;border-top:3px solid var(--accent);">4️⃣ 4. 香橙派<br/>OrangePi 5 Pro</th>
+          <th style="min-width:205px;border-top:3px solid var(--primary);">5️⃣ 5. 香橙派 CM5<br/>+ 90×66 标准底板</th>
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td><strong>核心定位标签</strong></td>
-          <td><span class="badge badge-ok">现货免画板最小体积</span></td>
-          <td><span class="badge">9mm超薄物理极限</span></td>
-          <td><span class="badge badge-warn">原厂单板性价比王</span></td>
-          <td><span class="badge">带NVMe最小单板机</span></td>
-          <td><span class="badge">原厂三网口+NVMe套</span></td>
+        <!-- 维度组 1：物理尺寸与结构演进 -->
+        <tr data-mcat="dim">
+          <td><strong>1. 架构与核心定位</strong></td>
+          <td><span class="badge badge-ok">现货免画板最小体积</span><br/>核心板 + 第三方微底板</td>
+          <td><span class="badge">9mm超薄物理极限</span><br/>LGA/BTB核心板 + <strong>自绘底板</strong></td>
+          <td><span class="badge badge-warn">原厂一体性价比王</span><br/><strong>一体式单板机 (SBC)</strong></td>
+          <td><span class="badge">全外设均衡NVMe单板</span><br/><strong>一体式单板机 (SBC)</strong></td>
+          <td><span class="badge">三网口+NVMe核心板套</span><br/>核心板 + <strong>原厂标准底板</strong></td>
         </tr>
-        <tr>
-          <td><strong>硬件形态架构</strong></td>
-          <td>核心板 + 第三方现货微底板</td>
-          <td>LGA/BTB核心板 + <strong>自绘底板</strong></td>
-          <td><strong>一体式单板机 (SBC)</strong></td>
-          <td><strong>一体式单板机 (SBC)</strong></td>
-          <td>核心板 + <strong>原厂配套底板</strong></td>
-        </tr>
-        <tr style="background:rgba(56,189,248,0.06);">
-          <td><strong>📏 装机长×宽×高</strong></td>
+        <tr data-mcat="dim" style="background:rgba(56,189,248,0.06);">
+          <td><strong>2. 装机长×宽×高</strong></td>
           <td><strong style="color:var(--success);font-size:14.5px;">56 × 41 × 18 mm</strong><br/><span style="font-size:12px;color:var(--text-muted);">(拆RJ45飞线可减至11mm高)</span></td>
           <td><strong style="color:var(--primary);font-size:14.5px;">46 × 51 × 9 mm</strong><br/><span style="font-size:12px;color:var(--text-muted);">(或 55×42×10mm 刀片级!)</span></td>
-          <td><strong>86 × 56 × 21 mm</strong><br/><span style="font-size:12px;color:var(--text-muted);">(双层USB座锁死高度21mm)</span></td>
+          <td><strong>86 × 56 × 21 mm</strong><br/><span style="font-size:12px;color:var(--text-muted);">(双层USB座锁死高21mm)</span></td>
           <td><strong>89 × 56 × 20 mm</strong><br/><span style="font-size:12px;color:var(--text-muted);">(仅比 ROCK 5C 长 3mm)</span></td>
-          <td><strong>90 × 66 × 20 mm</strong><br/><span style="font-size:12px;color:var(--text-muted);">(原厂底板里面积最小款)</span></td>
+          <td><strong>90 × 66 × 20 mm</strong><br/><span style="font-size:12px;color:var(--text-muted);">(原厂底板里体积最小款)</span></td>
         </tr>
-        <tr>
-          <td><strong>📐 投影面积与倍率</strong></td>
-          <td><strong style="color:var(--success);">2,296 mm² (1.00× 最小)</strong></td>
-          <td><strong style="color:var(--primary);">2,346 mm² (1.02×)</strong></td>
-          <td>4,816 mm² (2.10×)</td>
-          <td>4,984 mm² (2.17×)</td>
-          <td>5,940 mm² (2.59×)</td>
+        <tr data-mcat="dim">
+          <td><strong>3. 投影面积 &amp; 裸重</strong></td>
+          <td><strong style="color:var(--success);">2,296 mm² (1.00×)</strong> · ~42g</td>
+          <td><strong style="color:var(--primary);">2,346 mm² (1.02×)</strong> · <strong>~28g</strong></td>
+          <td>4,816 mm² (2.10×) · ~48g</td>
+          <td>4,984 mm² (2.17×) · ~62g</td>
+          <td>5,940 mm² (2.59×) · ~68g</td>
         </tr>
-        <tr>
-          <td><strong>核心板本体尺寸</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(二期缩体复用性)</span></td>
-          <td><code class="inline">55 × 40 mm</code><br/>✅ 二期可直接拔下换自绘板</td>
-          <td><code class="inline">45 × 50 × 4.5 mm</code><br/>✅ 一步到位终极紧凑形态</td>
-          <td>无 (芯片焊死在主板)<br/>❌ 后期无法缩体</td>
-          <td>无 (芯片焊死在主板)<br/>❌ 后期无法缩体</td>
-          <td><code class="inline">55 × 40 mm</code><br/>✅ 二期可直接拔下换自绘板</td>
+        <tr data-mcat="dim">
+          <td><strong>4. 核心板尺寸 / 演进</strong></td>
+          <td><code class="inline">55 × 40 mm</code> (3×100P BTB)<br/>✅ 二期可拔下换自绘底板</td>
+          <td><code class="inline">45 × 50 × 4.5 mm</code> (LGA506)<br/>✅ 一步到位圆筒/吊舱极限</td>
+          <td>无独立核心板 (焊死)<br/>❌ 后期无法缩体减薄</td>
+          <td>无独立核心板 (焊死)<br/>❌ 后期无法缩体减薄</td>
+          <td><code class="inline">55 × 40 mm</code> (3×100P BTB)<br/>✅ 二期可拔下换自绘底板</td>
         </tr>
-        <tr>
-          <td><strong>整板裸重 (估)</strong></td>
-          <td>~ 42 g</td>
-          <td><strong style="color:var(--success);">~ 28 g (最轻！)</strong></td>
-          <td>~ 48 g</td>
-          <td>~ 62 g</td>
-          <td>~ 68 g</td>
+
+        <!-- 维度组 2：核心算力、编解码与存储总线 -->
+        <tr data-mcat="core">
+          <td><strong>5. SoC 与 CPU 规格</strong></td>
+          <td><strong>RK3588S2</strong> (8nm)<br/>4×A76(2.4G) + 4×A55(1.8G)</td>
+          <td><strong>满血 RK3588</strong> (LM7) / S2<br/>4×A76(2.4G) + 4×A55(1.8G)</td>
+          <td><strong>RK3588S2</strong> (8nm)<br/>4×A76(2.4G) + 4×A55(1.8G)</td>
+          <td><strong>RK3588S</strong> (8nm)<br/>4×A76(2.4G) + 4×A55(1.8G)</td>
+          <td><strong>RK3588S</strong> (8nm)<br/>4×A76(2.4G) + 4×A55(1.8G)</td>
         </tr>
-        <tr>
-          <td><strong>处理器 &amp; ISP 代际</strong></td>
-          <td>RK3588S2 · <code class="inline">ISP30</code></td>
-          <td>满血 RK3588 / S2 · <code class="inline">ISP30</code></td>
-          <td>RK3588S2 · <code class="inline">ISP30</code></td>
-          <td>RK3588S · <code class="inline">ISP30</code></td>
-          <td>RK3588S · <code class="inline">ISP30</code></td>
+        <tr data-mcat="core">
+          <td><strong>6. GPU / NPU / ISP</strong></td>
+          <td>Mali-G610 MP4 · <strong>6 TOPS NPU</strong><br/><strong>48MP <code class="inline">ISP30</code></strong> + 双核 RGA</td>
+          <td>Mali-G610 MP4 · <strong>6 TOPS NPU</strong><br/><strong>48MP <code class="inline">ISP30</code></strong> + 双核 RGA</td>
+          <td>Mali-G610 MP4 · <strong>6 TOPS NPU</strong><br/><strong>48MP <code class="inline">ISP30</code></strong> + 双核 RGA</td>
+          <td>Mali-G610 MP4 · <strong>6 TOPS NPU</strong><br/><strong>48MP <code class="inline">ISP30</code></strong> + 双核 RGA</td>
+          <td>Mali-G610 MP4 · <strong>6 TOPS NPU</strong><br/><strong>48MP <code class="inline">ISP30</code></strong> + 双核 RGA</td>
         </tr>
-        <tr>
-          <td><strong>运行内存规格</strong></td>
-          <td>8GB / <strong>16GB</strong> LPDDR4X</td>
-          <td>8GB / <strong>16GB</strong> LPDDR4X/5</td>
-          <td>8GB / <strong>16GB</strong> / 32GB LPDDR4X</td>
-          <td>8GB / <strong>16GB LPDDR5</strong></td>
-          <td>8GB / <strong>16GB</strong> LPDDR4X</td>
+        <tr data-mcat="core">
+          <td><strong>7. VPU 视频硬编解码</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(无线图传RTSP推流)</span></td>
+          <td>8K@60fps H.265/VP9 硬解<br/><strong>8K@30fps H.265/H.264 硬编</strong></td>
+          <td>8K@60fps 硬解 +<br/><strong>8K@30fps H.265/H.264 硬编</strong></td>
+          <td>8K@60fps 硬解 +<br/><strong>8K@30fps H.265/H.264 硬编</strong></td>
+          <td>8K@60fps 硬解 +<br/><strong>8K@30fps H.265/H.264 硬编</strong></td>
+          <td>8K@60fps 硬解 +<br/><strong>8K@30fps H.265/H.264 硬编</strong></td>
         </tr>
-        <tr>
-          <td><strong>抗振 eMMC 系统盘</strong></td>
-          <td>✅ <strong>核心板焊死 64GB</strong></td>
-          <td>✅ <strong>核心板焊死 64GB</strong></td>
-          <td>⚠️ 板底插座 (<strong>另买扣式eMMC</strong>)</td>
-          <td>⚠️ 板底插座 (另买扣式eMMC)</td>
-          <td>✅ <strong>核心板焊死 64GB</strong></td>
+        <tr data-mcat="core">
+          <td><strong>8. 运行内存 (RAM)</strong></td>
+          <td>64-bit <strong>LPDDR4X</strong><br/>可选 4 / 8 / <strong>16GB</strong></td>
+          <td>64-bit <strong>LPDDR4X / LPDDR5</strong><br/>可选 8 / <strong>16 / 32GB</strong></td>
+          <td>64-bit <strong>LPDDR4X</strong><br/>可选 4 / 8 / <strong>16 / 32GB</strong></td>
+          <td>64-bit <strong style="color:var(--success);">高速 LPDDR5!</strong><br/>可选 4 / 8 / <strong>16GB</strong></td>
+          <td>64-bit <strong>LPDDR4X</strong><br/>可选 8 / <strong>16GB</strong></td>
         </tr>
-        <tr>
-          <td><strong>M.2 NVMe 录包盘</strong></td>
-          <td>❌ 无 (靠64G/128G eMMC录包)</td>
-          <td>⭕ 可选在底板背面画 2230 座</td>
-          <td>❌ 无 (靠64G/128G eMMC录包)</td>
-          <td>✅ <strong style="color:var(--success);">原生 M.2 2280 NVMe!</strong></td>
-          <td>✅ <strong style="color:var(--success);">原生 M.2 NVMe 插槽!</strong></td>
+        <tr data-mcat="core">
+          <td><strong>9. 板载存储 (eMMC/TF)</strong></td>
+          <td>✅ <strong>核心板焊死 64GB eMMC</strong><br/>(底板TF槽仅Lite无eMMC版可用)</td>
+          <td>✅ <strong>核心板焊死 64/128G eMMC</strong><br/>(抗强振零松脱，可省掉TF槽)</td>
+          <td>⚠️ 板底 <strong>扣式 eMMC 座</strong> (另购)<br/>+ MicroSD 卡槽 + SPI Flash选配</td>
+          <td>⚠️ 板底 <strong>扣式 eMMC 座</strong> (另购)<br/>+ MicroSD 卡槽 (与SPI二选一)</td>
+          <td>✅ <strong>核心板焊死 64GB eMMC</strong><br/>+ 底板 MicroSD (TF) 卡槽</td>
         </tr>
-        <tr>
-          <td><strong>激光雷达有线网口</strong></td>
-          <td>1 × 原生千兆 RJ45</td>
-          <td>1 × 千兆 (<code class="inline">GH1.25-8P</code> 超薄航插)</td>
-          <td>1 × 原生千兆 RJ45 (+Wi-Fi6)</td>
-          <td>1 × 原生千兆 RJ45 (+Wi-Fi5)</td>
-          <td><strong style="color:var(--success);">1×千兆 + 2×2.5G (三网口!)</strong></td>
+        <tr data-mcat="core">
+          <td><strong>10. PCIe &amp; NVMe 固态</strong></td>
+          <td>❌ <strong>Nano-B 底板无 NVMe 槽</strong><br/><span style="font-size:12px;color:var(--text-muted);">(核心板含2×PCIe2.1未引出M.2)</span></td>
+          <td>✅ LM7 含 <strong style="color:var(--primary);">PCIe 3.0 x4 (32Gbps!)</strong><br/>底板背面可按需画 2230 NVMe</td>
+          <td>⚠️ 无直接 M.2 槽<br/><span style="font-size:12px;color:var(--text-muted);">(仅FPC引出PCIe2.1 x1需扩展板)</span></td>
+          <td>✅ <strong style="color:var(--success);">背面原生 M.2 2280 槽!</strong><br/>PCIe 2.1 x1 (实测写~420MB/s)</td>
+          <td>✅ <strong style="color:var(--success);">背面原生 M.2 2280 槽!</strong><br/>PCIe 2.1 x1 (支持高速录包)</td>
         </tr>
-        <tr>
-          <td><strong>📷 接德创信 <code class="inline">SC233HGS</code></strong></td>
-          <td><strong style="color:var(--success);">22Pin 软排线直插底板！</strong><br/>(零转接板)</td>
-          <td><strong style="color:var(--primary);">22P + 4P同步座直焊底板！</strong><br/>(零转接板 · 零飞线)</td>
-          <td>加 1 根官方 <strong><code class="inline">AC020</code> 排线</strong><br/>(31P转22P，¥20 即插即用)</td>
-          <td>板载 2×4L CSI<br/>(香橙派线序需转接线/片)</td>
-          <td>板载 4×CSI<br/>(香橙派线序需转接线/片)</td>
+
+        <!-- 维度组 3：视觉相机、显示与有线/无线网络 -->
+        <tr data-mcat="media">
+          <td><strong>11. MIPI CSI 相机总资源</strong></td>
+          <td><strong>1 路 4-Lane CSI</strong><br/>(<code class="inline">22Pin 0.5mm</code> 翻盖标准座)</td>
+          <td><strong style="color:var(--primary);">高达 6 路 CSI!</strong> (2×4L DCPHY<br/>+ 4×2L/2×4L DPHY，支持多目)</td>
+          <td><strong>1 路 4-Lane CSI</strong> (可拆2×2L)<br/>(<code class="inline">31Pin 0.3mm</code> 瑞莎座)</td>
+          <td><strong>2 路 4-Lane CSI</strong><br/>(1路CSI + 1路D/C-PHY)</td>
+          <td>⚠️ <strong style="color:var(--warn);">4 路 2-Lane CSI!</strong><br/><span style="font-size:12px;color:var(--text-muted);">(标准底板每口仅引出2-Lane!)</span></td>
         </tr>
-        <tr>
-          <td><strong>供电输入方式</strong></td>
-          <td>Type-C / GPIO 5V</td>
-          <td><strong>12V~26V 电池直入</strong> (板载降压)</td>
-          <td>Type-C / GPIO 5V</td>
-          <td>Type-C / GPIO 5V</td>
-          <td>Type-C 5V</td>
+        <tr data-mcat="media" style="background:rgba(52,211,153,0.06);">
+          <td><strong>12. 接德创信 <code class="inline">SC233HGS</code></strong></td>
+          <td><strong style="color:var(--success);">⭐ 22Pin 软排线直插底板！</strong><br/>免任何转接板，4-Lane 满血</td>
+          <td><strong style="color:var(--primary);">⭐ 底板直焊 22P+4P分压座！</strong><br/>免转接板、免外部飞线</td>
+          <td><strong style="color:var(--success);">⭐ 加官方 AC020 排线(¥20)直插</strong><br/>本库现成提供专属 DTS</td>
+          <td>需配香橙派转 22Pin 转接线/小板<br/>支持 4-Lane 满血接入</td>
+          <td>需转接线，且驱动需加一行<br/><code class="inline">{0x3018, 0x3A}</code> 切为 2-Lane</td>
         </tr>
-        <tr>
-          <td><strong>💰 16G 整套到手价</strong></td>
-          <td><strong>¥555 ~ ¥695</strong></td>
-          <td><strong>¥480 ~ ¥650</strong></td>
-          <td><strong style="color:var(--success);">¥565 ~ ¥615 (含eMMC+线)</strong></td>
-          <td><strong>¥650 ~ ¥750</strong></td>
-          <td><strong>¥650 ~ ¥769</strong></td>
+        <tr data-mcat="media">
+          <td><strong>13. 视频显示输出 (接屏)</strong></td>
+          <td>1 × Mini HDMI (4K@60)<br/>+ 1 × MIPI DSI 屏幕口</td>
+          <td>核心板含 2×HDMI2.1 + DP1.4<br/>(自绘超薄底板可不焊座减厚)</td>
+          <td>1 × 标准大口 HDMI 2.1 (8K@60)<br/>+ 1 × 4-Lane MIPI DSI</td>
+          <td><strong style="color:var(--success);">2 × HDMI (8K@60 + 4K@60)</strong><br/>+ 1 × MIPI DSI 屏幕口</td>
+          <td>1 × 标准 HDMI 2.1 (8K@60)</td>
         </tr>
-        <tr>
-          <td><strong>最大优势 vs 注意点</strong></td>
-          <td>👍 现货最小、直插22P相机<br/>⚠️ 跨品牌需配DTS，建议备IO板刷机</td>
-          <td>👍 面积厚度重量全极限最优<br/>⚠️ 需 5~7 天嘉立创打样微底板</td>
-          <td>👍 原厂一体最稳最省钱、有现成DTS<br/>⚠️ 面积大1倍、高21mm、无NVMe</td>
-          <td>👍 银行卡尺寸自带M.2 NVMe固态<br/>⚠️ CSI非树莓派22P定义需转接</td>
-          <td>👍 原厂核心板零踩坑+三网口+NVMe<br/>⚠️ 底板宽66mm略宽于单板机</td>
+        <tr data-mcat="media">
+          <td><strong>14. 有线网口 &amp; PoE</strong></td>
+          <td><strong>1 × 千兆 RJ45</strong> (1000Mbps)<br/>❌ 不支持 PoE</td>
+          <td><strong>1~2 × 千兆网</strong> (超薄网变转<br/><code class="inline">GH1.25-8P</code> 锁扣航插)</td>
+          <td><strong>1 × 千兆 RJ45</strong> (RTL8211F)<br/>✅ 支持加装官方 PoE HAT</td>
+          <td><strong>1 × 千兆 RJ45</strong><br/>✅ 支持加装 PoE+ 供电模块</td>
+          <td><strong style="color:var(--success);">1×千兆 + 2×2.5G (三网口!)</strong><br/>(YT8531C + 双 RTL8125BG)</td>
+        </tr>
+        <tr data-mcat="media">
+          <td><strong>15. 无线 Wi-Fi / 蓝牙</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(无线SSH/RViz调试)</span></td>
+          <td>❌ <strong style="color:var(--danger);">无板载 Wi-Fi / 蓝牙！</strong><br/><span style="font-size:12px;color:var(--text-muted);">(无线调试需插USB免驱小网卡)</span></td>
+          <td>⭕ 核心板无，底板可贴片<br/><code class="inline">AP6275S</code> Wi-Fi6 或省掉减重</td>
+          <td>✅ <strong style="color:var(--success);">板载 Wi-Fi 6 + BT 5.4!</strong><br/>带板载天线 + IPEX 外接天线座</td>
+          <td>✅ <strong style="color:var(--success);">板载 Wi-Fi 5 + BT 5.0!</strong><br/>(AP6256 · 带 IPEX 外接天线座)</td>
+          <td>❌ <strong style="color:var(--danger);">90×66标准底板无 Wi-Fi!</strong><br/><span style="font-size:12px;color:var(--text-muted);">(仅更大尺寸的平板底板带Wi-Fi5)</span></td>
+        </tr>
+
+        <!-- 维度组 4：USB、飞控串口、CAN、硬同步与板级保障 -->
+        <tr data-mcat="io">
+          <td><strong>16. USB 接口全明细</strong></td>
+          <td>⚠️ <strong style="color:var(--warn);">仅 1×USB 2.0 Type-A (无USB3!)</strong><br/>+ 1×Type-C (5V供电/OTG刷机)</td>
+          <td>✅ 核心板含 <strong>2×USB3.0 + 3×USB2.0</strong><br/>+ 1×Type-C OTG (按需引航插)</td>
+          <td>✅ <strong style="color:var(--success);">2×USB 3.0 + 2×USB 2.0 (4个A口!)</strong><br/>+ 1×Type-C (供电/刷机)</td>
+          <td>✅ <strong>1×USB 3.0 + 1×USB 2.0 (A口)</strong><br/>+ <strong>板内2路USB2.0排针</strong> + Type-C</td>
+          <td>✅ <strong>1×USB 3.0 + 1×USB 2.0 (A口)</strong><br/>+ 1×Type-C</td>
+        </tr>
+        <tr data-mcat="io">
+          <td><strong>17. GPIO 扩展物理座</strong></td>
+          <td>标准 <strong>40Pin 2.54mm 排针</strong><br/>(可买不焊排针版自行飞线减高)</td>
+          <td>定制 <strong>GH1.25 锁扣防振航插</strong><br/>(飞无人机/强振绝不脱落！)</td>
+          <td>标准 <strong>40Pin 2.54mm 排针</strong><br/>(3.3V IO + 1路 1.8V ADC)</td>
+          <td>标准 <strong>40Pin 2.54mm 排针</strong><br/>(3.3V IO + 5V/3.3V供电脚)</td>
+          <td>⚠️ <strong style="color:var(--warn);">12Pin 0.5mm FPC 软排线座!</strong><br/><span style="font-size:12px;color:var(--text-muted);">(无2.54mm排针，飞杜邦线不便)</span></td>
+        </tr>
+        <tr data-mcat="io">
+          <td><strong>18. 飞控 UART / CAN / SPI / I2C</strong></td>
+          <td>40Pin 复用多路 UART/I2C/SPI<br/>⚠️ 底板无 CAN 收发器</td>
+          <td><strong style="color:var(--primary);">最高 10×UART · 3×原生CAN-FD!</strong><br/>9×I2C · 5×SPI · 多路 SARADC</td>
+          <td><strong style="color:var(--success);">5×UART (含2路硬件流控接飞控!)</strong><br/><strong>1×CAN</strong> · 6×I2C · 3×SPI · 1×ADC</td>
+          <td><strong>5×UART</strong> · <strong>1×CAN</strong><br/>多路 I2C / SPI (40Pin复用)</td>
+          <td>12Pin FPC 引出少量复用<br/>UART / CAN / I2C / SPI</td>
+        </tr>
+        <tr data-mcat="io">
+          <td><strong>19. 硬件 PWM &amp; 硬同步</strong></td>
+          <td>40Pin 引出多路 PWM + 中断GPIO<br/>(3.3V 需外串 10k+15k 分压进TRG)</td>
+          <td><strong>16×PWM</strong> + 原生 1.8V GPIO!<br/>(分压电阻直焊底板，插上即用)</td>
+          <td><strong>7×硬件 PWM</strong> + 中断 GPIO<br/>(外串 10k+15k 分压进 TRG)</td>
+          <td>多路硬件 PWM + 中断 GPIO<br/>(外串 10k+15k 分压进 TRG)</td>
+          <td>需从 12Pin FPC 转接引出<br/>PWM 与中断 GPIO</td>
+        </tr>
+        <tr data-mcat="io">
+          <td><strong>20. RTC电池 / 风扇座 / 音频</strong></td>
+          <td>❌ <strong style="color:var(--warn);">无 RTC 守时电池座 · 无风扇座</strong><br/>✅ 有 3.5mm 耳机口 + BOOT拨码</td>
+          <td>⭕ 底板可贴超小 RTC 法拉电容<br/>+ 5V PWM 风扇座 + MaskRom点</td>
+          <td>✅ <strong>2Pin RTC 电池座 (断网保时!)</strong><br/>✅ <strong>2Pin 5V PWM 调速风扇座</strong></td>
+          <td>✅ <strong>2Pin RTC 电池座 (断网保时!)</strong><br/>✅ <strong>2Pin 5V 风扇座</strong> + 3.5mm音频</td>
+          <td>✅ <strong>2Pin RTC 电池座</strong><br/>✅ <strong>2Pin 5V 风扇座</strong> + MaskRom键</td>
+        </tr>
+        <tr data-mcat="io">
+          <td><strong>21. 供电规格 &amp; 典型功耗</strong></td>
+          <td>Type-C / GPIO 5V@3A<br/>SLAM 典型功耗 <strong>5W ~ 7.5W</strong></td>
+          <td><strong style="color:var(--success);">12V~26V (3S~6S航模电池直入!)</strong><br/>SLAM 典型功耗 <strong>5W ~ 7.5W</strong></td>
+          <td>Type-C / GPIO 5V@3A~5A<br/>SLAM 典型功耗 <strong>5.5W ~ 8W</strong></td>
+          <td>Type-C 5V@5A<br/>SLAM 典型功耗 <strong>6W ~ 9W</strong> (含SSD)</td>
+          <td>Type-C 5V@4A~5A<br/>SLAM 典型功耗 <strong>6.5W ~ 9.5W</strong></td>
+        </tr>
+
+        <!-- 维度组 5：价格与外设短板排雷 -->
+        <tr data-mcat="verdict">
+          <td><strong>22. 16G 整套配齐参考价</strong></td>
+          <td><strong>¥555 ~ ¥695</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(16G+64G CM5 + Nano-B底板)</span></td>
+          <td><strong>¥480 ~ ¥650</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(核心板 + 嘉立创6层免费打样)</span></td>
+          <td><strong style="color:var(--success);">¥565 ~ ¥615 (性价比冠军)</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(16G板 + 64G扣式eMMC + AC020)</span></td>
+          <td><strong>¥650 ~ ¥750</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(16G板 + 64G eMMC，NVMe另配)</span></td>
+          <td><strong>¥650 ~ ¥769</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">(16G+64G核心板 + 原厂底板)</span></td>
+        </tr>
+        <tr data-mcat="verdict" style="background:rgba(251,191,36,0.07);">
+          <td><strong>23. ⚠️ 拍板前必看短板排雷</strong></td>
+          <td>🚨 <strong>无板载Wi-Fi、无USB3.0、无NVMe、无RTC电池座</strong>；跨品牌建议多买块官方 IO 底板专用于刷机。</td>
+          <td>🚨 唯一门槛是需花 <strong>5~7 天画一块微底板</strong>打样焊接（不适合明天就要上电看图）。</td>
+          <td>🚨 投影面积是第1款的 <strong>2.1倍</strong>，双层 USB 座把厚度锁死在 <strong>21mm</strong>，无原生 NVMe 槽。</td>
+          <td>🚨 面积同样约 2.17 倍、高 20mm；<strong>CSI 非树莓派标准 22P 线序</strong>，需做转接线。</td>
+          <td>🚨 90×66 标准底板 <strong>无板载Wi-Fi、CSI每口仅 2-Lane、GPIO为12P软排线座</strong>（飞线稍麻烦）。</td>
+        </tr>
+        <tr data-mcat="verdict">
+          <td><strong>24. 🛒 淘宝 &amp; 📘 资料直达</strong></td>
+          <td>
+            <a href="https://www.taobao.com/list/item/aERULzhYb1g1ay9tZjRRY00vSnhmQT09.htm" target="_blank" style="color:var(--primary);font-weight:700;">🛒 Radxa CM5 ↗</a> ·
+            <a href="https://www.taobao.com/list/product/cm4%E5%8D%83%E5%85%86.htm" target="_blank" style="color:var(--primary);font-weight:700;">🛒 Nano-B ↗</a><br/>
+            <a href="https://docs.radxa.com/som/cm/cm5" target="_blank" style="color:var(--success);font-size:12px;">📘 CM5手册</a> ·
+            <a href="https://www.waveshare.net/wiki/CM4-NANO-B" target="_blank" style="color:var(--success);font-size:12px;">📘 Nano原理图</a>
+          </td>
+          <td>
+            <a href="https://s.taobao.com/search?q=ArmSoM+RK3588+%E6%A0%B8%E5%BF%83%E6%9D%BF" target="_blank" style="color:var(--primary);font-weight:700;">🛒 ArmSoM核心板 ↗</a><br/>
+            <a href="https://docs.armsom.org/zh/armsom-lm7" target="_blank" style="color:var(--success);font-size:12px;">📘 LM7 DXF</a> ·
+            <a href="docs/datasheets/EmbedFire_LubanCat5_BTB_Hardware_Spec_V1.1.2.pdf" target="_blank" style="color:var(--success);font-size:12px;">📄 底板参考PDF</a>
+          </td>
+          <td>
+            <a href="https://s.taobao.com/search?q=%E7%91%9E%E8%8E%8E+ROCK+5C" target="_blank" style="color:var(--primary);font-weight:700;">🛒 ROCK 5C ↗</a> ·
+            <a href="https://s.taobao.com/search?q=Radxa+AC020" target="_blank" style="color:var(--primary);font-weight:700;">🛒 AC020线 ↗</a><br/>
+            <a href="https://docs.radxa.com/rock5/rock5c" target="_blank" style="color:var(--success);font-size:12px;">📘 官方原理图</a> ·
+            <a href="rk_official_ref/radxa_rock5c_sc233hgs_overlay.dts" target="_blank" style="color:var(--success);font-size:12px;">📄 现成DTS</a>
+          </td>
+          <td>
+            <a href="https://s.taobao.com/search?q=OrangePi+5+Pro+RK3588S" target="_blank" style="color:var(--primary);font-weight:700;">🛒 OrangePi 5 Pro ↗</a><br/>
+            <a href="http://www.orangepi.cn/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-5-Pro.html" target="_blank" style="color:var(--success);font-size:12px;">📘 官网手册与原理图</a>
+          </td>
+          <td>
+            <a href="https://goods.taobao.com/t/yongmao_3325/746c92ed80909f43a1b4ffb754ce08bf.html" target="_blank" style="color:var(--primary);font-weight:700;">🛒 香橙派 CM5套 ↗</a><br/>
+            <a href="http://www.orangepi.cn/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-CM5.html" target="_blank" style="color:var(--success);font-size:12px;">📘 CM5底板手册与镜像</a>
+          </td>
         </tr>
       </tbody>
     </table>

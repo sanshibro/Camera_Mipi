@@ -53,7 +53,19 @@
     setTimeout(function () { btn.innerText = old; }, 1600);
   };
 
-  // 5. Module 02: Interactive Ultra-Compact RK3588S/RK3588 SoM + Carrier Filter
+  // 5. Module 02: Interactive 24-Row Matrix Category Filter & Top-5 SoM/SBC Filter
+  window.filterRkMatrix = function (cat, btn) {
+    if (btn) {
+      btn.parentElement.querySelectorAll(".pill-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+    }
+    var rows = document.querySelectorAll("#rkFullMatrixTable tbody tr");
+    rows.forEach(function (tr) {
+      var rc = tr.getAttribute("data-mcat");
+      tr.style.display = (cat === "all" || rc === cat) ? "" : "none";
+    });
+  };
+
   window.filterSoms = function (mode, btn) {
     if (btn) {
       btn.parentElement.querySelectorAll(".pill-btn").forEach(function (b) { b.classList.remove("active"); });
