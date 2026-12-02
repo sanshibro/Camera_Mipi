@@ -33,14 +33,27 @@ window.PORTAL_DATA.sc233BoardPlans = {
     dtsFile: "rk_official_ref/rk3588s_som_sc233hgs_overlay.dts"
   },
   custom_blade: {
-    title: "方案 C（物理极限刀片级自绘底板 · 46×51×9 mm 或 55×42×10 mm）：超薄核心板 + 零外扩 SLAM 专用底板",
-    tag: "🔪 极致“尽可能小”终极形态 · 零转接板 · 总重 ~28g",
-    summary: "采用“顶面扣核心板、背面贴全部微型航插”的 1:1 零外扩双面布局，彻底砍掉立式 RJ45/HDMI/USB 大座子，整机比一根手指还薄！",
+    title: "🥇 TOP 1（面积/体积双料极限王 · 46×51×9 mm, 21.1 cm³）：ArmSoM-LM7 或 Radxa CM5 + 零外扩 SLAM 专用微底板",
+    tag: "🔪 体积比 ROCK 5C 省 79% · 零相机转接板 · 总重 ~28g",
+    summary: "采用“顶面扣核心板、背面贴已知线序相机座+超薄千兆网变+电池降压”的 1:1 零外扩双面布局，彻底省掉立式 RJ45 与独立相机转接板！",
     hwSteps: `
       <ol style="padding-left:18px;font-size:13.5px;margin:0;">
-        <li><strong>核心板选型：</strong> 追求圆形舱内径最小选 <code class="inline">ArmSoM-LM7 (45×50×4.5mm LGA)</code> 或 <code class="inline">米尔 MYC-YR3588 (50×52mm)</code>；追求可插拔最小面积选 <code class="inline">Radxa CM5 (55×40mm BTB)</code>；追求中文原理图全开源好抄作业选 <code class="inline">野火 LubanCat-4/5-BTB (52×72mm)</code>。</li>
-        <li><strong>零外扩双面布局（Bottom 面藏万象）：</strong> 底板长宽严格做成与核心板一模一样（如 <code class="inline">46×51mm</code> 或 <code class="inline">55×42mm</code>）！顶面（TOP）只放核心板焊盘/BTB 母座；背面（BOTTOM）集中摆放：① <code class="inline">22Pin 0.5mm 翻盖下接座</code>（直插德创信模组）、② <code class="inline">4Pin 1.25mm 卧贴同步座</code>（板上直接画好 0402 封装 <code class="inline">10kΩ+15kΩ</code> 分压电阻！）、③ <code class="inline">1.8mm 超薄网络变压器 (如 SG24001G) + GH1.25-8Pin 锁扣航插</code>（取代 14mm 高的笨重 RJ45！）、④ <code class="inline">MP8759 12V~28V 宽压转 5V/4V 同步降压电路</code>！</li>
-        <li><strong>调试接口怎么引出？</strong> 底板边缘只需放一个极小的 <code class="inline">GH1.25-6Pin</code> 调试口（合并引出 <code class="inline">USB2.0_OTG D+/D-</code> 刷机线 + <code class="inline">UART2 TX/RX</code> 串口 + <code class="inline">MaskRom 短接点</code> + <code class="inline">GND</code>），平时飞行/作业时拔掉调试线，零赘肉！</li>
+        <li><strong>核心板选型：</strong> 追求圆形舱内径最小选 <code class="inline">ArmSoM-LM7 (45×50×4.5mm LGA, 5.0V供电)</code>；追求可插拔且<strong>核心板自带千兆 PHY (<code class="inline">RTL8211FS</code>)</strong> 选 <code class="inline">Radxa CM5 (55×40mm BTB, 4.0V供电)</code>。</li>
+        <li><strong>零外扩双面布局（Bottom 面一板搞定）：</strong> 底板长宽做成 <code class="inline">46×51mm</code> 或 <code class="inline">55×42mm</code>！背面直接放置：① <strong>已知线序的相机同款母座</strong>（德创信 <code class="inline">22Pin 0.5mm</code> 或视元/合众同轴 <code class="inline">20Pin I-PEX</code>）+ <code class="inline">10kΩ+15kΩ</code> 0402 硬同步分压电阻（<strong>连独立相机转接片都省了！</strong>）；② <code class="inline">1.8mm 超薄网络变压器 (SG24001G) + GH1.25-8Pin 锁扣航插</code>（取代 14mm 高立式 RJ45）；③ <code class="inline">MP8759 12V~26V 电池宽压降压电路</code>！</li>
+        <li><strong>调试接口引出：</strong> 边缘放一个 <code class="inline">GH1.25-6Pin</code> 调试口（合并引出 <code class="inline">USB2.0_OTG</code> 刷机线 + <code class="inline">UART2</code> 串口 + <code class="inline">MaskRom 短接点</code> + <code class="inline">GND</code>），飞行作业时拔掉调试线零赘肉！</li>
+      </ol>
+    `,
+    dtsFile: "rk_official_ref/rk3588s_som_sc233hgs_overlay.dts"
+  },
+  khadas_edge2: {
+    title: "🥈 TOP 2（免画主控底板超薄王 · 82.0×57.5×5.7 mm, 26.9 cm³）：Khadas Edge2 刀片一体单板",
+    tag: "⚡ 现货唯一比 5C 体积小 73% · 5.7mm 极薄 · 板载 Wi-Fi 6E",
+    summary: "坚决不画 RK 主控底板、且安装空间为厚度 <10mm 极扁夹层时的全网唯一成品单板！砍掉立式 RJ45 换来 5.7mm 超薄机身，自带焊死 32/64GB eMMC 与 3 路 4-Lane CSI。",
+    hwSteps: `
+      <ol style="padding-left:18px;font-size:13.5px;margin:0;">
+        <li><strong>千兆激光雷达接入方式：</strong> 利用板边原生 <code class="inline">USB 3.1 Gen1 (5Gbps)</code> 口外挂一块微型 <code class="inline">RTL8153B USB3.0 转千兆网模块</code>（可拆壳走 GH1.25 细线）直连旋转激光雷达静态 IP，实测点云 UDP 吞吐稳如泰山。</li>
+        <li><strong>相机与硬同步微转接片（嘉立创 ¥0 打样）：</strong> 对照 Edge2 官方原理图的 <code class="inline">CAM1~CAM3 (30Pin 0.5mm FPC, 原生 1.8V I2C/GPIO)</code> 与 <code class="inline">FPC IO 座 (PWM + 中断 GPIO)</code>，打一块 <code class="inline">20×18mm</code> 纯连线相机转接片（板上顺手放好 <code class="inline">10kΩ+15kΩ</code> TRG 分压电阻）。</li>
+        <li><strong>供电与散热：</strong> 通过供电专用 <code class="inline">Type-C PD 口</code> 输入 5V~12V，板载自带 <code class="inline">4Pin PWM 风扇座</code> 与 <code class="inline">2Pin RTC 电池座</code>。</li>
       </ol>
     `,
     dtsFile: "rk_official_ref/rk3588s_som_sc233hgs_overlay.dts"
@@ -168,10 +181,11 @@ window.PORTAL_DATA.tab4 = `
 <div class="card">
   <h3>三、重点主控接线实操一键切换指南（点击对应方案查看逐条接线动作）</h3>
   <div class="filter-bar">
-    <button class="pill-btn active" onclick="selectSc233Plan('rock5c_sbc', this)">🥇 1. 瑞莎 ROCK 5C + AC020 (86×56mm 真·100%零画板直插)</button>
-    <button class="pill-btn" onclick="selectSc233Plan('som_nano', this)">🛡️ 2. 野火鲁班猫 4-V1 (85×56mm 焊死eMMC+mSATA+双CAN)</button>
-    <button class="pill-btn" onclick="selectSc233Plan('custom_blade', this)">🥈 3. 超薄核心板 + 自绘刀片底板 (46×51×9mm 体积王)</button>
-    <button class="pill-btn" onclick="selectSc233Plan('opi_cm5', this)">5️⃣ 4. 香橙派 CM5 + 原厂底板 (90×66mm 三网口+NVMe)</button>
+    <button class="pill-btn" onclick="selectSc233Plan('custom_blade', this)">🥇 TOP 1: LM7/CM5 + 自绘微底板 (46×51×9mm 省79%)</button>
+    <button class="pill-btn" onclick="selectSc233Plan('khadas_edge2', this)">🥈 TOP 2: Khadas Edge2 (5.7mm 超薄现货单板)</button>
+    <button class="pill-btn" onclick="selectSc233Plan('som_nano', this)">🥉 TOP 3A: 野火鲁班猫 4-V1 (85×56mm 工业全能)</button>
+    <button class="pill-btn active" onclick="selectSc233Plan('rock5c_sbc', this)">🥉 TOP 3B: 瑞莎 ROCK 5C + AC020 (22P零画板)</button>
+    <button class="pill-btn" onclick="selectSc233Plan('opi_cm5', this)">6️⃣ 备选: 香橙派 CM5 + 原厂底板 (三网口+NVMe)</button>
   </div>
   <div id="sc233PlanBox" style="margin-top:14px;"></div>
 </div>

@@ -180,11 +180,11 @@ window.PORTAL_DATA.tab9 = `
       <h4 style="margin:8px 0 4px;color:var(--primary);">野火鲁班猫 4-V1 硬件规格书 V1.2.1</h4>
       <p style="margin:0;font-size:12.5px;color:var(--text-muted);">85×56mm 尺寸图、4-V1 双路 CAN/5×UART 表、MiniPCIe/mSATA 录包与松下 AXE530127D 说明。</p>
     </a>
-    <a href="docs/datasheets/Waveshare_CM4_NANO_B_Schematic.pdf" target="_blank" style="text-decoration:none;color:inherit;padding:14px;border-radius:10px;border:1.5px solid var(--warn);background:var(--bg-elev);display:block;">
-      <span class="badge badge-warn">排雷铁证 · 微雪 Nano-B 原理图 (1页)</span>
-      <h4 style="margin:8px 0 4px;color:var(--warn);">Waveshare CM4-NANO-B 原理图</h4>
-      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">实锤 CSI0 为 15Pin 1.0mm 2-Lane、CM-R1/R2 强上拉 3.3V 且 Pin77~87 直灌 5V（对照 <a href="docs/datasheets/Radxa_CM5_V2.21_Schematic.pdf" target="_blank" style="color:var(--primary);">CM5 V2.21 原理图</a>）。</p>
-    </a>
+    <div style="padding:14px;border-radius:10px;border:1.5px solid var(--warn);background:var(--bg-elev);">
+      <span class="badge badge-warn">排雷铁证 · 微雪 CM4/CM5-NANO-B &amp; 瑞莎 CM5 原理图</span>
+      <h4 style="margin:8px 0 4px;color:var(--warn);">微雪两代 Nano-B vs Radxa CM5 原理图对照</h4>
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">实锤两代底板均将 5V 硬灌入 4.0V SYSIN、3.3V 上拉倒灌及 USB3/CAM0 撞针：<a href="docs/datasheets/Waveshare_CM4_NANO_B_Schematic.pdf" target="_blank" style="color:var(--primary);">CM4-NANO-B</a> · <a href="docs/datasheets/Waveshare_CM5_NANO_B_Schematic.pdf" target="_blank" style="color:var(--primary);">CM5-NANO-B</a> · <a href="docs/datasheets/Radxa_CM5_V2.21_Schematic.pdf" target="_blank" style="color:var(--primary);">Radxa CM5 V2.21</a>。</p>
+    </div>
   </div>
 
   <div class="grid-3">
@@ -316,10 +316,10 @@ window.PORTAL_DATA.tab9 = `
  * Module 10: Step-by-Step Kalibr Fisheye Calibration, Extrinsic Calib, FAST-LIVO2 YAML & 16-Step Checklist
  * ========================================================================= */
 window.PORTAL_DATA.checklist = [
-  { phase: "Phase 1 · 超小核心板×微底板与 SC233HGS 采购锁单 (Day 1 ~ Day 2)", items: [
-    { id: "c1", title: "拍板超小算力底座：【方案A：Radxa CM5 + 微雪 CM4-NANO-B (56×41mm)】或【方案B：OrangePi CM5 + 90×66mm NVMe底板】或【方案C：自绘零外扩刀片底板】" },
-    { id: "c2", title: "下单相机与光学件：拍【德创信 DECXIN-3535V1 (SC233HGS 22Pin-4L + 4Pin同步座)】+ 1.5mm (或166°) IR650 鱼眼镜头 + UV 锁焦胶 + 1.5Mbps 串口模块" },
-    { id: "c3", title: "（若走方案C自绘底板）完成嘉立创 6 层沉金微底板打样：核对核心板供电电压（CM5=5V，野火BTB=4V！）、100Ω MIPI 等长与 10k+15k TRG 分压电阻" }
+  { phase: "Phase 1 · 小型化 RK3588S 算力底座与 SC233HGS 采购锁单 (Day 1 ~ Day 2)", items: [
+    { id: "c1", title: "拍板最推荐三款小型化底座之一：【TOP 1：LM7/Radxa CM5 + 自绘零外扩微底板 (21.1 cm³)】或【TOP 2：Khadas Edge2 5.7mm超薄单板 (26.9 cm³)】或【TOP 3：野火鲁班猫 4-V1 / 瑞莎 ROCK 5C】" },
+    { id: "c2", title: "下单相机与光学件：确认已知线序的 SC233HGS 模组（如德创信 DECXIN-3535V1 22Pin+4Pin 或同轴圆头）+ 1.5mm IR650 鱼眼镜头 + UV 锁焦胶 + 1.5Mbps 串口模块" },
+    { id: "c3", title: "（若走 TOP 1 自绘微底板）完成嘉立创 6 层沉金打样：核对核心板供电电压（Radxa CM5 / 野火 BTB = 4.0V！ArmSoM-LM7 / 香橙派 CM5 = 5.0V！）、100Ω MIPI 等长与 10k+15k TRG 分压电阻" }
   ]},
   { phase: "Phase 2 · 万用表防烧体检与核心板刷机点亮 (Day 3 ~ Day 4)", items: [
     { id: "c4", title: "严格执行上电前万用表 4 步体检：确认 22Pin 排线 Pin1(3.3V)/Pin22(GND) 未反接、电源无短路、SDA/SCL 为 1.8V 上拉、TRG 输入电压 ≤1.98V" },

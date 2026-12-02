@@ -23,11 +23,19 @@ window.COMPARE_DATA = {
     },
     {
       sensor: "RK3588S",
-      tag: "排雷铁证 ① · 微雪 Nano-B 原理图 (1页)",
+      tag: "排雷铁证 ① · 微雪 CM4/CM5-Nano 原理图",
+      title: "Waveshare CM5-NANO-B & CM4-NANO-B Schematics",
+      meta: "1.18 MB · 实锤树莓派 CM5 底板把 Pin128~142 改为 USB3 且直灌 5V、I2C 拉 3.3V，均不可混插 Radxa CM5",
+      url: "docs/datasheets/Waveshare_CM5_NANO_B_Schematic.pdf",
+      primary: true
+    },
+    {
+      sensor: "RK3588S",
+      tag: "排雷铁证 ①B · 微雪 CM4-NANO-B 原理图",
       title: "Waveshare CM4-NANO-B Official Schematic",
       meta: "465 KB · 实锤 CSI0 为 15Pin 1.0mm 2-Lane、I2C 强上拉 3.3V (CM-R1/R2) 且 Pin77~87 直灌 5V",
       url: "docs/datasheets/Waveshare_CM4_NANO_B_Schematic.pdf",
-      primary: true
+      primary: false
     },
     {
       sensor: "RK3588S",
